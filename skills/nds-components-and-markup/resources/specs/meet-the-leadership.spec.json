@@ -1,0 +1,97 @@
+{
+  "name": "meet-the-leadership",
+  "template": "meet-the-leadership.html",
+  "description": "Introduce leaders: a short preview on the home page or the full searchable list in About.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Section heading (h2), e.g. Meet the leadership or a committee name."
+    },
+    {
+      "name": "view",
+      "type": "enum",
+      "default": "preview",
+      "allowedValues": ["preview", "all"],
+      "description": "preview shows up to four people and a view-all link; all lists everyone with search."
+    },
+    {
+      "name": "lead",
+      "type": "string",
+      "required": false,
+      "description": "Optional intro sentence, about 80 characters."
+    },
+    {
+      "name": "people",
+      "type": "array",
+      "required": true,
+      "description": "Leaders in protocol order. Each item has name, role, photo, and href. Do not sort alphabetically."
+    }
+  ],
+  "examples": [
+    {
+      "id": "preview",
+      "description": "Home page preview with four cards and view-all button",
+      "placeholders": {
+        "title": "Meet the leadership",
+        "lead": "The people who lead the organisation and the work we do for citizens.",
+        "viewAllHref": "/about/leadership/",
+        "viewAllLabel": "View all leadership",
+        "iconHref": "#nds-icon-arrow-right",
+        "photoSrc": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      }
+    },
+    {
+      "id": "view-all",
+      "description": "Full list with sticky header and search",
+      "placeholders": {
+        "title": "Meet the leadership",
+        "lead": "The people who lead the organisation and the work we do for citizens.",
+        "searchInputId": "leadership-search",
+        "searchName": "leadership-search",
+        "searchLabel": "Search members",
+        "searchPlaceholderAttr": " placeholder=\"Search members…\"",
+        "searchValueAttr": "",
+        "searchButtonLabel": "Search",
+        "searchIconHref": "#nds-icon-search",
+        "photoSrc": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "statusMessage": "8 members"
+      }
+    },
+    {
+      "id": "searching",
+      "description": "Filtered list while the user types in search",
+      "placeholders": {
+        "title": "Meet the leadership",
+        "lead": "The people who lead the organisation and the work we do for citizens.",
+        "searchInputId": "leadership-search-filter",
+        "searchName": "leadership-search",
+        "searchLabel": "Search members",
+        "searchPlaceholderAttr": " placeholder=\"Search members…\"",
+        "searchValueAttr": " value=\"Lorem\"",
+        "searchButtonLabel": "Search",
+        "searchIconHref": "#nds-icon-search",
+        "photoSrc": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "statusMessage": "1 member"
+      }
+    },
+    {
+      "id": "no-results",
+      "description": "Empty state after search",
+      "placeholders": {
+        "title": "Meet the leadership",
+        "lead": "The people who lead the organisation and the work we do for citizens.",
+        "searchInputId": "leadership-search-empty",
+        "searchName": "leadership-search",
+        "searchLabel": "Search members",
+        "searchPlaceholderAttr": " placeholder=\"Search members…\"",
+        "searchValueAttr": " value=\"Biakkk\"",
+        "searchButtonLabel": "Search",
+        "searchIconHref": "#nds-icon-search",
+        "searchQuery": "Biakkk",
+        "statusMessage": "No results found for Biakkk"
+      }
+    }
+  ]
+}

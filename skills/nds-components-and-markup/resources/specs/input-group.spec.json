@@ -1,0 +1,64 @@
+{
+  "name": "input-group",
+  "template": "input-group.html",
+  "description": "Related text fields under one question in a fieldset, such as First, Middle and Last name.",
+  "attributes": [
+    {
+      "name": "legend",
+      "type": "string",
+      "required": true,
+      "description": "The question. No asterisk: each field marks itself."
+    },
+    {
+      "name": "direction",
+      "type": "enum",
+      "default": "stacked",
+      "allowedValues": ["stacked", "row"],
+      "description": "Stacked on every screen size for names."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the error on the field that needs fixing."
+    },
+    {
+      "name": "fields",
+      "type": "array",
+      "required": true,
+      "description": "The parts, each with its own label. Each item is { name, label, autocomplete }."
+    }
+  ],
+  "examples": [
+    {
+      "id": "stacked",
+      "description": "Stacked name fields under one legend",
+      "placeholders": {
+        "legend": "Your name",
+        "groupHintId": "your-name-hint",
+        "hint": "As it appears on your NIN slip",
+        "fieldsHtml": "<div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"first-name-group\">First name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"first-name-group\" name=\"first-name\" autocomplete=\"given-name\" required value=\"Ada\" /></div></div><div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"middle-name-group\">Middle name</label><span class=\"nds-text-input__optional\">(optional)</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"middle-name-group\" name=\"middle-name\" autocomplete=\"additional-name\" /></div></div><div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"last-name-group\">Last name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"last-name-group\" name=\"last-name\" autocomplete=\"family-name\" required /></div></div>"
+      }
+    },
+    {
+      "id": "row",
+      "description": "Row layout for short parts (not used for names)",
+      "placeholders": {
+        "legend": "Your name",
+        "groupHintId": "your-name-row-hint",
+        "hint": "As it appears on your NIN slip",
+        "fieldsHtml": "<div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"first-name-row\">First name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"first-name-row\" name=\"first-name\" autocomplete=\"given-name\" required value=\"Ada\" /></div></div><div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"middle-name-row\">Middle name</label><span class=\"nds-text-input__optional\">(optional)</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"middle-name-row\" name=\"middle-name\" autocomplete=\"additional-name\" /></div></div><div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"last-name-row\">Last name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"last-name-row\" name=\"last-name\" autocomplete=\"family-name\" required /></div></div>"
+      }
+    },
+    {
+      "id": "error",
+      "description": "Error on the field that needs fixing",
+      "placeholders": {
+        "legend": "Your name",
+        "groupHintId": "your-name-error-hint",
+        "hint": "As it appears on your NIN slip",
+        "fieldsHtml": "<div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"first-name-error\">First name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"first-name-error\" name=\"first-name\" autocomplete=\"given-name\" required value=\"Ada\" /></div></div><div class=\"nds-text-input\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"middle-name-error\">Middle name</label><span class=\"nds-text-input__optional\">(optional)</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"middle-name-error\" name=\"middle-name\" autocomplete=\"additional-name\" /></div></div><div class=\"nds-text-input nds-text-input--error\"><div class=\"nds-text-input__label-row\"><label class=\"nds-text-input__label\" for=\"last-name-error\">Last name</label><span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span></div><div class=\"nds-text-input__control-wrap\"><input class=\"nds-text-input__control\" type=\"text\" id=\"last-name-error\" name=\"last-name\" autocomplete=\"family-name\" required aria-invalid=\"true\" aria-describedby=\"last-name-error-msg\" /></div><p class=\"nds-text-input__error\" id=\"last-name-error-msg\" role=\"alert\">Enter your last name</p></div>"
+      }
+    }
+  ]
+}

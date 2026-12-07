@@ -1,0 +1,84 @@
+{
+  "name": "alert",
+  "template": "alert.html",
+  "description": "Shows a message about the page or form people are on.",
+  "attributes": [
+    {
+      "name": "status",
+      "type": "enum",
+      "required": true,
+      "default": "info",
+      "allowedValues": ["info", "success", "warning", "error"],
+      "description": "What the message means. Sets strip, background and border colours."
+    },
+    {
+      "name": "layout",
+      "type": "enum",
+      "required": false,
+      "default": "default",
+      "allowedValues": ["default", "compact"],
+      "description": "Compact has 8px padding for one-line messages."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Optional summary; with a list, say how many problems."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": false,
+      "description": "One or two sentences. Say what to do next."
+    },
+    {
+      "name": "reference",
+      "type": "string",
+      "required": false,
+      "description": "Optional reference number shown large."
+    },
+    {
+      "name": "role",
+      "type": "enum",
+      "required": true,
+      "allowedValues": ["status", "alert"],
+      "description": "alert for error and warning; status for info and success",
+      "aria": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "info",
+      "placeholders": {
+        "message": "Online renewals will be unavailable on Saturday."
+      }
+    },
+    {
+      "id": "success",
+      "placeholders": {
+        "title": "Request sent!",
+        "message": "Your reference number:",
+        "reference": "BC-2026-04817"
+      }
+    },
+    {
+      "id": "warning",
+      "placeholders": {
+        "message": "Your session will end in 5 minutes."
+      }
+    },
+    {
+      "id": "error",
+      "placeholders": {
+        "title": "There is a problem",
+        "message": "The selected file must be smaller than 5MB"
+      }
+    },
+    {
+      "id": "error-problems",
+      "placeholders": {
+        "title": "There were 2 problems"
+      }
+    }
+  ]
+}

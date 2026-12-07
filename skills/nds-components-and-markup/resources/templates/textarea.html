@@ -1,0 +1,85 @@
+<!--
+  NDS Textarea — canonical markup contract.
+  Order: label row, control, hint (below the field), error.
+  Use aria-describedby for hint, countdown or error; aria-invalid="true" when in error.
+  Announce character countdown with aria-live="polite" on the hint element.
+  Default rows="5" (136px). Use CSS resize: vertical on .nds-textarea__control.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example optional -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example with-hint -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example character-count -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="{{rootClass}}">
+  <div class="nds-textarea__label-row">
+    <label class="nds-textarea__label" for="{{textareaId}}">{{label}}</label>{{optionalSpan}}{{requiredMarker}}
+  </div>
+  <textarea
+    class="nds-textarea__control"
+    id="{{textareaId}}"
+    name="{{name}}"{{rowsAttr}}{{maxLengthAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+  >{{valueContent}}</textarea>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->

@@ -1,0 +1,397 @@
+<!--
+  NDS Footer — canonical markup contract.
+  One <footer aria-label="Site footer"> per page (the contentinfo landmark).
+  Layouts: columns (default), split, compact, two-tone (nds-footer--*).
+  Identity links home. Groups are an <h2> plus a <ul> of links (up to 4 × 6).
+  Contact is general enquiries only. Social links have text names; icons are aria-hidden.
+  Cookie settings is a <button type="button" data-nds-cookie-settings>, styled as a link.
+  Legal links and copyright appear in every layout. Nothing collapses on mobile.
+-->
+
+<!-- @example columns -->
+<footer class="nds-footer" aria-label="Site footer">
+  <div class="nds-footer__inner">
+    <div class="nds-footer__identity-row">
+      <a class="nds-footer__identity" href="/">
+        <img class="nds-footer__logo" src="/images/coat-of-arms.png" alt="">
+        <span class="nds-footer__name">
+          <span class="nds-footer__name-prefix">Federal Ministry of</span>
+          <span class="nds-footer__name-text">Communications, Innovation and Digital Economy</span>
+        </span>
+      </a>
+      <div class="nds-footer__social">
+        <p class="nds-footer__social-label">Follow us</p>
+        <ul class="nds-footer__social-list">
+          <li><a class="nds-footer__social-link" href="https://www.facebook.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-facebook"></use></svg>
+            <span class="nds-sr-only">Facebook</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://x.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-x"></use></svg>
+            <span class="nds-sr-only">X</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.instagram.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-instagram"></use></svg>
+            <span class="nds-sr-only">Instagram</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.linkedin.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-linkedin"></use></svg>
+            <span class="nds-sr-only">LinkedIn</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.youtube.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-youtube"></use></svg>
+            <span class="nds-sr-only">YouTube</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="nds-footer__body">
+      <nav class="nds-footer__groups" aria-label="Footer">
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">Services</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/services/passports">Passports</a></li>
+            <li><a class="nds-footer__link" href="/services/visas">Visas and permits</a></li>
+            <li><a class="nds-footer__link" href="/services/citizenship">Citizenship</a></li>
+            <li><a class="nds-footer__link" href="/services/births-and-deaths">Births and deaths</a></li>
+            <li><a class="nds-footer__link" href="/services/fees">Fees and payments</a></li>
+          </ul>
+        </div>
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">About us</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/about">Who we are</a></li>
+            <li><a class="nds-footer__link" href="/about/mandate">Our mandate</a></li>
+            <li><a class="nds-footer__link" href="/about/leadership">Leadership</a></li>
+            <li><a class="nds-footer__link" href="/about/agencies">Agencies</a></li>
+            <li><a class="nds-footer__link" href="/careers">Careers</a></li>
+          </ul>
+        </div>
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">News and media</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/news/press-releases">Press releases</a></li>
+            <li><a class="nds-footer__link" href="/news/speeches">Speeches</a></li>
+            <li><a class="nds-footer__link" href="/news/events">Events</a></li>
+            <li><a class="nds-footer__link" href="/publications">Publications</a></li>
+            <li><a class="nds-footer__link" href="/news/photos">Photo gallery</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="nds-footer__contact">
+        <h2 class="nds-footer__heading">Contact us</h2>
+        <address class="nds-footer__address">
+          <div class="nds-footer__contact-item">
+            <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-mail"></use></svg>
+            <div class="nds-footer__contact-body">
+              <p class="nds-footer__contact-label">Email</p>
+              <a class="nds-footer__contact-value" href="mailto:info@fmic.gov.ng">info@fmic.gov.ng</a>
+            </div>
+          </div>
+          <div class="nds-footer__contact-item">
+            <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-phone"></use></svg>
+            <div class="nds-footer__contact-body">
+              <p class="nds-footer__contact-label">Phone</p>
+              <a class="nds-footer__contact-value" href="tel:+2348001234567">0800 123 4567</a>
+            </div>
+          </div>
+          <div class="nds-footer__contact-item">
+            <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-map-pin"></use></svg>
+            <div class="nds-footer__contact-body">
+              <p class="nds-footer__contact-label">Address</p>
+              <p class="nds-footer__contact-region">Federal Capital Territory</p>
+              <p class="nds-footer__contact-value">Federal Secretariat, Phase 1<br>Shehu Shagari Way, Abuja</p>
+            </div>
+          </div>
+        </address>
+      </div>
+    </div>
+    <div class="nds-footer__legal">
+      <ul class="nds-footer__legal-links">
+        <li><a class="nds-footer__link" href="/privacy">Privacy policy</a></li>
+        <li><button type="button" class="nds-footer__link" data-nds-cookie-settings>Cookie settings</button></li>
+        <li><a class="nds-footer__link" href="/accessibility">Accessibility statement</a></li>
+        <li><a class="nds-footer__link" href="/terms">Terms of use</a></li>
+      </ul>
+      <p class="nds-footer__copyright">© 2026 Federal Ministry of Communications, Innovation and Digital Economy</p>
+    </div>
+  </div>
+</footer>
+<!-- @end -->
+
+<!-- @example split -->
+<footer class="nds-footer nds-footer--split" aria-label="Site footer">
+  <div class="nds-footer__inner">
+    <div class="nds-footer__body">
+      <div class="nds-footer__about">
+        <a class="nds-footer__identity" href="/">
+          <img class="nds-footer__logo" src="/images/coat-of-arms.png" alt="">
+          <span class="nds-footer__name">
+            <span class="nds-footer__name-text">Corporate Affairs Commission</span>
+          </span>
+        </a>
+        <p class="nds-footer__parent">An agency of the <a class="nds-link nds-link--sm" href="https://fmiti.gov.ng">Federal Ministry of Industry, Trade and Investment</a></p>
+        <div class="nds-footer__contact">
+          <h2 class="nds-footer__heading nds-sr-only">Contact us</h2>
+          <address class="nds-footer__address">
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-mail"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Email</p>
+                <a class="nds-footer__contact-value" href="mailto:info@cac.gov.ng">info@cac.gov.ng</a>
+              </div>
+            </div>
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-phone"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Phone</p>
+                <a class="nds-footer__contact-value" href="tel:+2348001234567">0800 123 4567</a>
+              </div>
+            </div>
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-map-pin"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Address</p>
+                <p class="nds-footer__contact-region">Federal Capital Territory</p>
+                <p class="nds-footer__contact-value">Federal Secretariat, Phase 1<br>Shehu Shagari Way, Abuja</p>
+              </div>
+            </div>
+          </address>
+        </div>
+        <div class="nds-footer__social">
+          <ul class="nds-footer__social-list">
+            <li><a class="nds-footer__social-link" href="https://www.facebook.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-facebook"></use></svg>
+              <span class="nds-sr-only">Facebook</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://x.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-x"></use></svg>
+              <span class="nds-sr-only">X</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.instagram.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-instagram"></use></svg>
+              <span class="nds-sr-only">Instagram</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.linkedin.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-linkedin"></use></svg>
+              <span class="nds-sr-only">LinkedIn</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.youtube.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-youtube"></use></svg>
+              <span class="nds-sr-only">YouTube</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+      <nav class="nds-footer__groups" aria-label="Footer">
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">Services</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/services/passports">Passports</a></li>
+            <li><a class="nds-footer__link" href="/services/visas">Visas and permits</a></li>
+            <li><a class="nds-footer__link" href="/services/citizenship">Citizenship</a></li>
+            <li><a class="nds-footer__link" href="/services/births-and-deaths">Births and deaths</a></li>
+            <li><a class="nds-footer__link" href="/services/fees">Fees and payments</a></li>
+          </ul>
+        </div>
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">About us</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/about">Who we are</a></li>
+            <li><a class="nds-footer__link" href="/about/mandate">Our mandate</a></li>
+            <li><a class="nds-footer__link" href="/about/leadership">Leadership</a></li>
+            <li><a class="nds-footer__link" href="/about/agencies">Agencies</a></li>
+            <li><a class="nds-footer__link" href="/careers">Careers</a></li>
+          </ul>
+        </div>
+        <div class="nds-footer__group">
+          <h2 class="nds-footer__heading">News and media</h2>
+          <ul class="nds-footer__links">
+            <li><a class="nds-footer__link" href="/news/press-releases">Press releases</a></li>
+            <li><a class="nds-footer__link" href="/news/speeches">Speeches</a></li>
+            <li><a class="nds-footer__link" href="/news/events">Events</a></li>
+            <li><a class="nds-footer__link" href="/publications">Publications</a></li>
+            <li><a class="nds-footer__link" href="/news/photos">Photo gallery</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="nds-footer__legal">
+      <ul class="nds-footer__legal-links">
+        <li><a class="nds-footer__link" href="/privacy">Privacy policy</a></li>
+        <li><button type="button" class="nds-footer__link" data-nds-cookie-settings>Cookie settings</button></li>
+        <li><a class="nds-footer__link" href="/accessibility">Accessibility statement</a></li>
+        <li><a class="nds-footer__link" href="/terms">Terms of use</a></li>
+      </ul>
+      <p class="nds-footer__copyright">© 2026 Corporate Affairs Commission</p>
+    </div>
+  </div>
+</footer>
+<!-- @end -->
+
+<!-- @example compact -->
+<footer class="nds-footer nds-footer--compact" aria-label="Site footer">
+  <div class="nds-footer__inner">
+    <div class="nds-footer__identity-row">
+      <a class="nds-footer__identity" href="/">
+        <img class="nds-footer__logo" src="/images/coat-of-arms.png" alt="">
+        <span class="nds-footer__name">
+          <span class="nds-footer__name-prefix">Federal Ministry of</span>
+          <span class="nds-footer__name-text">Communications, Innovation and Digital Economy</span>
+        </span>
+      </a>
+      <div class="nds-footer__social">
+        <p class="nds-footer__social-label">Follow us</p>
+        <ul class="nds-footer__social-list">
+          <li><a class="nds-footer__social-link" href="https://www.facebook.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-facebook"></use></svg>
+            <span class="nds-sr-only">Facebook</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://x.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-x"></use></svg>
+            <span class="nds-sr-only">X</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.instagram.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-instagram"></use></svg>
+            <span class="nds-sr-only">Instagram</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.linkedin.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-linkedin"></use></svg>
+            <span class="nds-sr-only">LinkedIn</span>
+          </a></li>
+          <li><a class="nds-footer__social-link" href="https://www.youtube.com/">
+            <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-youtube"></use></svg>
+            <span class="nds-sr-only">YouTube</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="nds-footer__legal">
+      <ul class="nds-footer__legal-links">
+        <li><a class="nds-footer__link" href="/privacy">Privacy policy</a></li>
+        <li><button type="button" class="nds-footer__link" data-nds-cookie-settings>Cookie settings</button></li>
+        <li><a class="nds-footer__link" href="/accessibility">Accessibility statement</a></li>
+        <li><a class="nds-footer__link" href="/terms">Terms of use</a></li>
+      </ul>
+      <p class="nds-footer__copyright">© 2026 Federal Ministry of Communications, Innovation and Digital Economy</p>
+    </div>
+  </div>
+</footer>
+<!-- @end -->
+
+<!-- @example two-tone -->
+<footer class="nds-footer nds-footer--two-tone" aria-label="Site footer">
+  <div class="nds-footer__band">
+    <div class="nds-footer__inner">
+      <div class="nds-footer__body">
+        <div class="nds-footer__contact">
+          <h2 class="nds-footer__heading">Contact us</h2>
+          <address class="nds-footer__address">
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-mail"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Email</p>
+                <a class="nds-footer__contact-value" href="mailto:info@fmic.gov.ng">info@fmic.gov.ng</a>
+              </div>
+            </div>
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-phone"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Phone</p>
+                <a class="nds-footer__contact-value" href="tel:+2348001234567">0800 123 4567</a>
+              </div>
+            </div>
+            <div class="nds-footer__contact-item">
+              <svg class="nds-footer__contact-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-map-pin"></use></svg>
+              <div class="nds-footer__contact-body">
+                <p class="nds-footer__contact-label">Address</p>
+                <p class="nds-footer__contact-region">Federal Capital Territory</p>
+                <p class="nds-footer__contact-value">Federal Secretariat, Phase 1<br>Shehu Shagari Way, Abuja</p>
+              </div>
+            </div>
+          </address>
+        </div>
+        <nav class="nds-footer__groups" aria-label="Footer">
+          <div class="nds-footer__group">
+            <h2 class="nds-footer__heading">Services</h2>
+            <ul class="nds-footer__links">
+              <li><a class="nds-footer__link" href="/services/passports">Passports</a></li>
+              <li><a class="nds-footer__link" href="/services/visas">Visas and permits</a></li>
+              <li><a class="nds-footer__link" href="/services/citizenship">Citizenship</a></li>
+              <li><a class="nds-footer__link" href="/services/births-and-deaths">Births and deaths</a></li>
+              <li><a class="nds-footer__link" href="/services/fees">Fees and payments</a></li>
+            </ul>
+          </div>
+          <div class="nds-footer__group">
+            <h2 class="nds-footer__heading">About us</h2>
+            <ul class="nds-footer__links">
+              <li><a class="nds-footer__link" href="/about">Who we are</a></li>
+              <li><a class="nds-footer__link" href="/about/mandate">Our mandate</a></li>
+              <li><a class="nds-footer__link" href="/about/leadership">Leadership</a></li>
+              <li><a class="nds-footer__link" href="/about/agencies">Agencies</a></li>
+              <li><a class="nds-footer__link" href="/careers">Careers</a></li>
+            </ul>
+          </div>
+          <div class="nds-footer__group">
+            <h2 class="nds-footer__heading">News and media</h2>
+            <ul class="nds-footer__links">
+              <li><a class="nds-footer__link" href="/news/press-releases">Press releases</a></li>
+              <li><a class="nds-footer__link" href="/news/speeches">Speeches</a></li>
+              <li><a class="nds-footer__link" href="/news/events">Events</a></li>
+              <li><a class="nds-footer__link" href="/publications">Publications</a></li>
+              <li><a class="nds-footer__link" href="/news/photos">Photo gallery</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="nds-footer__band nds-footer__band--muted">
+    <div class="nds-footer__inner">
+      <div class="nds-footer__identity-row">
+        <a class="nds-footer__identity" href="/">
+          <img class="nds-footer__logo" src="/images/coat-of-arms.png" alt="">
+          <span class="nds-footer__name">
+            <span class="nds-footer__name-prefix">Federal Ministry of</span>
+            <span class="nds-footer__name-text">Communications, Innovation and Digital Economy</span>
+          </span>
+        </a>
+        <div class="nds-footer__social">
+          <p class="nds-footer__social-label">Follow us</p>
+          <ul class="nds-footer__social-list">
+            <li><a class="nds-footer__social-link" href="https://www.facebook.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-facebook"></use></svg>
+              <span class="nds-sr-only">Facebook</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://x.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-x"></use></svg>
+              <span class="nds-sr-only">X</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.instagram.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-instagram"></use></svg>
+              <span class="nds-sr-only">Instagram</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.linkedin.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-linkedin"></use></svg>
+              <span class="nds-sr-only">LinkedIn</span>
+            </a></li>
+            <li><a class="nds-footer__social-link" href="https://www.youtube.com/">
+              <svg class="nds-footer__social-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-social-youtube"></use></svg>
+              <span class="nds-sr-only">YouTube</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nds-footer__legal">
+        <ul class="nds-footer__legal-links">
+          <li><a class="nds-footer__link" href="/privacy">Privacy policy</a></li>
+          <li><button type="button" class="nds-footer__link" data-nds-cookie-settings>Cookie settings</button></li>
+          <li><a class="nds-footer__link" href="/accessibility">Accessibility statement</a></li>
+          <li><a class="nds-footer__link" href="/terms">Terms of use</a></li>
+        </ul>
+        <p class="nds-footer__copyright">© 2026 Federal Ministry of Communications, Innovation and Digital Economy</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- @end -->

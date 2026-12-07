@@ -1,0 +1,96 @@
+{
+  "name": "card",
+  "template": "card.html",
+  "description": "Presents one self-contained item, such as a news story, a service or a report, with a short summary.",
+  "attributes": [
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Clickable cards. The whole card goes here. Leave it out for static cards."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Says what the item is. Required on clickable cards, where it is the link text. Can be left out for image-led static cards."
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "required": true,
+      "description": "One or two sentences."
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "required": false,
+      "description": "One line, such as the date."
+    },
+    {
+      "name": "image",
+      "type": "object",
+      "required": false,
+      "aria": true,
+      "description": "src, alt and ratio. ratio is 1:1, 3:4, 4:3, 4:5, 5:4, 9:16 or 16:9 and defaults to 4:3. alt is empty when the image is decorative."
+    },
+    {
+      "name": "direction",
+      "type": "enum",
+      "required": false,
+      "default": "vertical",
+      "allowedValues": ["vertical", "horizontal"],
+      "description": "horizontal puts the image at the side, for featured items in wide columns."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "required": false,
+      "default": "small",
+      "allowedValues": ["small", "large"],
+      "description": "large has more padding and a larger title and body."
+    },
+    {
+      "name": "padding",
+      "type": "enum",
+      "required": false,
+      "default": "padded",
+      "allowedValues": ["padded", "full-bleed"],
+      "description": "full-bleed has no fill, border or side padding, so cards line up in a grid."
+    },
+    {
+      "name": "actions",
+      "type": "array",
+      "required": false,
+      "description": "Static cards only: one link, or one or two buttons. Never a link and buttons together."
+    }
+  ],
+  "examples": [
+    {
+      "id": "clickable",
+      "description": "Clickable: the whole card is one link, named by its title",
+      "placeholders": {
+        "href": "/news/national-postcode-system",
+        "imageSrc": "/images/news/postcode.jpg",
+        "imageAlt": ""
+      }
+    },
+    {
+      "id": "static",
+      "description": "Static, horizontal and large: the card holds its own button",
+      "placeholders": {
+        "imageSrc": "/images/news/postcode.jpg",
+        "imageAlt": ""
+      }
+    },
+    {
+      "id": "full-bleed",
+      "description": "Full bleed: no fill, border or side padding, for grids",
+      "placeholders": {
+        "href": "/news/national-postcode-system",
+        "imageSrc": "/images/news/postcode.jpg",
+        "imageAlt": ""
+      }
+    }
+  ]
+}

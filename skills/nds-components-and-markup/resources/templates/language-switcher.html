@@ -1,0 +1,76 @@
+<!--
+  NDS Language switcher — canonical markup contract.
+  Navigation landmark with a button trigger and a plain list of locale links (Form/Select menu styles).
+  The button uses aria-expanded and aria-controls. Each link has lang and hreflang, and the current
+  language has aria-current="true". The list is not a listbox: the options are links, so they carry
+  no listbox or option roles. Close the menu on Escape (focus returns to the button), on Tab out,
+  on a click outside, and after a language is picked.
+  The menu has no header; menuHeaderHtml stays empty unless a site adds one.
+  Globe and caret use the icon sprite (#nds-icon-globe, #nds-icon-caret, #nds-icon-check on chosen option).
+-->
+
+<!-- @example default -->
+<nav class="{{rootClass}}{{sizeClass}}" aria-label="{{navLabel}}">
+  <div class="nds-language-switcher__inner">
+    <button
+      type="button"
+      class="nds-language-switcher__trigger"
+      id="{{triggerId}}"
+      aria-expanded="{{ariaExpanded}}"
+      aria-controls="{{menuId}}"
+      aria-label="{{triggerAccessibleName}}"
+    >
+      <span class="nds-language-switcher__icon" aria-hidden="true">
+        <svg class="nds-language-switcher__icon-svg" focusable="false">
+          <use href="#nds-icon-globe"></use>
+        </svg>
+      </span>
+      <span class="nds-language-switcher__current">{{currentLabel}}</span>
+      <span class="nds-language-switcher__caret" aria-hidden="true">
+        <svg class="nds-language-switcher__caret-svg" focusable="false">
+          <use href="#nds-icon-caret"></use>
+        </svg>
+      </span>
+    </button>
+    <div class="nds-select__menu nds-language-switcher__menu" id="{{menuId}}"{{menuHiddenAttr}}>
+      {{menuHeaderHtml}}
+      <ul class="nds-select__menu-list nds-language-switcher__list">
+        {{languagesListHtml}}
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- @end -->
+
+<!-- @example open -->
+<nav class="{{rootClass}}{{sizeClass}}" aria-label="{{navLabel}}">
+  <div class="nds-language-switcher__inner">
+    <button
+      type="button"
+      class="nds-language-switcher__trigger"
+      id="{{triggerId}}"
+      aria-expanded="{{ariaExpanded}}"
+      aria-controls="{{menuId}}"
+      aria-label="{{triggerAccessibleName}}"
+    >
+      <span class="nds-language-switcher__icon" aria-hidden="true">
+        <svg class="nds-language-switcher__icon-svg" focusable="false">
+          <use href="#nds-icon-globe"></use>
+        </svg>
+      </span>
+      <span class="nds-language-switcher__current">{{currentLabel}}</span>
+      <span class="nds-language-switcher__caret" aria-hidden="true">
+        <svg class="nds-language-switcher__caret-svg" focusable="false">
+          <use href="#nds-icon-caret"></use>
+        </svg>
+      </span>
+    </button>
+    <div class="nds-select__menu nds-language-switcher__menu" id="{{menuId}}"{{menuHiddenAttr}}>
+      {{menuHeaderHtml}}
+      <ul class="nds-select__menu-list nds-language-switcher__list">
+        {{languagesListHtml}}
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- @end -->

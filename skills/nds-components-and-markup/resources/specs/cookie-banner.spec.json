@@ -1,0 +1,71 @@
+{
+  "name": "cookie-banner",
+  "template": "cookie-banner.html",
+  "description": "Asks people to accept or reject non-essential cookies before anything is stored.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Optional. One line. Defaults to “We use cookies to improve this website”."
+    },
+    {
+      "name": "messageLead",
+      "type": "string",
+      "required": false,
+      "description": "Body text before the Privacy Policy link."
+    },
+    {
+      "name": "privacyHref",
+      "type": "string",
+      "required": true,
+      "description": "Required. Where the Privacy Policy link goes."
+    },
+    {
+      "name": "privacyLinkText",
+      "type": "string",
+      "required": false,
+      "description": "Link label. Defaults to “Privacy Policy”."
+    },
+    {
+      "name": "messageTail",
+      "type": "string",
+      "required": false,
+      "description": "Text after the link, usually a full stop."
+    },
+    {
+      "name": "acceptLabel",
+      "type": "string",
+      "required": false,
+      "description": "Accept button label. Defaults to “Accept”."
+    },
+    {
+      "name": "rejectLabel",
+      "type": "string",
+      "required": false,
+      "description": "Reject button label. Defaults to “Reject”."
+    },
+    {
+      "name": "placement",
+      "type": "enum",
+      "required": false,
+      "default": "bottom-right",
+      "allowedValues": ["bottom-right", "bottom-left"],
+      "description": "Page corner. Default bottom-right (fixed). Use class nds-cookie--bottom-left for bottom-left. Docs demos centre the banner for viewing only."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "placeholders": {
+        "title": "We use cookies to improve this website",
+        "messageLead": "We’d like to use cookies to understand how people use this site and improve it. You can accept or reject them. Read our ",
+        "privacyHref": "/privacy",
+        "privacyLinkText": "Privacy Policy",
+        "messageTail": ".",
+        "acceptLabel": "Accept",
+        "rejectLabel": "Reject"
+      }
+    }
+  ]
+}

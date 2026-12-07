@@ -1,0 +1,111 @@
+<!--
+  NDS Combo box — canonical markup contract.
+  WAI-ARIA combobox: input role="combobox" with aria-expanded, aria-controls, aria-autocomplete="list"
+  and a ul role="listbox". Announce match counts with aria-live="polite".
+  The list reuses .nds-select__menu / .nds-select__menu-list option styles.
+  Chevron: #nds-icon-caret. Error icon: #nds-icon-error.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <div class="nds-combo-box__label-row">
+    <label class="nds-combo-box__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-combo-box__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-combo-box__control-wrap">
+    <input
+      class="nds-combo-box__control"
+      id="{{inputId}}"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-expanded="{{expanded}}"
+      aria-controls="{{listboxId}}"{{ariaDescribedByAttr}}{{ariaInvalidAttr}}{{disabledAttr}}{{valueAttr}}
+    />
+    <span class="nds-combo-box__icon" aria-hidden="true">
+      <svg class="nds-combo-box__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{menuBlock}}{{hintBlock}}{{errorBlock}}{{liveBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example open -->
+<div class="{{rootClass}}">
+  <div class="nds-combo-box__label-row">
+    <label class="nds-combo-box__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-combo-box__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-combo-box__control-wrap">
+    <input
+      class="nds-combo-box__control"
+      id="{{inputId}}"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-expanded="{{expanded}}"
+      aria-controls="{{listboxId}}"{{ariaDescribedByAttr}}{{ariaInvalidAttr}}{{disabledAttr}}{{valueAttr}}
+    />
+    <span class="nds-combo-box__icon" aria-hidden="true">
+      <svg class="nds-combo-box__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{menuBlock}}{{hintBlock}}{{errorBlock}}{{liveBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example open-no-results -->
+<div class="{{rootClass}}">
+  <div class="nds-combo-box__label-row">
+    <label class="nds-combo-box__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-combo-box__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-combo-box__control-wrap">
+    <input
+      class="nds-combo-box__control"
+      id="{{inputId}}"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-expanded="{{expanded}}"
+      aria-controls="{{listboxId}}"{{ariaDescribedByAttr}}{{ariaInvalidAttr}}{{disabledAttr}}{{valueAttr}}
+    />
+    <span class="nds-combo-box__icon" aria-hidden="true">
+      <svg class="nds-combo-box__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{menuBlock}}{{hintBlock}}{{errorBlock}}{{liveBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="{{rootClass}}">
+  <div class="nds-combo-box__label-row">
+    <label class="nds-combo-box__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-combo-box__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-combo-box__control-wrap">
+    <input
+      class="nds-combo-box__control"
+      id="{{inputId}}"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-expanded="{{expanded}}"
+      aria-controls="{{listboxId}}"{{ariaDescribedByAttr}}{{ariaInvalidAttr}}{{disabledAttr}}{{valueAttr}}
+    />
+    <span class="nds-combo-box__icon" aria-hidden="true">
+      <svg class="nds-combo-box__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{menuBlock}}{{hintBlock}}{{errorBlock}}{{liveBlock}}
+</div>
+<!-- @end -->

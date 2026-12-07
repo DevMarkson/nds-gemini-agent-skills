@@ -1,0 +1,30 @@
+<!--
+  NDS Cookie banner — canonical markup contract.
+  Labelled region (not a modal): section[aria-labelledby] pointing at the title id.
+  Accept: nds-button--secondary md · Reject: nds-button--tertiary md.
+  Privacy Policy: nds-link md, status/info colour.
+  Default placement: fixed bottom-right (styles). Optional: class="nds-cookie nds-cookie--bottom-left".
+  Docs demos centre the banner for viewing only — that centring is not exported.
+-->
+
+<!-- @example default -->
+<section class="nds-cookie" aria-labelledby="cookie-title">
+  <div class="nds-cookie__frame">
+    <div class="nds-cookie__strip" aria-hidden="true"></div>
+    <div class="nds-cookie__panel">
+      <div class="nds-cookie__inner">
+        <div class="nds-cookie__content">
+          <h2 class="nds-cookie__title" id="cookie-title">{{title}}</h2>
+          <p class="nds-cookie__message">
+            <span class="nds-cookie__message-lead">{{messageLead}}</span><a class="nds-link nds-link--md" href="{{privacyHref}}">{{privacyLinkText}}</a><span class="nds-cookie__message-tail">{{messageTail}}</span>
+          </p>
+        </div>
+        <div class="nds-cookie__actions">
+          <button type="button" class="nds-button nds-button--secondary nds-button--md">{{acceptLabel}}</button>
+          <button type="button" class="nds-button nds-button--tertiary nds-button--md">{{rejectLabel}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @end -->

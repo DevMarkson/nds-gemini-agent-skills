@@ -1,0 +1,164 @@
+<!--
+  NDS File upload — canonical markup contract.
+  Use a real input type="file" with label for=, and aria-describedby for hint and error.
+  Announce the chosen file in a polite live region. Never replace the input with a div.
+-->
+
+<!-- @example default -->
+<div class="nds-file-upload">
+  <div class="nds-file-upload__label-row">
+    <label class="nds-file-upload__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-file-upload__zone">
+    <input
+      class="nds-file-upload__input"
+      type="file"
+      id="{{inputId}}"
+      name="{{name}}"
+      accept="{{accept}}"{{multipleAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+    />
+    <div class="nds-file-upload__empty">
+      <label class="nds-file-upload__choose nds-button nds-button--secondary nds-button--md" for="{{inputId}}">{{chooseLabel}}</label>
+      <div class="nds-file-upload__prompt">
+        <span class="nds-file-upload__empty-text">{{emptyText}}</span>
+        <span class="nds-file-upload__drop-hint">{{dropHint}}</span>
+      </div>
+    </div>
+  </div>
+  <p class="nds-file-upload__hint" id="{{hintId}}">{{hint}}</p>
+</div>
+<!-- @end -->
+
+<!-- @example selected -->
+<div class="nds-file-upload nds-file-upload--selected">
+  <div class="nds-file-upload__label-row">
+    <label class="nds-file-upload__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-file-upload__zone">
+    <input
+      class="nds-file-upload__input"
+      type="file"
+      id="{{inputId}}"
+      name="{{name}}"
+      accept="{{accept}}"{{multipleAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+    />
+    <div class="nds-file-upload__file">
+      <label class="nds-file-upload__change nds-button nds-button--tertiary nds-button--md" for="{{inputId}}">{{changeLabel}}</label>
+      <div class="nds-file-upload__meta">
+        <svg class="nds-file-upload__file-icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-file"></use>
+        </svg>
+        <div class="nds-file-upload__file-text">
+          <span class="nds-file-upload__name">{{fileName}}</span>
+          <span class="nds-file-upload__details">{{fileDetails}}</span>
+        </div>
+      </div>
+      <button type="button" class="nds-file-upload__remove nds-button nds-button--tertiary nds-button--sm nds-button--icon-only" aria-label="{{removeLabel}}">
+        <svg class="nds-button__icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-close"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p class="nds-file-upload__hint" id="{{hintId}}">{{hint}}</p>
+  <p class="nds-sr-only" id="{{liveRegionId}}" aria-live="polite" aria-atomic="true">{{fileName}} selected</p>
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="nds-file-upload nds-file-upload--selected nds-file-upload--error">
+  <div class="nds-file-upload__label-row">
+    <label class="nds-file-upload__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-file-upload__zone">
+    <input
+      class="nds-file-upload__input"
+      type="file"
+      id="{{inputId}}"
+      name="{{name}}"
+      accept="{{accept}}"{{multipleAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+    />
+    <div class="nds-file-upload__file">
+      <label class="nds-file-upload__change nds-button nds-button--tertiary nds-button--md" for="{{inputId}}">{{changeLabel}}</label>
+      <div class="nds-file-upload__meta">
+        <svg class="nds-file-upload__file-icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-file"></use>
+        </svg>
+        <div class="nds-file-upload__file-text">
+          <span class="nds-file-upload__name">{{fileName}}</span>
+          <span class="nds-file-upload__details">{{fileDetails}}</span>
+        </div>
+      </div>
+      <button type="button" class="nds-file-upload__remove nds-button nds-button--tertiary nds-button--sm nds-button--icon-only" aria-label="{{removeLabel}}">
+        <svg class="nds-button__icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-close"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p class="nds-file-upload__error" id="{{errorId}}" role="alert">
+    <svg class="nds-file-upload__error-icon" width="20" height="20" focusable="false" aria-hidden="true">
+      <use href="#nds-icon-error"></use>
+    </svg>
+    <span>{{errorMessage}}</span>
+  </p>
+  <p class="nds-file-upload__hint" id="{{hintId}}">{{hint}}</p>
+  <p class="nds-sr-only" id="{{liveRegionId}}" aria-live="polite" aria-atomic="true">{{fileName}} selected</p>
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="nds-file-upload nds-file-upload--disabled">
+  <div class="nds-file-upload__label-row">
+    <label class="nds-file-upload__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-file-upload__zone">
+    <input
+      class="nds-file-upload__input"
+      type="file"
+      id="{{inputId}}"
+      name="{{name}}"
+      accept="{{accept}}"{{multipleAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+    />
+    <div class="nds-file-upload__empty">
+      <label class="nds-file-upload__choose nds-button nds-button--secondary nds-button--md" for="{{inputId}}">{{chooseLabel}}</label>
+      <div class="nds-file-upload__prompt">
+        <span class="nds-file-upload__empty-text">{{emptyText}}</span>
+        <span class="nds-file-upload__drop-hint">{{dropHint}}</span>
+      </div>
+    </div>
+  </div>
+  <p class="nds-file-upload__hint" id="{{hintId}}">{{hint}}</p>
+</div>
+<!-- @end -->
+
+<!-- @example reject-extra -->
+<div class="nds-file-upload nds-file-upload--error">
+  <div class="nds-file-upload__label-row">
+    <label class="nds-file-upload__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-file-upload__zone">
+    <input
+      class="nds-file-upload__input"
+      type="file"
+      id="{{inputId}}"
+      name="{{name}}"
+      accept="{{accept}}"{{multipleAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+    />
+    <div class="nds-file-upload__empty">
+      <label class="nds-file-upload__choose nds-button nds-button--secondary nds-button--md" for="{{inputId}}">{{chooseLabel}}</label>
+      <div class="nds-file-upload__prompt">
+        <span class="nds-file-upload__empty-text">{{emptyText}}</span>
+        <span class="nds-file-upload__drop-hint">{{dropHint}}</span>
+      </div>
+    </div>
+  </div>
+  <p class="nds-file-upload__error" id="{{errorId}}" role="alert">
+    <svg class="nds-file-upload__error-icon" width="20" height="20" focusable="false" aria-hidden="true">
+      <use href="#nds-icon-error"></use>
+    </svg>
+    <span>{{errorMessage}}</span>
+  </p>
+  <p class="nds-file-upload__hint" id="{{hintId}}">{{hint}}</p>
+</div>
+<!-- @end -->

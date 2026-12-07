@@ -1,0 +1,140 @@
+{
+  "name": "button",
+  "template": "button.html",
+  "description": "Button for actions; anchor variant for navigation.",
+  "attributes": [
+    {
+      "name": "variant",
+      "type": "enum",
+      "required": true,
+      "default": "primary",
+      "allowedValues": ["primary", "secondary", "tertiary", "outline", "special"],
+      "description": "Visual style"
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "required": true,
+      "default": "md",
+      "allowedValues": ["sm", "md"],
+      "description": "Padding and font size"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible button text"
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds nds-button--full-width when true"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Native disabled or aria-disabled on links"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "Link variant only"
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "aria": true,
+      "description": "Required for icon-only buttons; must not be set when a visible label is shown"
+    }
+  ],
+  "examples": [
+    {
+      "id": "action",
+      "description": "Default action button",
+      "placeholders": {
+        "variant": "primary",
+        "size": "md",
+        "label": "Continue",
+        "fullWidthClass": "",
+        "disabledAttr": ""
+      }
+    },
+    {
+      "id": "action-icon",
+      "description": "Action button with trailing decorative icon",
+      "placeholders": {
+        "variant": "primary",
+        "size": "md",
+        "label": "Continue",
+        "fullWidthClass": "",
+        "disabledAttr": "",
+        "iconHref": "#nds-icon-arrow-right"
+      }
+    },
+    {
+      "id": "icon-only",
+      "description": "Icon-only action; requires aria-label and no visible text",
+      "placeholders": {
+        "variant": "primary",
+        "size": "md",
+        "ariaLabel": "Continue",
+        "disabledAttr": "",
+        "iconHref": "#nds-icon-arrow-right"
+      }
+    },
+    {
+      "id": "link",
+      "description": "Navigation as anchor",
+      "placeholders": {
+        "variant": "secondary",
+        "size": "md",
+        "label": "Learn more",
+        "href": "/about",
+        "fullWidthClass": ""
+      }
+    },
+    {
+      "id": "link-icon",
+      "description": "Navigation anchor with trailing icon",
+      "placeholders": {
+        "variant": "secondary",
+        "size": "md",
+        "label": "Learn more",
+        "href": "/about",
+        "fullWidthClass": "",
+        "iconHref": "#nds-icon-arrow-right"
+      }
+    },
+    {
+      "id": "link-disabled",
+      "description": "Disabled navigation link (aria-disabled, not disabled attribute)",
+      "placeholders": {
+        "variant": "secondary",
+        "size": "md",
+        "label": "Unavailable",
+        "fullWidthClass": ""
+      }
+    },
+    {
+      "id": "submit",
+      "description": "Form submit",
+      "placeholders": {
+        "variant": "primary",
+        "size": "md",
+        "label": "Submit application",
+        "fullWidthClass": " nds-button--full-width"
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled button state",
+      "placeholders": {
+        "variant": "outline",
+        "size": "md",
+        "label": "Unavailable"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<!--
+  NDS Banner — canonical markup contract.
+  Site-wide: section[aria-label="Site announcement"] before the header; dismiss always present.
+  Official: section[aria-label="Official website"]; not dismissible.
+  Do not use role="alert".
+-->
+
+<!-- @example site-wide-with-link -->
+<section class="nds-banner nds-banner--site-wide" aria-label="Site announcement">
+  <div class="nds-banner__inner">
+    <div class="nds-banner__layout">
+      <div class="nds-banner__content">
+        <p class="nds-banner__message">{{message}}</p>
+        <div class="nds-banner__link-row">
+          <a class="nds-link nds-link--md nds-banner__link" href="{{linkHref}}">{{linkText}}</a>
+        </div>
+      </div>
+      <button type="button" class="nds-banner__dismiss" aria-label="Dismiss announcement">
+        <svg class="nds-banner__dismiss-icon" width="24" height="24" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-close"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- @end -->
+
+<!-- @example site-wide-no-link -->
+<section class="nds-banner nds-banner--site-wide" aria-label="Site announcement">
+  <div class="nds-banner__inner">
+    <div class="nds-banner__layout">
+      <div class="nds-banner__content">
+        <p class="nds-banner__message">{{message}}</p>
+      </div>
+      <button type="button" class="nds-banner__dismiss" aria-label="Dismiss announcement">
+        <svg class="nds-banner__dismiss-icon" width="24" height="24" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-close"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- @end -->
+
+<!-- @example site-wide-short -->
+<section class="nds-banner nds-banner--site-wide nds-banner--short" aria-label="Site announcement">
+  <div class="nds-banner__inner">
+    <div class="nds-banner__layout">
+      <div class="nds-banner__content">
+        <p class="nds-banner__message">{{message}}</p>
+      </div>
+      <button type="button" class="nds-banner__dismiss" aria-label="Dismiss announcement">
+        <svg class="nds-banner__dismiss-icon" width="24" height="24" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-close"></use>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- @end -->
+
+<!-- @example official -->
+<section class="nds-banner nds-banner--official" aria-label="Official website">
+  <div class="nds-banner__inner">
+    <div class="nds-banner__official">
+      <svg class="nds-banner__official-icon" width="16" height="16" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-shield-check"></use>
+      </svg>
+      <p class="nds-banner__official-text">
+        <span class="nds-banner__official-text--short">Official government website</span>
+        <span class="nds-banner__official-text--full">An official website of the Federal Government of Nigeria</span>
+      </p>
+      <a class="nds-link" href="{{knowHref}}">{{knowText}}</a>
+    </div>
+  </div>
+</section>
+<!-- @end -->
+
+<!-- @example official-contact -->
+<section class="nds-banner nds-banner--official" aria-label="Official website">
+  <div class="nds-banner__inner">
+    <div class="nds-banner__official">
+      <svg class="nds-banner__official-icon" width="16" height="16" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-shield-check"></use>
+      </svg>
+      <p class="nds-banner__official-text">
+        <span class="nds-banner__official-text--short">Official government website</span>
+        <span class="nds-banner__official-text--full">An official website of the Federal Government of Nigeria</span>
+      </p>
+      <a class="nds-link" href="{{knowHref}}">{{knowText}}</a>
+      <div class="nds-banner__contact">
+        <a class="nds-link" href="{{phoneHref}}">{{phoneText}}</a>
+        <a class="nds-link" href="{{emailHref}}">{{emailText}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @end -->

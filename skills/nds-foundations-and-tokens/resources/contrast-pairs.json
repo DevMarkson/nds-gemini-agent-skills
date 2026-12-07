@@ -1,0 +1,146 @@
+[
+  {
+    "name": "primary text on canvas",
+    "foreground": "color.text.primary",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "secondary text on canvas",
+    "foreground": "color.text.secondary",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary text on muted surface",
+    "foreground": "color.text.primary",
+    "background": "color.surface.muted",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary action text on primary action",
+    "foreground": "color.action.primary.text",
+    "background": "color.action.primary.default",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary action text on primary hover",
+    "foreground": "color.action.primary.text",
+    "background": "color.action.primary.hover",
+    "minRatio": 4.5
+  },
+  {
+    "name": "secondary action text on secondary action",
+    "foreground": "color.action.secondary.text",
+    "background": "color.action.secondary.default",
+    "minRatio": 4.5
+  },
+  {
+    "name": "tertiary action text on tertiary action",
+    "foreground": "color.action.tertiary.text",
+    "background": "color.action.tertiary.default",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary action as text on canvas (outline button)",
+    "foreground": "color.action.primary.default",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "link text on canvas",
+    "foreground": "color.text.link",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "link hover on canvas",
+    "foreground": "color.action.primary.hover",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "link pressed on canvas",
+    "foreground": "color.action.primary.pressed",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary hover as text on primary subtle (selected items)",
+    "foreground": "color.action.primary.hover",
+    "background": "color.action.primary.subtle",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary text on info bg",
+    "foreground": "color.text.primary",
+    "background": "color.status.info.bg",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary text on success bg",
+    "foreground": "color.text.primary",
+    "background": "color.status.success.bg",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary text on warning bg",
+    "foreground": "color.text.primary",
+    "background": "color.status.warning.bg",
+    "minRatio": 4.5
+  },
+  {
+    "name": "primary text on error bg",
+    "foreground": "color.text.primary",
+    "background": "color.status.error.bg",
+    "minRatio": 4.5
+  },
+  {
+    "name": "error text on canvas",
+    "foreground": "color.status.error.surface",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "info text on canvas",
+    "foreground": "color.status.info.surface",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "warning text on canvas",
+    "foreground": "color.status.warning.surface",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "info link hover on canvas",
+    "foreground": "color.status.info.hover",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "info link pressed on canvas",
+    "foreground": "color.status.info.pressed",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "visited link text on canvas",
+    "foreground": "color.text.muted",
+    "background": "color.surface.canvas",
+    "minRatio": 4.5
+  },
+  {
+    "name": "white text on report button",
+    "foreground": "color.text.white",
+    "background": "color.static.naija-red",
+    "minRatio": 4.5
+  },
+  {
+    "name": "active field border on canvas",
+    "foreground": "color.border.dark",
+    "background": "color.surface.canvas",
+    "minRatio": 3
+  }
+]

@@ -1,0 +1,192 @@
+<!--
+  NDS Data table — canonical markup contract.
+  A reading table with <caption>, column headers <th scope="col"> and row headers <th scope="row"> in the first column.
+  Sortable: each sortable column header is a <button> inside <th>; use aria-sort on the sorted column.
+  Do not use role="grid". On small viewports, wrap the table in a focusable scroll region (see sortable example).
+
+  Design (Figma · 01 Library – Foundations, approved):
+  - Data table canvas: https://www.figma.com/design/4nZaCkVnf09GSrEwu0BT5h/01-Library-%E2%80%93-Foundations--WIP-?node-id=2281-2&m=dev
+  - Table · Sortable (960px): node-id=2282-100 · Default: 2282-22 · Mobile scroll: 2282-193 (343px viewport)
+  - Table header states: 2281-69 · Sort icons: 2281-14 · Component docs: 2286-486
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <p class="nds-data-table__caption" id="{{captionId}}">{{caption}}</p>
+  <table class="nds-data-table__table">
+    <caption class="nds-sr-only">{{caption}}</caption>
+    <colgroup>
+      <col class="nds-data-table__col-office" />
+      <col class="nds-data-table__col-state" />
+      <col class="nds-data-table__col-applications" />
+      <col class="nds-data-table__col-approved" />
+      <col class="nds-data-table__col-average-wait" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col" class="nds-data-table__col--text nds-data-table__col--lead">Office</th>
+        <th scope="col" class="nds-data-table__col--text">State</th>
+        <th scope="col" class="nds-data-table__col--numeric">Applications</th>
+        <th scope="col" class="nds-data-table__col--numeric">Approved</th>
+        <th scope="col" class="nds-data-table__col--numeric">Average wait (days)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Ikoyi</th>
+        <td>Lagos</td>
+        <td class="nds-data-table__cell--numeric">1,284</td>
+        <td class="nds-data-table__cell--numeric">1,190</td>
+        <td class="nds-data-table__cell--numeric">9</td>
+      </tr>
+      <tr>
+        <th scope="row">Garki</th>
+        <td>FCT</td>
+        <td class="nds-data-table__cell--numeric">1,102</td>
+        <td class="nds-data-table__cell--numeric">1,047</td>
+        <td class="nds-data-table__cell--numeric">7</td>
+      </tr>
+      <tr>
+        <th scope="row">Port Harcourt</th>
+        <td>Rivers</td>
+        <td class="nds-data-table__cell--numeric">876</td>
+        <td class="nds-data-table__cell--numeric">812</td>
+        <td class="nds-data-table__cell--numeric">11</td>
+      </tr>
+      <tr>
+        <th scope="row">Kano</th>
+        <td>Kano</td>
+        <td class="nds-data-table__cell--numeric">743</td>
+        <td class="nds-data-table__cell--numeric">701</td>
+        <td class="nds-data-table__cell--numeric">8</td>
+      </tr>
+      <tr>
+        <th scope="row">Enugu</th>
+        <td>Enugu</td>
+        <td class="nds-data-table__cell--numeric">512</td>
+        <td class="nds-data-table__cell--numeric">488</td>
+        <td class="nds-data-table__cell--numeric">6</td>
+      </tr>
+      <tr>
+        <th scope="row">Ibadan</th>
+        <td>Oyo</td>
+        <td class="nds-data-table__cell--numeric">498</td>
+        <td class="nds-data-table__cell--numeric">455</td>
+        <td class="nds-data-table__cell--numeric">10</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- @end -->
+
+<!-- @example sortable -->
+<div class="{{rootClass}}">
+  <p class="nds-data-table__caption" id="{{captionId}}">{{caption}}</p>
+  <div
+    class="nds-data-table__scroll"
+    role="region"
+    aria-labelledby="{{captionId}}"
+    tabindex="0"
+  >
+    <table class="nds-data-table__table">
+      <caption class="nds-sr-only">{{caption}}</caption>
+      <colgroup>
+        <col class="nds-data-table__col-office" />
+        <col class="nds-data-table__col-state" />
+        <col class="nds-data-table__col-applications" />
+        <col class="nds-data-table__col-approved" />
+        <col class="nds-data-table__col-average-wait" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="nds-data-table__col--text nds-data-table__col--lead">
+            <button type="button" class="nds-data-table__sort">
+              <span class="nds-data-table__sort-label">Office</span>
+              <svg class="nds-data-table__sort-icon nds-data-table__sort-icon--unsorted" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-sort-both"></use>
+              </svg>
+            </button>
+          </th>
+          <th scope="col" class="nds-data-table__col--text">
+            <button type="button" class="nds-data-table__sort">
+              <span class="nds-data-table__sort-label">State</span>
+              <svg class="nds-data-table__sort-icon nds-data-table__sort-icon--unsorted" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-sort-both"></use>
+              </svg>
+            </button>
+          </th>
+          <th scope="col" class="nds-data-table__col--numeric" aria-sort="descending">
+            <button type="button" class="nds-data-table__sort">
+              <span class="nds-data-table__sort-label">Applications</span>
+              <svg class="nds-data-table__sort-icon nds-data-table__sort-icon--sorted" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-sort-desc"></use>
+              </svg>
+            </button>
+          </th>
+          <th scope="col" class="nds-data-table__col--numeric">
+            <button type="button" class="nds-data-table__sort">
+              <span class="nds-data-table__sort-label">Approved</span>
+              <svg class="nds-data-table__sort-icon nds-data-table__sort-icon--unsorted" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-sort-both"></use>
+              </svg>
+            </button>
+          </th>
+          <th scope="col" class="nds-data-table__col--numeric">
+            <button type="button" class="nds-data-table__sort">
+              <span class="nds-data-table__sort-label">Average wait (days)</span>
+              <svg class="nds-data-table__sort-icon nds-data-table__sort-icon--unsorted" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-sort-both"></use>
+              </svg>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Ikoyi</th>
+          <td>Lagos</td>
+          <td class="nds-data-table__cell--numeric">1,284</td>
+          <td class="nds-data-table__cell--numeric">1,190</td>
+          <td class="nds-data-table__cell--numeric">9</td>
+        </tr>
+        <tr>
+          <th scope="row">Garki</th>
+          <td>FCT</td>
+          <td class="nds-data-table__cell--numeric">1,102</td>
+          <td class="nds-data-table__cell--numeric">1,047</td>
+          <td class="nds-data-table__cell--numeric">7</td>
+        </tr>
+        <tr>
+          <th scope="row">Port Harcourt</th>
+          <td>Rivers</td>
+          <td class="nds-data-table__cell--numeric">876</td>
+          <td class="nds-data-table__cell--numeric">812</td>
+          <td class="nds-data-table__cell--numeric">11</td>
+        </tr>
+        <tr>
+          <th scope="row">Kano</th>
+          <td>Kano</td>
+          <td class="nds-data-table__cell--numeric">743</td>
+          <td class="nds-data-table__cell--numeric">701</td>
+          <td class="nds-data-table__cell--numeric">8</td>
+        </tr>
+        <tr>
+          <th scope="row">Enugu</th>
+          <td>Enugu</td>
+          <td class="nds-data-table__cell--numeric">512</td>
+          <td class="nds-data-table__cell--numeric">488</td>
+          <td class="nds-data-table__cell--numeric">6</td>
+        </tr>
+        <tr>
+          <th scope="row">Ibadan</th>
+          <td>Oyo</td>
+          <td class="nds-data-table__cell--numeric">498</td>
+          <td class="nds-data-table__cell--numeric">455</td>
+          <td class="nds-data-table__cell--numeric">10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="nds-sr-only" id="passport-offices-sort-status" aria-live="polite" aria-atomic="true">Sorted by Applications, descending</p>
+</div>
+<!-- @end -->

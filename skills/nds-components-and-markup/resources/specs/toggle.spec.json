@@ -1,0 +1,75 @@
+{
+  "name": "toggle",
+  "template": "toggle.html",
+  "description": "Changes a setting immediately, like turning on email updates in account settings.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The setting’s name. It is the switch’s accessible name."
+    },
+    {
+      "name": "on",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the setting is on."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Avoid where you can: explain why an option isn’t available instead."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "Optional text describing what happens when the setting is on."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Toggle off with label and Off status",
+      "placeholders": {
+        "rootClass": "nds-toggle",
+        "labelId": "email-updates",
+        "label": "Email updates",
+        "ariaChecked": "false",
+        "statusText": "Off",
+        "disabledAttr": "",
+        "switchDescribedBy": "",
+        "hintBlock": ""
+      }
+    },
+    {
+      "id": "on",
+      "description": "Toggle on",
+      "placeholders": {
+        "rootClass": "nds-toggle nds-toggle--on",
+        "labelId": "email-updates-on",
+        "label": "Email updates",
+        "ariaChecked": "true",
+        "statusText": "On",
+        "disabledAttr": "",
+        "switchDescribedBy": "",
+        "hintBlock": ""
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled toggle with hint explaining why",
+      "placeholders": {
+        "rootClass": "nds-toggle nds-toggle--disabled",
+        "labelId": "email-updates-disabled",
+        "label": "Email updates",
+        "ariaChecked": "false",
+        "statusText": "Off",
+        "disabledAttr": " disabled",
+        "switchDescribedBy": " aria-describedby=\"email-updates-disabled-hint\"",
+        "hintBlock": "\n  <p class=\"nds-toggle__hint\" id=\"email-updates-disabled-hint\">You need an account first</p>"
+      }
+    }
+  ]
+}

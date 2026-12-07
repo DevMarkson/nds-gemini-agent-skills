@@ -1,0 +1,129 @@
+<!--
+  NDS Modal — canonical markup contract.
+  Use the native <dialog> element with showModal(). While open, mark the page inert.
+  type: dialog (footer actions) | alert (notice, dismiss only)
+  Icon sprite: close button uses #nds-icon-close.
+-->
+
+<!-- @example dialog-default -->
+<div class="nds-modal-host{{hostModifierClasses}}">
+  <div class="nds-modal-scrim" aria-hidden="true"></div>
+  <dialog
+    class="nds-modal nds-modal--dialog{{dialogModifierClasses}}"
+    open
+    {{labelledByAttr}}{{ariaLabelAttr}}
+    aria-modal="true"
+  >
+    <div class="nds-modal__panel">
+      <header class="nds-modal__header">
+        {{titleRow}}
+        <button type="button" class="nds-modal__close" aria-label="Close">
+          <svg class="nds-modal__close-icon" width="20" height="20" focusable="false" aria-hidden="true">
+            <use href="#nds-icon-close"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="nds-modal__body">
+        <div class="nds-modal__content">
+          {{bodyBlock}}
+        </div>
+      </div>
+      <footer class="nds-modal__footer">
+        <div class="nds-modal__footer-actions">
+          {{cancelButton}}
+          {{confirmButton}}
+        </div>
+      </footer>
+    </div>
+  </dialog>
+</div>
+<!-- @end -->
+
+<!-- @example dialog-mobile -->
+<div class="nds-modal-host nds-modal-host--mobile{{hostModifierClasses}}">
+  <div class="nds-modal-scrim" aria-hidden="true"></div>
+  <dialog
+    class="nds-modal nds-modal--dialog{{dialogModifierClasses}}"
+    open
+    {{labelledByAttr}}{{ariaLabelAttr}}
+    aria-modal="true"
+  >
+    <div class="nds-modal__panel">
+      <header class="nds-modal__header">
+        {{titleRow}}
+        <button type="button" class="nds-modal__close" aria-label="Close">
+          <svg class="nds-modal__close-icon" width="20" height="20" focusable="false" aria-hidden="true">
+            <use href="#nds-icon-close"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="nds-modal__body">
+        <div class="nds-modal__content">
+          {{bodyBlock}}
+        </div>
+      </div>
+      <footer class="nds-modal__footer">
+        <div class="nds-modal__footer-actions">
+          {{cancelButton}}
+          {{confirmButton}}
+        </div>
+      </footer>
+    </div>
+  </dialog>
+</div>
+<!-- @end -->
+
+<!-- @example alert-default -->
+<div class="nds-modal-host{{hostModifierClasses}}">
+  <div class="nds-modal-scrim" aria-hidden="true"></div>
+  <dialog
+    class="nds-modal nds-modal--alert{{dialogModifierClasses}}"
+    open
+    {{labelledByAttr}}{{ariaLabelAttr}}
+    aria-modal="true"
+  >
+    <div class="nds-modal__panel">
+      <header class="nds-modal__header">
+        {{titleRow}}
+        <button type="button" class="nds-modal__close" aria-label="Close">
+          <svg class="nds-modal__close-icon" width="20" height="20" focusable="false" aria-hidden="true">
+            <use href="#nds-icon-close"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="nds-modal__body">
+        <div class="nds-modal__content">
+          {{bodyBlock}}
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+<!-- @end -->
+
+<!-- @example alert-no-title -->
+<div class="nds-modal-host{{hostModifierClasses}}">
+  <div class="nds-modal-scrim" aria-hidden="true"></div>
+  <dialog
+    class="nds-modal nds-modal--alert{{dialogModifierClasses}}"
+    open
+    {{labelledByAttr}}{{ariaLabelAttr}}
+    aria-modal="true"
+  >
+    <div class="nds-modal__panel">
+      <header class="nds-modal__header nds-modal__header--titleless">
+        <button type="button" class="nds-modal__close" aria-label="Close">
+          <svg class="nds-modal__close-icon" width="20" height="20" focusable="false" aria-hidden="true">
+            <use href="#nds-icon-close"></use>
+          </svg>
+        </button>
+      </header>
+      <div class="nds-modal__body">
+        <div class="nds-modal__content">
+          {{bodyBlock}}
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>
+<!-- @end -->

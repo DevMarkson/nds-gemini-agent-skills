@@ -1,0 +1,38 @@
+{
+  "name": "error-summary",
+  "template": "error-summary.html",
+  "description": "Lists every error on the page after a submit fails, with a link to each field.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "There is a problem",
+      "description": "Optional. Defaults to “There is a problem”. Keep it."
+    },
+    {
+      "name": "errors",
+      "type": "array",
+      "required": true,
+      "description": "One link per error, going to its field, in the same order as the fields. Each item has text and href."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Two field errors after a failed submit",
+      "placeholders": {
+        "title": "There is a problem",
+        "errorsList": "    <ul class=\"nds-error-summary__list\">\n      <li>\n        <a class=\"nds-error-summary__link\" href=\"#first-name\">Enter your first name</a>\n      </li>\n      <li>\n        <a class=\"nds-error-summary__link\" href=\"#last-name\">Enter your last name</a>\n      </li>\n    </ul>"
+      }
+    },
+    {
+      "id": "single",
+      "description": "Single error — same layout, one link",
+      "placeholders": {
+        "title": "There is a problem",
+        "errorsList": "    <ul class=\"nds-error-summary__list\">\n      <li>\n        <a class=\"nds-error-summary__link\" href=\"#first-name\">Enter your first name</a>\n      </li>\n    </ul>"
+      }
+    }
+  ]
+}

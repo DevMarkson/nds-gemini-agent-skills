@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Applicant details | Passport Renewal Service</title>
+  <link rel="stylesheet" href="/assets/nds/nds.css" />
+  <script src="/assets/nds/nds.js" defer></script>
+</head>
+<body>
+  <a class="nds-skip-link" href="#main">Skip to main content</a>
+
+  <section class="nds-banner nds-banner--official" aria-label="Official website">
+    <div class="nds-banner__inner">
+      <div class="nds-banner__official">
+        <svg class="nds-banner__official-icon" width="16" height="16" focusable="false" aria-hidden="true">
+          <use href="/assets/nds/sprite.svg#nds-icon-shield-check"></use>
+        </svg>
+        <p class="nds-banner__official-text">
+          <span class="nds-banner__official-text--short">Official government website</span>
+          <span class="nds-banner__official-text--full">An official website of the Federal Government of Nigeria</span>
+        </p>
+        <a class="nds-link" href="/how-you-know/">How you know</a>
+      </div>
+    </div>
+  </section>
+
+  <header class="nds-header nds-header--desktop" role="banner">
+    <div class="nds-header__inner">
+      <div class="nds-header__identity-row">
+        <a class="nds-lockup nds-lockup--agency nds-lockup--desktop" href="/" aria-label="Nigeria Immigration Service, home">
+          <img class="nds-lockup__coat-of-arms" src="/images/coat-of-arms.png" width="66" height="56" alt="" />
+          <span class="nds-lockup__divider" aria-hidden="true"></span>
+          <span class="nds-lockup__text">
+            <span class="nds-lockup__name">Nigeria Immigration Service</span>
+          </span>
+        </a>
+      </div>
+      <div class="nds-header__divider" aria-hidden="true"></div>
+      <div class="nds-header__nav-row">
+        <nav class="nds-primary-nav" aria-label="Main">
+          <ul class="nds-primary-nav__list nds-primary-nav__list--desktop">
+            <li class="nds-primary-nav__item"><a class="nds-primary-nav__link" href="/">Home</a></li>
+            <li class="nds-primary-nav__item"><a class="nds-primary-nav__link nds-primary-nav__link--current" href="/services/passports/" aria-current="page">Passports</a></li>
+          </ul>
+        </nav>
+        <a class="nds-button nds-button--special nds-button--sm" href="https://reportgov.ng/">ReportGov</a>
+      </div>
+      <div class="nds-header__divider" aria-hidden="true"></div>
+    </div>
+    <div class="nds-header__brand-rule" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="nds-container">
+    <nav class="nds-breadcrumb" aria-label="Breadcrumb">
+      <ol class="nds-breadcrumb__list">
+        <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="/">Home</a></li>
+        <li class="nds-breadcrumb__item nds-breadcrumb__item--parent"><a class="nds-breadcrumb__link" href="/services/passports/">Passports</a></li>
+        <li class="nds-breadcrumb__item nds-breadcrumb__item--current" aria-current="page">Applicant details</li>
+      </ol>
+    </nav>
+
+    <div class="nds-error-summary" role="alert" tabindex="-1">
+      <div class="nds-error-summary__inner">
+        <div class="nds-error-summary__heading">
+          <span class="nds-error-summary__icon" aria-hidden="true">
+            <svg width="20" height="20" focusable="false" aria-hidden="true"><use href="/assets/nds/sprite.svg#nds-icon-exclamation"></use></svg>
+          </span>
+          <h2 class="nds-error-summary__title">There is a problem</h2>
+        </div>
+        <ul class="nds-error-summary__list">
+          <li><a class="nds-error-summary__link" href="#phone-number">Enter a valid Nigerian phone number</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h1>Applicant details</h1>
+    <p>Fields marked * are required.</p>
+
+    <form novalidate>
+      <div class="nds-text-input">
+        <div class="nds-text-input__label-row">
+          <label class="nds-text-input__label" for="first-name">First name</label>
+          <span class="nds-text-input__required" aria-hidden="true">*</span>
+        </div>
+        <div class="nds-text-input__control-wrap">
+          <input class="nds-text-input__control" type="text" id="first-name" name="first-name" aria-describedby="first-name-hint" autocomplete="given-name" required />
+        </div>
+        <p class="nds-text-input__hint" id="first-name-hint">As it appears on your NIN</p>
+      </div>
+
+      <div class="nds-text-input nds-text-input--phone nds-text-input--error">
+        <div class="nds-text-input__label-row">
+          <label class="nds-text-input__label" for="phone-number">Phone number</label>
+          <span class="nds-text-input__required" aria-hidden="true">*</span>
+        </div>
+        <div class="nds-text-input__control-wrap">
+          <span class="nds-text-input__prefix" aria-hidden="true">+234</span>
+          <input class="nds-text-input__control" type="tel" inputmode="tel" id="phone-number" name="phone-number" aria-describedby="phone-number-error" aria-invalid="true" autocomplete="tel-national" required />
+        </div>
+        <p class="nds-text-input__error" id="phone-number-error">
+          <svg class="nds-text-input__error-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="/assets/nds/sprite.svg#nds-icon-error"></use></svg>
+          <span class="nds-sr-only">Error:</span>
+          Enter a valid Nigerian phone number
+        </p>
+      </div>
+
+      <button type="submit" class="nds-button nds-button--primary nds-button--md">Continue</button>
+    </form>
+  </main>
+
+  <footer class="nds-footer" aria-label="Site footer">
+    <div class="nds-footer__inner">
+      <div class="nds-footer__legal">
+        <ul class="nds-footer__legal-links">
+          <li><a class="nds-footer__link" href="/privacy/">Privacy policy</a></li>
+          <li><a class="nds-footer__link" href="/accessibility/">Accessibility statement</a></li>
+        </ul>
+        <p class="nds-footer__copyright">© 2026 Nigeria Immigration Service</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

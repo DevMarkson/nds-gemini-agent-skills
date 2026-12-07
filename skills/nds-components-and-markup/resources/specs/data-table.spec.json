@@ -1,0 +1,52 @@
+{
+  "name": "data-table",
+  "template": "data-table.html",
+  "description": "Rows and columns of data that people read and compare, like published figures, fees or office details.",
+  "attributes": [
+    {
+      "name": "caption",
+      "type": "string",
+      "required": true,
+      "description": "Required. Says what the table shows, and when. It names the table."
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "default",
+      "allowedValues": ["default", "sortable"],
+      "description": "Sortable column headers are buttons. Below the tablet breakpoint the table scrolls sideways automatically."
+    },
+    {
+      "name": "sortBy",
+      "type": "string",
+      "required": false,
+      "description": "Sortable only. Start sorted on a useful column."
+    },
+    {
+      "name": "download",
+      "type": "string",
+      "required": false,
+      "description": "Link to the full data. Offer it for tables over about 50 rows."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Reading table with caption and row headers",
+      "placeholders": {
+        "rootClass": "nds-data-table",
+        "captionId": "passport-offices-caption",
+        "caption": "Passport applications by office, September (example data)"
+      }
+    },
+    {
+      "id": "sortable",
+      "description": "Sortable headers with Applications sorted descending",
+      "placeholders": {
+        "rootClass": "nds-data-table nds-data-table--sortable",
+        "captionId": "passport-offices-sortable-caption",
+        "caption": "Passport applications by office, September (example data)"
+      }
+    }
+  ]
+}

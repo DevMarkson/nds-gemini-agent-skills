@@ -1,0 +1,38 @@
+<!--
+  NDS Input group — canonical markup contract.
+  Wrap related text inputs in a fieldset with one legend for the question.
+  Link the hint with aria-describedby on the fieldset.
+  Each field keeps its own label, optional marker, and error.
+  Name fields use autocomplete given-name, additional-name and family-name.
+  Direction: stacked (default) on every screen for names; row only for short parts.
+-->
+
+<!-- @example stacked -->
+<fieldset class="nds-input-group" aria-describedby="{{groupHintId}}">
+  <legend class="nds-input-group__legend">{{legend}}</legend>
+  <p class="nds-input-group__hint" id="{{groupHintId}}">{{hint}}</p>
+  <div class="nds-input-group__fields">
+    {{fieldsHtml}}
+  </div>
+</fieldset>
+<!-- @end -->
+
+<!-- @example row -->
+<fieldset class="nds-input-group nds-input-group--row" aria-describedby="{{groupHintId}}">
+  <legend class="nds-input-group__legend">{{legend}}</legend>
+  <p class="nds-input-group__hint" id="{{groupHintId}}">{{hint}}</p>
+  <div class="nds-input-group__fields">
+    {{fieldsHtml}}
+  </div>
+</fieldset>
+<!-- @end -->
+
+<!-- @example error -->
+<fieldset class="nds-input-group" aria-describedby="{{groupHintId}}">
+  <legend class="nds-input-group__legend">{{legend}}</legend>
+  <p class="nds-input-group__hint" id="{{groupHintId}}">{{hint}}</p>
+  <div class="nds-input-group__fields">
+    {{fieldsHtml}}
+  </div>
+</fieldset>
+<!-- @end -->

@@ -1,0 +1,46 @@
+<!--
+  NDS Badge — canonical markup contract.
+  Standard and numeric: plain span, not focusable.
+  Dismissible: button with aria-label naming what it removes.
+  Numeric: count plus visually hidden countLabel.
+-->
+
+<!-- @example standard-success -->
+<span class="nds-badge nds-badge--standard nds-badge--success">
+  <span class="nds-badge__label">{{label}}</span>
+</span>
+<!-- @end -->
+
+<!-- @example dismissible-neutral -->
+<span class="nds-badge nds-badge--dismissible nds-badge--neutral">
+  <span class="nds-badge__label">{{label}}</span>
+  <button type="button" class="nds-badge__remove" aria-label="{{removeLabel}}">
+    <svg class="nds-badge__remove-icon" width="16" height="16" focusable="false" aria-hidden="true">
+      <use href="#nds-icon-close"></use>
+    </svg>
+  </button>
+</span>
+<!-- @end -->
+
+<!-- @example numeric-info -->
+<span class="nds-badge nds-badge--numeric nds-badge--info">
+  <span class="nds-badge__count" aria-hidden="true">{{label}}</span>
+  <span class="nds-sr-only">{{countLabel}}</span>
+</span>
+<!-- @end -->
+
+<!-- @example numeric-error -->
+<span class="nds-badge nds-badge--numeric nds-badge--error">
+  <span class="nds-badge__count" aria-hidden="true">{{label}}</span>
+  <span class="nds-sr-only">{{countLabel}}</span>
+</span>
+<!-- @end -->
+
+<!-- @example standard-warning-icon -->
+<span class="nds-badge nds-badge--standard nds-badge--warning nds-badge--with-icon">
+  <svg class="nds-badge__icon" width="16" height="16" focusable="false" aria-hidden="true">
+    <use href="#nds-icon-info"></use>
+  </svg>
+  <span class="nds-badge__label">{{label}}</span>
+</span>
+<!-- @end -->

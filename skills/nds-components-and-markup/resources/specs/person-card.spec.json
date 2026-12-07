@@ -1,0 +1,61 @@
+{
+  "name": "person-card",
+  "template": "person-card.html",
+  "description": "A linked card for one person: photo, optional group badge, name and role. Used inside Meet the leadership and similar lists.",
+  "attributes": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Full name with title, up to two lines. Becomes the link accessible name."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": true,
+      "description": "Job title in plain words, up to three lines."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "URL of the person profile."
+    },
+    {
+      "name": "photoSrc",
+      "type": "string",
+      "required": false,
+      "description": "Square head-and-shoulders image (1:1). Use alt=\"\" when the name is visible beside or below the photo."
+    },
+    {
+      "name": "badgeLabel",
+      "type": "string",
+      "required": false,
+      "description": "Optional nds-badge label for agency, board or group."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Vertical card with group badge",
+      "placeholders": {
+        "name": "Honourable Minister of Health",
+        "role": "Director, Public Health",
+        "href": "/about/leadership/minister/",
+        "photoSrc": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "badgeLabel": "Agency"
+      }
+    },
+    {
+      "id": "no-badge",
+      "description": "Card without a group badge",
+      "placeholders": {
+        "name": "Ada Okafor",
+        "role": "Permanent Secretary",
+        "href": "/about/leadership/ada-okafor/",
+        "photoSrc": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+        "badgeLabel": ""
+      }
+    }
+  ]
+}

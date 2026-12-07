@@ -1,0 +1,252 @@
+<!--
+  NDS Stepper — canonical markup contract.
+  Ordered list; steps are not links. aria-current="step" on the current step in a flow.
+  Done steps start with visually hidden "Completed:"; error steps with "There's a problem:".
+-->
+
+<!-- @example inline-progress -->
+<ol class="nds-stepper nds-stepper--inline" aria-label="Progress">
+  <li class="nds-stepper__step nds-stepper__step--complete">
+    <span class="nds-sr-only">Completed: </span>
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><svg class="nds-stepper__icon" focusable="false"
+        ><use href="#nds-icon-check"></use></svg
+    ></span>
+    <span class="nds-stepper__label">Check the name</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--current" aria-current="step">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">2</span></span
+    >
+    <span class="nds-stepper__label">Fill in the form</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--upcoming">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">3</span></span
+    >
+    <span class="nds-stepper__label">Pay the fee</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--upcoming">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">4</span></span
+    >
+    <span class="nds-stepper__label">Get your certificate</span>
+  </li>
+</ol>
+<!-- @end -->
+
+<!-- @example inline-explainer -->
+<ol class="nds-stepper nds-stepper--inline nds-stepper--explainer" aria-label="How it works">
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">1</span></span
+    >
+    <span class="nds-stepper__label">Check the name</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">2</span></span
+    >
+    <span class="nds-stepper__label">Fill in the form</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">3</span></span
+    >
+    <span class="nds-stepper__label">Pay the fee</span>
+  </li>
+</ol>
+<!-- @end -->
+
+<!-- @example stacked-explainer -->
+<ol class="nds-stepper nds-stepper--stacked nds-stepper--explainer" aria-label="How it works">
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-row">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">1</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Check the name</span>
+      <span class="nds-stepper__description"
+        >Search the register to see if the name is free.</span
+      >
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-row">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">2</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Fill in the form</span>
+      <span class="nds-stepper__description">Add owners, directors and your address.</span>
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-row">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">3</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Pay the fee</span>
+      <span class="nds-stepper__description">Pay online with a card or bank transfer.</span>
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-row">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">4</span></span
+      >
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Get your certificate</span>
+      <span class="nds-stepper__description">Download it as soon as it’s approved.</span>
+    </span>
+  </li>
+</ol>
+<!-- @end -->
+
+<!-- @example vertical-progress -->
+<ol class="nds-stepper nds-stepper--vertical" aria-label="Progress">
+  <li class="nds-stepper__step nds-stepper__step--complete">
+    <span class="nds-sr-only">Completed: </span>
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><svg class="nds-stepper__icon" focusable="false"
+          ><use href="#nds-icon-check"></use></svg
+      ></span>
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Check the name</span>
+      <span class="nds-stepper__description"
+        >Search the register to see if the name is free.</span
+      >
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--current" aria-current="step">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">2</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Fill in the form</span>
+      <span class="nds-stepper__description">Add owners, directors and your address.</span>
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--upcoming">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">3</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Pay the fee</span>
+      <span class="nds-stepper__description">Pay online with a card or bank transfer.</span>
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--upcoming">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">4</span></span
+      >
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Get your certificate</span>
+      <span class="nds-stepper__description">Download it as soon as it’s approved.</span>
+    </span>
+  </li>
+</ol>
+<!-- @end -->
+
+<!-- @example vertical-explainer -->
+<ol class="nds-stepper nds-stepper--vertical nds-stepper--explainer" aria-label="How it works">
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">1</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Check the name</span>
+      <span class="nds-stepper__description"
+        >Search the register to see if the name is free.</span
+      >
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">2</span></span
+      >
+      <span class="nds-stepper__connector" aria-hidden="true"></span>
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Fill in the form</span>
+      <span class="nds-stepper__description">Add owners, directors and your address.</span>
+    </span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--static">
+    <div class="nds-stepper__marker-column">
+      <span class="nds-stepper__marker" aria-hidden="true"
+        ><span class="nds-stepper__number">3</span></span
+      >
+    </div>
+    <span class="nds-stepper__text">
+      <span class="nds-stepper__label">Pay the fee</span>
+      <span class="nds-stepper__description">Pay online with a card or bank transfer.</span>
+    </span>
+  </li>
+</ol>
+<!-- @end -->
+
+<!-- @example compact -->
+<div
+  class="nds-stepper nds-stepper--compact"
+  aria-label="Progress"
+  style="--nds-stepper-progress: 0.5"
+>
+  <p class="nds-stepper__status">Step 2 of 4</p>
+  <p class="nds-stepper__label">Fill in the form</p>
+  <div class="nds-stepper__progress" aria-hidden="true">
+    <div class="nds-stepper__progress-fill"></div>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example inline-error -->
+<ol class="nds-stepper nds-stepper--inline" aria-label="Progress">
+  <li class="nds-stepper__step nds-stepper__step--complete">
+    <span class="nds-sr-only">Completed: </span>
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><svg class="nds-stepper__icon" focusable="false"
+        ><use href="#nds-icon-check"></use></svg
+    ></span>
+    <span class="nds-stepper__label">Verify key</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--error" aria-current="step">
+    <span class="nds-sr-only">There’s a problem: </span>
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><svg class="nds-stepper__icon" focusable="false"
+        ><use href="#nds-icon-error"></use></svg
+    ></span>
+    <span class="nds-stepper__label">Your organisation</span>
+  </li>
+  <li class="nds-stepper__step nds-stepper__step--upcoming">
+    <span class="nds-stepper__marker" aria-hidden="true"
+      ><span class="nds-stepper__number">3</span></span
+    >
+    <span class="nds-stepper__label">Finish</span>
+  </li>
+</ol>
+<!-- @end -->

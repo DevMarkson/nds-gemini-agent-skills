@@ -1,0 +1,61 @@
+{
+  "name": "tabs",
+  "template": "tabs.html",
+  "description": "Splits related content on one page into panels that people switch between, without leaving the page.",
+  "attributes": [
+    {
+      "name": "tabs",
+      "type": "array",
+      "required": true,
+      "description": "2 to 5 tabs, in order, each with a label and content. Each panel starts with a heading that repeats its label."
+    },
+    {
+      "name": "selected",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "The open tab, from 0 to (tabs − 1). Defaults to 0, the first tab."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "aria": true,
+      "description": "The aria-label for the tab list. Says what the tabs are about."
+    },
+    {
+      "name": "activation",
+      "type": "enum",
+      "required": false,
+      "default": "automatic",
+      "allowedValues": ["automatic", "manual"],
+      "description": "automatic opens a tab as the arrow keys reach it; manual moves focus only, and Enter or Space opens it. Use manual if panels are slow to load."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Desktop: four tabs over one panel, Overview open. What the script leaves on the page",
+      "placeholders": {
+        "idPrefix": "tabs",
+        "label": "Passport application"
+      }
+    },
+    {
+      "id": "more",
+      "description": "Mobile: the tabs that fit, then More, which opens a menu of the rest",
+      "placeholders": {
+        "idPrefix": "tabs-more",
+        "label": "Passport application"
+      }
+    },
+    {
+      "id": "stacked",
+      "description": "Without JavaScript and in print: every panel in order under its own heading",
+      "placeholders": {
+        "idPrefix": "tabs-stacked",
+        "label": "Passport application"
+      }
+    }
+  ]
+}

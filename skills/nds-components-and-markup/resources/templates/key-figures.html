@@ -1,0 +1,23 @@
+<!--
+  NDS Key figures — canonical markup contract.
+  The page section owns heading, padding and background. This component is the figure row only.
+  Use a <ul> with one <li> per figure. Numbers may count up in JS; screen readers always get the final value.
+-->
+
+<!-- @example default -->
+<div class="nds-key-figures{{modifierClasses}}"{{countUpAttr}}>
+  <ul class="nds-key-figures__list">
+    {{itemsBlock}}
+  </ul>
+  {{sourceBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example mobile-four -->
+<div class="nds-key-figures nds-key-figures--mobile{{modifierClasses}}"{{countUpAttr}}>
+  <ul class="nds-key-figures__list">
+    {{itemsBlock}}
+  </ul>
+  {{sourceBlock}}
+</div>
+<!-- @end -->

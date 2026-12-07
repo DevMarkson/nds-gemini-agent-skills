@@ -1,0 +1,82 @@
+<!--
+  NDS Radio — canonical markup contract.
+  Each option: .nds-radio with a native input and a <label for> (whole label clickable).
+  The selected dot is drawn in CSS on .nds-radio__control; no icon sprite required.
+  Groups: fieldset.nds-radio-group with legend; hint and error linked via aria-describedby on the fieldset.
+  Stack options one per line (.nds-radio-group__options).
+  Error state uses nds-radio--error and aria-invalid on the input.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-radio__input"
+    type="radio"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-radio__label" for="{{inputId}}">
+    <span class="nds-radio__control" aria-hidden="true"></span>
+    <span class="nds-radio__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example checked -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-radio__input"
+    type="radio"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-radio__label" for="{{inputId}}">
+    <span class="nds-radio__control" aria-hidden="true"></span>
+    <span class="nds-radio__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-radio__input"
+    type="radio"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-radio__label" for="{{inputId}}">
+    <span class="nds-radio__control" aria-hidden="true"></span>
+    <span class="nds-radio__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-radio__input"
+    type="radio"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-radio__label" for="{{inputId}}">
+    <span class="nds-radio__control" aria-hidden="true"></span>
+    <span class="nds-radio__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example group -->
+<fieldset class="nds-radio-group"{{fieldsetDescribedBy}}>
+  <legend class="nds-radio-group__legend">{{legend}}</legend>
+  <p class="nds-radio-group__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-radio-group__options">
+    {{optionsHtml}}
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->

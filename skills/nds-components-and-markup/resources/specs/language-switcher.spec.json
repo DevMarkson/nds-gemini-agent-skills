@@ -1,0 +1,66 @@
+{
+  "name": "language-switcher",
+  "template": "language-switcher.html",
+  "description": "Lets people move to another language version of the site. The trigger shows the current language; the menu lists every locale the site offers.",
+  "attributes": [
+    {
+      "name": "current",
+      "type": "string",
+      "required": true,
+      "description": "BCP 47 language code for the page in view (for example en). The trigger shows its display name."
+    },
+    {
+      "name": "languages",
+      "type": "array",
+      "required": true,
+      "description": "Each entry has name, lang, and href. English first, then the rest in alphabetical order of their own names."
+    },
+    {
+      "name": "navLabel",
+      "type": "string",
+      "default": "Language",
+      "description": "Accessible name on the nav landmark."
+    },
+    {
+      "name": "menuHeader",
+      "type": "string",
+      "description": "Optional visible header above the list. The menu has no header by default."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Closed menu on desktop",
+      "placeholders": {
+        "navLabel": "Language",
+        "menuHeaderHtml": "",
+        "rootClass": "nds-language-switcher",
+        "sizeClass": " nds-language-switcher--desktop",
+        "triggerId": "language-switcher-trigger",
+        "menuId": "language-switcher-menu",
+        "triggerAccessibleName": "Language: English",
+        "currentLabel": "English",
+        "ariaExpanded": "false",
+        "menuHiddenAttr": " hidden",
+        "languagesListHtml": "<li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option nds-select__menu-option--chosen\" href=\"/en/\" lang=\"en\" hreflang=\"en\" aria-current=\"true\"><span class=\"nds-select__menu-option-label\">English</span><svg class=\"nds-select__menu-option-check\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#nds-icon-check\"></use></svg></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/ha/\" lang=\"ha\" hreflang=\"ha\"><span class=\"nds-select__menu-option-label\">Hausa</span></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/ig/\" lang=\"ig\" hreflang=\"ig\"><span class=\"nds-select__menu-option-label\">Igbo</span></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/yo/\" lang=\"yo\" hreflang=\"yo\"><span class=\"nds-select__menu-option-label\">Yorùbá</span></a></li>"
+      }
+    },
+    {
+      "id": "open",
+      "description": "Open menu with the current language marked",
+      "placeholders": {
+        "navLabel": "Language",
+        "menuHeaderHtml": "",
+        "rootClass": "nds-language-switcher nds-language-switcher--open",
+        "sizeClass": " nds-language-switcher--desktop",
+        "triggerId": "language-switcher-trigger",
+        "menuId": "language-switcher-menu",
+        "triggerAccessibleName": "Language: English",
+        "currentLabel": "English",
+        "ariaExpanded": "true",
+        "menuHiddenAttr": "",
+        "languagesListHtml": "<li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option nds-select__menu-option--chosen\" href=\"/en/\" lang=\"en\" hreflang=\"en\" aria-current=\"true\"><span class=\"nds-select__menu-option-label\">English</span><svg class=\"nds-select__menu-option-check\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#nds-icon-check\"></use></svg></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/ha/\" lang=\"ha\" hreflang=\"ha\"><span class=\"nds-select__menu-option-label\">Hausa</span></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/ig/\" lang=\"ig\" hreflang=\"ig\"><span class=\"nds-select__menu-option-label\">Igbo</span></a></li><li class=\"nds-language-switcher__item\"><a class=\"nds-select__menu-option\" href=\"/yo/\" lang=\"yo\" hreflang=\"yo\"><span class=\"nds-select__menu-option-label\">Yorùbá</span></a></li>"
+      }
+    }
+  ]
+}

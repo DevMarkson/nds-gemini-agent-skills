@@ -1,0 +1,19 @@
+# Node / package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tgz
+
+# Environment & local overrides
+.env
+.env.*
+.agents/*.local.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp

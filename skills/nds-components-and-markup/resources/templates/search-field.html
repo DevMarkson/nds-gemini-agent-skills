@@ -1,0 +1,91 @@
+<!--
+  NDS Search field — canonical markup contract.
+  Wrap in <form role="search">. Always include a <label> (use .nds-sr-only when showLabel is off).
+  Search button is type="submit" with aria-label="Search". Clear is type="button" with aria-label="Clear search".
+  Hide the browser’s own clear control in CSS. No error state: empty search shows a message, not an error.
+-->
+
+<!-- @example default -->
+<form class="nds-text-input nds-text-input--search" role="search" action="{{action}}" method="get">
+  <label class="nds-text-input__label nds-sr-only" for="{{inputId}}">{{label}}</label>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="search"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{valueAttr}}
+    />
+    <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+      <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+        <use href="{{searchIconHref}}"></use>
+      </svg>
+    </button>
+  </div>
+</form>
+<!-- @end -->
+
+<!-- @example active -->
+<form class="nds-text-input nds-text-input--search nds-text-input--active" role="search" action="{{action}}" method="get">
+  <label class="nds-text-input__label nds-sr-only" for="{{inputId}}">{{label}}</label>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="search"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{valueAttr}}
+    />
+    <button type="button" class="nds-text-input__clear" aria-label="Clear search">
+      <svg class="nds-text-input__clear-icon" aria-hidden="true" focusable="false">
+        <use href="{{clearIconHref}}"></use>
+      </svg>
+    </button>
+    <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+      <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+        <use href="{{searchIconHref}}"></use>
+      </svg>
+    </button>
+  </div>
+</form>
+<!-- @end -->
+
+<!-- @example disabled -->
+<form class="nds-text-input nds-text-input--search nds-text-input--disabled" role="search" action="{{action}}" method="get">
+  <label class="nds-text-input__label nds-sr-only" for="{{inputId}}">{{label}}</label>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="search"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}
+      disabled
+    />
+    <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}" disabled>
+      <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+        <use href="{{searchIconHref}}"></use>
+      </svg>
+    </button>
+  </div>
+</form>
+<!-- @end -->
+
+<!-- @example with-label -->
+<form class="nds-text-input nds-text-input--search" role="search" action="{{action}}" method="get">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-text-input__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="search"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{valueAttr}}
+    />
+    <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+      <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+        <use href="{{searchIconHref}}"></use>
+      </svg>
+    </button>
+  </div>
+</form>
+<!-- @end -->

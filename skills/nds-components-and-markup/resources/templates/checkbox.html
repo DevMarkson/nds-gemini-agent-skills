@@ -1,0 +1,82 @@
+<!--
+  NDS Checkbox — canonical markup contract.
+  Each option: .nds-checkbox with a native input and a <label for> (whole label clickable).
+  The tick is drawn in CSS on .nds-checkbox__control (2px white stroke); no icon sprite required.
+  Groups: fieldset.nds-checkbox-group with legend; hint and error linked via aria-describedby on the fieldset.
+  Stack options one per line (.nds-checkbox-group__options).
+  Error state uses nds-checkbox--error and aria-invalid on the input.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-checkbox__input"
+    type="checkbox"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-checkbox__label" for="{{inputId}}">
+    <span class="nds-checkbox__control" aria-hidden="true"></span>
+    <span class="nds-checkbox__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example checked -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-checkbox__input"
+    type="checkbox"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-checkbox__label" for="{{inputId}}">
+    <span class="nds-checkbox__control" aria-hidden="true"></span>
+    <span class="nds-checkbox__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-checkbox__input"
+    type="checkbox"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-checkbox__label" for="{{inputId}}">
+    <span class="nds-checkbox__control" aria-hidden="true"></span>
+    <span class="nds-checkbox__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="{{rootClass}}">
+  <input
+    class="nds-checkbox__input"
+    type="checkbox"
+    id="{{inputId}}"
+    name="{{name}}"
+    value="{{value}}"{{checkedAttr}}{{disabledAttr}}{{ariaInvalidAttr}}
+  />
+  <label class="nds-checkbox__label" for="{{inputId}}">
+    <span class="nds-checkbox__control" aria-hidden="true"></span>
+    <span class="nds-checkbox__text">{{label}}</span>
+  </label>
+</div>
+<!-- @end -->
+
+<!-- @example group -->
+<fieldset class="nds-checkbox-group"{{fieldsetDescribedBy}}>
+  <legend class="nds-checkbox-group__legend">{{legend}}</legend>
+  <p class="nds-checkbox-group__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-checkbox-group__options">
+    {{optionsHtml}}
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->

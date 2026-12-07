@@ -1,0 +1,138 @@
+<!--
+  NDS Select — canonical markup contract.
+  Order: label row, control, hint (below the field), error.
+  Use aria-describedby for hint and/or error; aria-invalid="true" when in error.
+  Error text uses role="alert". Chevron is decorative; load #nds-icon-caret from the icon sprite.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example optional -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example with-value -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example with-hint -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="{{rootClass}}">
+  <div class="nds-select__label-row">
+    <label class="nds-select__label" id="{{labelId}}" for="{{selectId}}">{{label}}{{optionalSpan}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-select__control-wrap">
+    <select
+      class="nds-select__control"
+      id="{{selectId}}"
+      name="{{name}}"{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}{{ariaDescribedByAttr}}{{ariaInvalidAttr}}
+    >
+      {{optionsHtml}}
+    </select>
+    <span class="nds-select__icon" aria-hidden="true">
+      <svg class="nds-select__icon-svg" focusable="false">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </span>
+  </div>{{hintBlock}}{{errorBlock}}
+</div>
+<!-- @end -->

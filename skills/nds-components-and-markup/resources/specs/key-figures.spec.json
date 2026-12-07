@@ -1,0 +1,52 @@
+{
+  "name": "key-figures",
+  "template": "key-figures.html",
+  "description": "A row of numbers with short labels that shows results at a glance.",
+  "attributes": [
+    {
+      "name": "align",
+      "type": "enum",
+      "default": "center",
+      "allowedValues": ["center", "left"],
+      "description": "Center by default. Left for cards or left-aligned sections."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": true,
+      "description": "Lines between the figures. Off inside cards."
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "required": false,
+      "description": "Where the figures come from, and the date."
+    },
+    {
+      "name": "countUp",
+      "type": "boolean",
+      "default": true,
+      "description": "Off shows the final values at once. Always off with reduced motion."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "placeholders": {
+        "modifierClasses": "",
+        "countUpAttr": " data-count-up=\"true\"",
+        "itemsBlock": "<li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">30,000 fellows trained in phase 1, from December 2023</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">30,000</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">fellows trained in phase 1, from December 2023</p>\n        </li>\n        <li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">270,000 places in phase 2, across three cohorts</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">270,000</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">places in phase 2, across three cohorts</p>\n        </li>\n        <li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">36 states plus the FCT. states where training runs</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">36 + FCT</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">states where training runs</p>\n        </li>",
+        "sourceBlock": "<p class=\"nds-key-figures__source\">Source: 3MTT programme website, November 2026.</p>"
+      }
+    },
+    {
+      "id": "mobile-four",
+      "placeholders": {
+        "modifierClasses": "",
+        "countUpAttr": " data-count-up=\"true\"",
+        "itemsBlock": "<li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">30,000 fellows trained in phase 1, from December 2023</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">30,000</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">fellows trained in phase 1, from December 2023</p>\n        </li>\n        <li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">270,000 places in phase 2, across three cohorts</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">270,000</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">places in phase 2, across three cohorts</p>\n        </li>\n        <li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">36 states plus the FCT. states where training runs</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">36 + FCT</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">states where training runs</p>\n        </li>\n        <li class=\"nds-key-figures__item\">\n          <span class=\"nds-sr-only\">12 tech skills in phase 1</span>\n          <p class=\"nds-key-figures__value nds-key-figures__value--display\" aria-hidden=\"true\">12</p>\n          <p class=\"nds-key-figures__label\" aria-hidden=\"true\">tech skills in phase 1</p>\n        </li>",
+        "sourceBlock": "<p class=\"nds-key-figures__source\">Source: 3MTT programme website, November 2026.</p>"
+      }
+    }
+  ]
+}

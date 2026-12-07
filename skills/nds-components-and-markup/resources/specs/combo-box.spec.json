@@ -1,0 +1,104 @@
+{
+  "name": "combo-box",
+  "template": "combo-box.html",
+  "description": "Text field with a filterable list for long catalogues such as LGAs, countries or ministries.",
+  "attributes": [
+    {
+      "name": "state",
+      "type": "enum",
+      "default": "default",
+      "allowedValues": ["default", "filled", "focus", "open", "disabled"],
+      "description": "Open shows the list. It scrolls after 6 options, with a visible scrollbar."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the error message and a red border."
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "required": true,
+      "description": "The full list. Only these values are accepted. Each item is { value, label }."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Empty combo box with hint",
+      "placeholders": {
+        "rootClass": "nds-combo-box",
+        "label": "Local government area",
+        "inputId": "lga",
+        "listboxId": "lga-listbox",
+        "valueAttr": "",
+        "expanded": "false",
+        "disabledAttr": "",
+        "ariaInvalidAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"lga-hint\"",
+        "menuBlock": "\n  <div class=\"nds-select__menu\" hidden>\n    <ul class=\"nds-select__menu-list\" id=\"lga-listbox\" role=\"listbox\" aria-label=\"Local government area\"></ul>\n  </div>",
+        "hintBlock": "\n  <p class=\"nds-combo-box__hint\" id=\"lga-hint\">Start typing, then choose from the list</p>",
+        "errorBlock": "",
+        "liveBlock": "\n  <span class=\"sr-only\" id=\"lga-live\" role=\"status\" aria-live=\"polite\"></span>"
+      }
+    },
+    {
+      "id": "open",
+      "description": "Open list with filtered matches",
+      "placeholders": {
+        "rootClass": "nds-combo-box nds-combo-box--open",
+        "label": "Local government area",
+        "inputId": "lga-open",
+        "listboxId": "lga-open-listbox",
+        "valueAttr": " value=\"Ik\"",
+        "expanded": "true",
+        "disabledAttr": "",
+        "ariaInvalidAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"lga-open-live\"",
+        "menuBlock": "\n  <div class=\"nds-select__menu\">\n    <ul class=\"nds-select__menu-list\" id=\"lga-open-listbox\" role=\"listbox\" aria-label=\"Local government area\">\n      <li class=\"nds-select__menu-option nds-select__menu-option--focused\" role=\"option\">Ikeja</li>\n      <li class=\"nds-select__menu-option\" role=\"option\">Ikorodu</li>\n    </ul>\n  </div>",
+        "hintBlock": "",
+        "errorBlock": "",
+        "liveBlock": "\n  <span class=\"sr-only\" id=\"lga-open-live\" role=\"status\" aria-live=\"polite\">2 matches.</span>"
+      }
+    },
+    {
+      "id": "open-no-results",
+      "description": "Open list with no matches",
+      "placeholders": {
+        "rootClass": "nds-combo-box nds-combo-box--open nds-combo-box--empty",
+        "label": "Local government area",
+        "inputId": "lga-empty",
+        "listboxId": "lga-empty-listbox",
+        "valueAttr": " value=\"Ikx\"",
+        "expanded": "true",
+        "disabledAttr": "",
+        "ariaInvalidAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"lga-empty-live\"",
+        "menuBlock": "\n  <div class=\"nds-select__menu\">\n    <div class=\"nds-combo-box__empty\" id=\"lga-empty-listbox\">\n      <p class=\"nds-combo-box__empty-title\">No matches for ‘Ikx’</p>\n      <p class=\"nds-combo-box__empty-hint\">Check the spelling, or type fewer letters</p>\n    </div>\n  </div>",
+        "hintBlock": "",
+        "errorBlock": "",
+        "liveBlock": "\n  <span class=\"sr-only\" id=\"lga-empty-live\" role=\"status\" aria-live=\"polite\">No matches for Ikx.</span>"
+      }
+    },
+    {
+      "id": "error",
+      "description": "Error with value retained",
+      "placeholders": {
+        "rootClass": "nds-combo-box nds-combo-box--error",
+        "label": "Local government area",
+        "inputId": "lga-error",
+        "listboxId": "lga-error-listbox",
+        "valueAttr": " value=\"Ikeja\"",
+        "expanded": "false",
+        "disabledAttr": "",
+        "ariaInvalidAttr": " aria-invalid=\"true\"",
+        "ariaDescribedByAttr": " aria-describedby=\"lga-error-msg\"",
+        "menuBlock": "\n  <div class=\"nds-select__menu\" hidden>\n    <ul class=\"nds-select__menu-list\" id=\"lga-error-listbox\" role=\"listbox\" aria-label=\"Local government area\"></ul>\n  </div>",
+        "hintBlock": "",
+        "errorBlock": "\n  <p class=\"nds-combo-box__error\" id=\"lga-error-msg\" role=\"alert\">\n    <svg class=\"nds-combo-box__error-icon\" width=\"16\" height=\"16\" focusable=\"false\" aria-hidden=\"true\">\n      <use href=\"#nds-icon-error\"></use>\n    </svg>\n    <span>Select an LGA from the list</span>\n  </p>",
+        "liveBlock": ""
+      }
+    }
+  ]
+}

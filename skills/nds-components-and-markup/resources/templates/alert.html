@@ -1,0 +1,60 @@
+<!--
+  NDS Alert — canonical markup contract.
+  status: info | success | warning | error
+  layout: default | compact (nds-alert--compact)
+  role="alert" for error and warning; role="status" for info and success.
+  Start with nds-sr-only status words unless a title is present.
+-->
+
+<!-- @example info -->
+<div class="nds-alert nds-alert--info nds-alert--default" role="status">
+  <div class="nds-alert__inner">
+    <span class="nds-sr-only">Information: </span>
+    <p class="nds-alert__message">{{message}}</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example success -->
+<div class="nds-alert nds-alert--success nds-alert--default" role="status">
+  <div class="nds-alert__inner">
+    <p class="nds-alert__title">{{title}}</p>
+    <p class="nds-alert__message">{{message}}</p>
+    <p class="nds-alert__reference">{{reference}}</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example warning -->
+<div class="nds-alert nds-alert--warning nds-alert--default" role="alert">
+  <div class="nds-alert__inner">
+    <span class="nds-sr-only">Warning: </span>
+    <p class="nds-alert__message">{{message}}</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="nds-alert nds-alert--error nds-alert--default" role="alert">
+  <div class="nds-alert__inner">
+    <p class="nds-alert__title">{{title}}</p>
+    <p class="nds-alert__message">{{message}}</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example error-problems -->
+<div class="nds-alert nds-alert--error nds-alert--default" role="alert">
+  <div class="nds-alert__inner">
+    <p class="nds-alert__title">{{title}}</p>
+    <ul class="nds-alert__list">
+      <li>
+        <a class="nds-link nds-link--md" href="#last-name">Enter your last name</a>
+      </li>
+      <li>
+        <a class="nds-link nds-link--md" href="#email">Enter an email address in the correct format</a>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- @end -->

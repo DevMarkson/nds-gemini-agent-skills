@@ -1,0 +1,98 @@
+<!--
+  NDS Button — canonical markup contract.
+  Variants: primary | secondary | tertiary | outline | special
+  Sizes: sm | md
+  Modifiers: nds-button--full-width, nds-button--icon-only
+  Use <button> for actions, <a> for navigation, type="submit" for forms.
+  The icon, when present, is always TRAILING (after the label) and decorative (aria-hidden).
+  An icon-only button has no visible text and REQUIRES aria-label.
+  A button with a visible label must NOT also set aria-label.
+  Links are never disabled with the `disabled` attribute; use aria-disabled="true" and tabindex="-1".
+-->
+
+<!-- @example action -->
+<button
+  type="button"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+  {{disabledAttr}}
+>
+  {{label}}
+</button>
+<!-- @end -->
+
+<!-- @example action-icon -->
+<button
+  type="button"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+  {{disabledAttr}}
+>
+  {{label}}
+  <svg class="nds-button__icon" aria-hidden="true" focusable="false" width="16" height="16">
+    <use href="{{iconHref}}"></use>
+  </svg>
+</button>
+<!-- @end -->
+
+<!-- @example icon-only -->
+<button
+  type="button"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}} nds-button--icon-only"
+  aria-label="{{ariaLabel}}"
+  {{disabledAttr}}
+>
+  <svg class="nds-button__icon" aria-hidden="true" focusable="false" width="16" height="16">
+    <use href="{{iconHref}}"></use>
+  </svg>
+</button>
+<!-- @end -->
+
+<!-- @example link -->
+<a
+  href="{{href}}"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+>
+  {{label}}
+</a>
+<!-- @end -->
+
+<!-- @example link-icon -->
+<a
+  href="{{href}}"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+>
+  {{label}}
+  <svg class="nds-button__icon" aria-hidden="true" focusable="false" width="16" height="16">
+    <use href="{{iconHref}}"></use>
+  </svg>
+</a>
+<!-- @end -->
+
+<!-- @example link-disabled -->
+<a
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+  aria-disabled="true"
+  tabindex="-1"
+>
+  {{label}}
+</a>
+<!-- @end -->
+
+<!-- @example submit -->
+<button
+  type="submit"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}{{fullWidthClass}}"
+>
+  {{label}}
+</button>
+<!-- @end -->
+
+<!-- @example disabled -->
+<button
+  type="button"
+  class="nds-button nds-button--{{variant}} nds-button--{{size}}"
+  disabled
+  aria-disabled="true"
+>
+  {{label}}
+</button>
+<!-- @end -->

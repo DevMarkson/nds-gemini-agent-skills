@@ -1,0 +1,264 @@
+{
+  "name": "text-input",
+  "template": "text-input.html",
+  "description": "Single-line text field with label, optional hint, phone prefix, search affordance, and error message.",
+  "attributes": [
+    {
+      "name": "fieldType",
+      "type": "enum",
+      "required": false,
+      "default": "text",
+      "allowedValues": ["text", "phone", "search"],
+      "description": "Text for most answers. Phone shows a fixed +234 prefix. Search has no visible label."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible field label; associated with the input via for/id"
+    },
+    {
+      "name": "inputId",
+      "type": "string",
+      "required": true,
+      "description": "Stable id linking label and control"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Form name attribute"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Current value"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "",
+      "description": "Placeholder text when empty"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "",
+      "description": "Supporting hint below the control"
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": "",
+      "description": "When set, field is in error state with aria-invalid"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Native disabled state"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Required field; shows asterisk in label row"
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "default": false,
+      "description": "Optional field; shows (optional) in label row"
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "default": "",
+      "description": "Autocomplete token when needed"
+    },
+    {
+      "name": "type",
+      "type": "enum",
+      "default": "text",
+      "allowedValues": ["text", "email", "tel", "password", "number", "search", "url"],
+      "description": "Native input type (text fields only; phone and search use dedicated examples)"
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Label and empty input",
+      "placeholders": {
+        "label": "Email address",
+        "inputId": "email",
+        "name": "email",
+        "value": "",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": "",
+        "disabledAttr": "",
+        "requiredAttr": "",
+        "autocompleteAttr": " autocomplete=\"email\"",
+        "type": "text"
+      }
+    },
+    {
+      "id": "required",
+      "description": "Required field with asterisk",
+      "placeholders": {
+        "label": "Last name",
+        "inputId": "last-name",
+        "name": "last-name",
+        "value": "",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": "",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "autocompleteAttr": " autocomplete=\"family-name\"",
+        "type": "text"
+      }
+    },
+    {
+      "id": "optional",
+      "description": "Optional field",
+      "placeholders": {
+        "label": "Middle name",
+        "inputId": "middle-name",
+        "name": "middle-name",
+        "value": "",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": "",
+        "disabledAttr": "",
+        "requiredAttr": "",
+        "autocompleteAttr": " autocomplete=\"additional-name\"",
+        "type": "text"
+      }
+    },
+    {
+      "id": "with-hint",
+      "description": "Label, hint, and filled value",
+      "placeholders": {
+        "label": "First name",
+        "inputId": "first-name",
+        "name": "first-name",
+        "hintId": "first-name-hint",
+        "hint": "As it appears on your ID",
+        "requiredMarker": "\n    <span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span>",
+        "value": "Ada",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": " value=\"Ada\"",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "autocompleteAttr": " autocomplete=\"given-name\"",
+        "type": "text"
+      }
+    },
+    {
+      "id": "with-placeholder",
+      "description": "Placeholder when empty",
+      "placeholders": {
+        "label": "Email address",
+        "inputId": "email-placeholder",
+        "name": "email",
+        "value": "",
+        "placeholder": "name@example.com",
+        "placeholderAttr": " placeholder=\"name@example.com\"",
+        "valueAttr": "",
+        "disabledAttr": "",
+        "requiredAttr": "",
+        "autocompleteAttr": " autocomplete=\"email\"",
+        "type": "email"
+      }
+    },
+    {
+      "id": "with-value",
+      "description": "Filled value without hint",
+      "placeholders": {
+        "label": "Reference number",
+        "inputId": "reference",
+        "name": "reference",
+        "value": "NDS-2026-0042",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": " value=\"NDS-2026-0042\"",
+        "disabledAttr": "",
+        "requiredAttr": "",
+        "autocompleteAttr": "",
+        "type": "text"
+      }
+    },
+    {
+      "id": "phone",
+      "description": "Nigerian phone with +234 prefix",
+      "placeholders": {
+        "label": "Phone number",
+        "inputId": "phone",
+        "name": "phone",
+        "value": "803 123 4567",
+        "valueAttr": " value=\"803 123 4567\"",
+        "requiredMarker": "\n    <span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "phone-hint",
+        "hint": "We’ll only call if we need to ask about your message",
+        "hintBlock": "\n  <p class=\"nds-text-input__hint\" id=\"phone-hint\">We’ll only call if we need to ask about your message</p>",
+        "ariaDescribedbyAttr": " aria-describedby=\"phone-hint\"",
+        "requiredAttr": " required",
+        "disabledAttr": ""
+      }
+    },
+    {
+      "id": "search",
+      "description": "Site search without visible label",
+      "placeholders": {
+        "inputId": "site-search",
+        "name": "q",
+        "searchLabel": "Search website",
+        "searchButtonLabel": "Search",
+        "placeholder": "Search website",
+        "placeholderAttr": " placeholder=\"Search website\"",
+        "searchIconHref": "#nds-icon-search",
+        "disabledAttr": ""
+      }
+    },
+    {
+      "id": "error",
+      "description": "Error message and invalid state",
+      "placeholders": {
+        "label": "First name",
+        "inputId": "first-name-error",
+        "name": "first-name",
+        "errorId": "first-name-error-message",
+        "errorMessage": "Enter your first name",
+        "requiredMarker": "\n    <span class=\"nds-text-input__required\" aria-hidden=\"true\">*</span>",
+        "value": "",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": "",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "autocompleteAttr": " autocomplete=\"given-name\"",
+        "type": "text"
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled field",
+      "placeholders": {
+        "label": "Reference number",
+        "inputId": "reference-disabled",
+        "name": "reference",
+        "value": "NDS-2026-0042",
+        "placeholder": "",
+        "placeholderAttr": "",
+        "valueAttr": " value=\"NDS-2026-0042\"",
+        "disabledAttr": " disabled",
+        "requiredAttr": "",
+        "autocompleteAttr": "",
+        "type": "text"
+      }
+    }
+  ]
+}

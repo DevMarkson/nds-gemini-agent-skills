@@ -1,0 +1,164 @@
+{
+  "name": "file-upload",
+  "template": "file-upload.html",
+  "description": "Lets people attach a file from their device. Supports one file or several with remove actions.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Required. Says what to upload."
+    },
+    {
+      "name": "inputId",
+      "type": "string",
+      "required": true,
+      "description": "Stable id linking label and control"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Form name attribute"
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "default": ".pdf,.jpg,.jpeg,.png",
+      "description": "File types people can choose. Say them in the hint too."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Types and size limit shown below the upload area"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a list of files. Set the limit with maxFiles in your service."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the required marker on the label"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used"
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Nothing chosen yet",
+      "placeholders": {
+        "label": "Upload your ID document",
+        "inputId": "id-document",
+        "name": "id-document",
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "hintId": "id-document-hint",
+        "hint": "PDF, JPG or PNG. Maximum 5MB.",
+        "chooseLabel": "Choose file",
+        "emptyText": "No file chosen",
+        "dropHint": "or drag and drop it here",
+        "requiredMarker": "\n    <span class=\"nds-file-upload__required\" aria-hidden=\"true\">*</span>",
+        "multipleAttr": "",
+        "describedByAttr": " aria-describedby=\"id-document-hint\"",
+        "disabledAttr": "",
+        "invalidAttr": ""
+      }
+    },
+    {
+      "id": "selected",
+      "description": "One file chosen",
+      "placeholders": {
+        "label": "Upload your ID document",
+        "inputId": "id-document-selected",
+        "name": "id-document",
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "hintId": "id-document-selected-hint",
+        "hint": "PDF, JPG or PNG. Maximum 5MB.",
+        "changeLabel": "Change file",
+        "fileName": "national-id-card.pdf",
+        "fileDetails": "PDF, 1.2MB",
+        "removeLabel": "Remove national-id-card.pdf",
+        "liveRegionId": "id-document-selected-live",
+        "requiredMarker": "\n    <span class=\"nds-file-upload__required\" aria-hidden=\"true\">*</span>",
+        "multipleAttr": "",
+        "describedByAttr": " aria-describedby=\"id-document-selected-hint\"",
+        "disabledAttr": "",
+        "invalidAttr": ""
+      }
+    },
+    {
+      "id": "error",
+      "description": "Invalid file with message",
+      "placeholders": {
+        "label": "Upload your ID document",
+        "inputId": "id-document-error",
+        "name": "id-document",
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "hintId": "id-document-error-hint",
+        "errorId": "id-document-error-message",
+        "hint": "PDF, JPG or PNG. Maximum 5MB.",
+        "changeLabel": "Change file",
+        "fileName": "passport-scan.heic",
+        "fileDetails": "HEIC, 2.1MB",
+        "removeLabel": "Remove passport-scan.heic",
+        "errorMessage": "The selected file must be a PDF, JPG or PNG",
+        "liveRegionId": "id-document-error-live",
+        "requiredMarker": "\n    <span class=\"nds-file-upload__required\" aria-hidden=\"true\">*</span>",
+        "multipleAttr": "",
+        "describedByAttr": " aria-describedby=\"id-document-error-hint id-document-error-message\"",
+        "disabledAttr": "",
+        "invalidAttr": " aria-invalid=\"true\""
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Cannot be used",
+      "placeholders": {
+        "label": "Upload your ID document",
+        "inputId": "id-document-disabled",
+        "name": "id-document",
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "hintId": "id-document-disabled-hint",
+        "hint": "PDF, JPG or PNG. Maximum 5MB.",
+        "chooseLabel": "Choose file",
+        "emptyText": "No file chosen",
+        "dropHint": "or drag and drop it here",
+        "requiredMarker": "",
+        "multipleAttr": "",
+        "describedByAttr": " aria-describedby=\"id-document-disabled-hint\"",
+        "disabledAttr": " disabled",
+        "invalidAttr": ""
+      }
+    },
+    {
+      "id": "reject-extra",
+      "description": "Too many files dropped on a single-file field",
+      "placeholders": {
+        "label": "Upload your ID document",
+        "inputId": "id-document-reject",
+        "name": "id-document",
+        "accept": ".pdf,.jpg,.jpeg,.png",
+        "hintId": "id-document-reject-hint",
+        "errorId": "id-document-reject-message",
+        "hint": "PDF, JPG or PNG. Maximum 5MB.",
+        "chooseLabel": "Choose file",
+        "emptyText": "No file chosen",
+        "dropHint": "or drag and drop it here",
+        "errorMessage": "You can only upload 1 file. Choose or drop just one",
+        "requiredMarker": "\n    <span class=\"nds-file-upload__required\" aria-hidden=\"true\">*</span>",
+        "multipleAttr": "",
+        "describedByAttr": " aria-describedby=\"id-document-reject-hint id-document-reject-message\"",
+        "disabledAttr": "",
+        "invalidAttr": " aria-invalid=\"true\""
+      }
+    }
+  ]
+}

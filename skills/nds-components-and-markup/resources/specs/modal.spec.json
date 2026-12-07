@@ -1,0 +1,104 @@
+{
+  "name": "modal",
+  "template": "modal.html",
+  "description": "A panel over a dimmed page for one focused task: a decision people must make, or a notice they must see.",
+  "attributes": [
+    {
+      "name": "type",
+      "type": "enum",
+      "required": true,
+      "default": "dialog",
+      "allowedValues": ["dialog", "alert"],
+      "description": "Dialog asks for a decision and has footer buttons. Alert gives a notice."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Names the modal. Shown in the header."
+    },
+    {
+      "name": "showTitle",
+      "type": "boolean",
+      "default": true,
+      "description": "Off when the content speaks for itself. Then give the modal an aria-label."
+    },
+    {
+      "name": "showCancel",
+      "type": "boolean",
+      "default": true,
+      "description": "Dialog only. Shows Cancel next to the main action."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "default": "Agree",
+      "description": "The main action, for example Submit. Never OK."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "default": "Disagree",
+      "description": "Dialog only. The secondary action."
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "required": false,
+      "aria": true,
+      "description": "Names the modal when showTitle is false."
+    }
+  ],
+  "examples": [
+    {
+      "id": "dialog-default",
+      "placeholders": {
+        "hostModifierClasses": "",
+        "dialogModifierClasses": "",
+        "labelledByAttr": " aria-labelledby=\"dialog-demo-title\"",
+        "ariaLabelAttr": "",
+        "titleRow": "<div class=\"nds-modal__title-row\"><h2 class=\"nds-modal__title\" id=\"dialog-demo-title\">Submit your application?</h2></div>",
+        "bodyBlock": "<div class=\"nds-modal__slot\">\n            <p class=\"nds-modal__text\">Check your details before you continue. You cannot change them after you submit.</p>\n            <div class=\"nds-checkbox\">\n          <input class=\"nds-checkbox__input\" type=\"checkbox\" id=\"dialog-confirm\" name=\"dialog-confirm\" value=\"1\" />\n          <label class=\"nds-checkbox__label\" for=\"dialog-confirm\">\n            <span class=\"nds-checkbox__control\" aria-hidden=\"true\"></span>\n            <span class=\"nds-checkbox__text\">I confirm the details are correct</span>\n          </label>\n        </div>\n          </div>",
+        "cancelButton": "<button type=\"button\" class=\"nds-button nds-button--tertiary nds-button--sm\">Disagree</button>",
+        "confirmButton": "<button type=\"button\" class=\"nds-button nds-button--primary nds-button--sm\">Agree</button>",
+        "confirmLabel": "Agree"
+      }
+    },
+    {
+      "id": "dialog-mobile",
+      "placeholders": {
+        "hostModifierClasses": "",
+        "dialogModifierClasses": "",
+        "labelledByAttr": " aria-labelledby=\"dialog-mobile-title\"",
+        "ariaLabelAttr": "",
+        "titleRow": "<div class=\"nds-modal__title-row\"><h2 class=\"nds-modal__title\" id=\"dialog-mobile-title\">Submit your application?</h2></div>",
+        "bodyBlock": "<div class=\"nds-modal__slot\">\n            <p class=\"nds-modal__text\">Check your details before you continue. You cannot change them after you submit.</p>\n            <div class=\"nds-checkbox\">\n          <input class=\"nds-checkbox__input\" type=\"checkbox\" id=\"dialog-mobile-confirm\" name=\"dialog-mobile-confirm\" value=\"1\" />\n          <label class=\"nds-checkbox__label\" for=\"dialog-mobile-confirm\">\n            <span class=\"nds-checkbox__control\" aria-hidden=\"true\"></span>\n            <span class=\"nds-checkbox__text\">I confirm the details are correct</span>\n          </label>\n        </div>\n          </div>",
+        "cancelButton": "<button type=\"button\" class=\"nds-button nds-button--tertiary nds-button--sm nds-button--full-width\">Disagree</button>",
+        "confirmButton": "<button type=\"button\" class=\"nds-button nds-button--primary nds-button--sm nds-button--full-width\">Agree</button>",
+        "confirmLabel": "Agree"
+      }
+    },
+    {
+      "id": "alert-default",
+      "placeholders": {
+        "hostModifierClasses": "",
+        "dialogModifierClasses": "",
+        "labelledByAttr": " aria-labelledby=\"alert-demo-title\"",
+        "ariaLabelAttr": "",
+        "titleRow": "<div class=\"nds-modal__title-row\"><h2 class=\"nds-modal__title\" id=\"alert-demo-title\">Application received</h2></div>",
+        "bodyBlock": "<div class=\"nds-modal__slot\">\n            <p class=\"nds-modal__text\">Your application has been received. We will send a confirmation to your email address.</p>\n          </div>"
+      }
+    },
+    {
+      "id": "alert-no-title",
+      "placeholders": {
+        "hostModifierClasses": "",
+        "dialogModifierClasses": "",
+        "labelledByAttr": "",
+        "ariaLabelAttr": " aria-label=\"Appointment photo preview\"",
+        "titleRow": "",
+        "bodyBlock": "<div class=\"nds-modal__slot\">\n            <div class=\"nds-modal__media\" role=\"img\" aria-label=\"Appointment photo preview\"></div>\n          </div>"
+      }
+    }
+  ]
+}

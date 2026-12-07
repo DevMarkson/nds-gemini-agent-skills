@@ -1,0 +1,91 @@
+<!--
+  NDS Video embed — canonical markup contract.
+  16:9 video with title and optional description beneath the slot.
+  NDS docs: https://www.figma.com/design/y1z07EWwEqlBOcsh5jcBWo/NDS-Website?node-id=538-151324
+-->
+
+<!-- @example desktop-with-description -->
+<figure class="nds-video-embed {{deviceClass}}">
+  <div class="nds-video-embed__media">
+    <video
+      class="nds-video-embed__video"
+      controls
+      preload="none"
+      width="640"
+      height="360"
+      poster="{{posterUrl}}"
+    >
+      <source src="{{videoSrc}}" type="video/mp4" />
+      <track kind="captions" src="{{captionsSrc}}" srclang="en" label="English" />
+    </video>
+  </div>
+  <figcaption class="nds-video-embed__body">
+    <p class="nds-video-embed__title">{{title}}</p>
+    {{descriptionHtml}}
+  </figcaption>
+</figure>
+<!-- @end -->
+
+<!-- @example desktop-no-description -->
+<figure class="nds-video-embed {{deviceClass}}">
+  <div class="nds-video-embed__media">
+    <video
+      class="nds-video-embed__video"
+      controls
+      preload="none"
+      width="640"
+      height="360"
+      poster="{{posterUrl}}"
+    >
+      <source src="{{videoSrc}}" type="video/mp4" />
+      <track kind="captions" src="{{captionsSrc}}" srclang="en" label="English" />
+    </video>
+  </div>
+  <figcaption class="nds-video-embed__body">
+    <p class="nds-video-embed__title">{{title}}</p>
+  </figcaption>
+</figure>
+<!-- @end -->
+
+<!-- @example mobile-with-description -->
+<figure class="nds-video-embed {{deviceClass}}">
+  <div class="nds-video-embed__media">
+    <video
+      class="nds-video-embed__video"
+      controls
+      preload="none"
+      width="640"
+      height="360"
+      poster="{{posterUrl}}"
+    >
+      <source src="{{videoSrc}}" type="video/mp4" />
+      <track kind="captions" src="{{captionsSrc}}" srclang="en" label="English" />
+    </video>
+  </div>
+  <figcaption class="nds-video-embed__body">
+    <p class="nds-video-embed__title">{{title}}</p>
+    {{descriptionHtml}}
+  </figcaption>
+</figure>
+<!-- @end -->
+
+<!-- @example mobile-no-description -->
+<figure class="nds-video-embed {{deviceClass}}">
+  <div class="nds-video-embed__media">
+    <video
+      class="nds-video-embed__video"
+      controls
+      preload="none"
+      width="640"
+      height="360"
+      poster="{{posterUrl}}"
+    >
+      <source src="{{videoSrc}}" type="video/mp4" />
+      <track kind="captions" src="{{captionsSrc}}" srclang="en" label="English" />
+    </video>
+  </div>
+  <figcaption class="nds-video-embed__body">
+    <p class="nds-video-embed__title">{{title}}</p>
+  </figcaption>
+</figure>
+<!-- @end -->

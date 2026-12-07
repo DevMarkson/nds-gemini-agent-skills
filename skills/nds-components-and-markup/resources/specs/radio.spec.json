@@ -1,0 +1,107 @@
+{
+  "name": "radio",
+  "template": "radio.html",
+  "description": "Lets people choose exactly one answer from a short list of options.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The option, in a few words. The whole label is clickable."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form name. Radios in one group share a name."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Value sent when this option is chosen."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this option is chosen. Only one in a group."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Avoid where you can; explain why an option is unavailable instead."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Unselected radio with label",
+      "placeholders": {
+        "rootClass": "nds-radio",
+        "inputId": "name-change-yes",
+        "name": "name-change",
+        "value": "yes",
+        "label": "Yes",
+        "checkedAttr": "",
+        "disabledAttr": "",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "checked",
+      "description": "Selected radio",
+      "placeholders": {
+        "rootClass": "nds-radio",
+        "inputId": "name-change-yes-checked",
+        "name": "name-change",
+        "value": "yes",
+        "label": "Yes",
+        "checkedAttr": " checked",
+        "disabledAttr": "",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled radio",
+      "placeholders": {
+        "rootClass": "nds-radio nds-radio--disabled",
+        "inputId": "name-change-yes-disabled",
+        "name": "name-change",
+        "value": "yes",
+        "label": "Yes",
+        "checkedAttr": "",
+        "disabledAttr": " disabled",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "error",
+      "description": "Radio in error (group error is announced separately)",
+      "placeholders": {
+        "rootClass": "nds-radio nds-radio--error",
+        "inputId": "name-change-yes-error",
+        "name": "name-change",
+        "value": "yes",
+        "label": "Yes",
+        "checkedAttr": "",
+        "disabledAttr": "",
+        "ariaInvalidAttr": " aria-invalid=\"true\""
+      }
+    },
+    {
+      "id": "group",
+      "description": "Radio group with legend and hint",
+      "placeholders": {
+        "legend": "Have you contacted us before?",
+        "hintId": "contacted-before-hint",
+        "hint": "Select one option",
+        "fieldsetDescribedBy": " aria-describedby=\"contacted-before-hint\"",
+        "errorBlock": "",
+        "optionsHtml": "<div class=\"nds-radio\">\n  <input class=\"nds-radio__input\" type=\"radio\" id=\"contacted-yes\" name=\"contacted-before\" value=\"yes\" checked />\n  <label class=\"nds-radio__label\" for=\"contacted-yes\">\n    <span class=\"nds-radio__control\" aria-hidden=\"true\"></span>\n    <span class=\"nds-radio__text\">Yes</span>\n  </label>\n</div>\n<div class=\"nds-radio\">\n  <input class=\"nds-radio__input\" type=\"radio\" id=\"contacted-no\" name=\"contacted-before\" value=\"no\" />\n  <label class=\"nds-radio__label\" for=\"contacted-no\">\n    <span class=\"nds-radio__control\" aria-hidden=\"true\"></span>\n    <span class=\"nds-radio__text\">No</span>\n  </label>\n</div>"
+      }
+    }
+  ]
+}

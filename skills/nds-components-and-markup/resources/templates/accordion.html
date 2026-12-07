@@ -1,0 +1,54 @@
+<!--
+  NDS Accordion — canonical markup contract.
+  Header: button type="button" with aria-expanded and aria-controls inside a heading (level 2–6).
+  Panel: uses the hidden attribute when closed. Several panels may stay open at once.
+  Wrap a set in .nds-accordion-group (8px gap between items).
+-->
+
+<!-- @example closed -->
+<div class="{{rootClass}}">
+  {{headingStart}}
+    <button
+      type="button"
+      class="nds-accordion__trigger"
+      id="{{triggerId}}"
+      aria-expanded="{{ariaExpanded}}"
+      aria-controls="{{panelId}}"
+    >
+      <span class="nds-accordion__title">{{title}}</span>
+      <span class="nds-accordion__icon-wrap" aria-hidden="true">
+        <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="{{iconHref}}"></use>
+        </svg>
+      </span>
+    </button>
+  {{headingEnd}}
+  <div id="{{panelId}}" class="nds-accordion__panel"{{hiddenAttr}}>
+    <div class="nds-accordion__content">{{content}}</div>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example open -->
+<div class="{{rootClass}}">
+  {{headingStart}}
+    <button
+      type="button"
+      class="nds-accordion__trigger"
+      id="{{triggerId}}"
+      aria-expanded="{{ariaExpanded}}"
+      aria-controls="{{panelId}}"
+    >
+      <span class="nds-accordion__title">{{title}}</span>
+      <span class="nds-accordion__icon-wrap" aria-hidden="true">
+        <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="{{iconHref}}"></use>
+        </svg>
+      </span>
+    </button>
+  {{headingEnd}}
+  <div id="{{panelId}}" class="nds-accordion__panel"{{hiddenAttr}}>
+    <div class="nds-accordion__content">{{content}}</div>
+  </div>
+</div>
+<!-- @end -->

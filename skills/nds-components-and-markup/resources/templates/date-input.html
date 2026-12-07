@@ -1,0 +1,479 @@
+<!--
+  NDS Date input — canonical markup contract.
+  Typed: fieldset with legend, hint, three numeric text boxes (bday-day, bday-month, bday-year).
+  Picker: one text box (not type="date") plus a calendar button that opens a dialog.
+  Validate on submit, not while typing. Never auto-advance focus between boxes.
+  Icon sprite: calendar button uses #nds-icon-calendar; error row uses #nds-icon-error.
+-->
+
+<!-- @example typed-default -->
+<fieldset class="nds-date-input nds-date-input--typed{{typedModifierClasses}}" id="{{fieldId}}"{{describedByAttr}}>
+  <legend class="nds-date-input__legend">{{legend}}{{requiredMarker}}</legend>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__boxes">
+    <div class="nds-date-input__part nds-date-input__part--day{{activePartClass}}">
+      <label class="nds-date-input__part-label" for="{{dayId}}">Day</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{dayId}}"
+          name="{{dayName}}"
+          autocomplete="bday-day"{{dayValueAttr}}{{disabledAttr}}{{invalidDayAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--month">
+      <label class="nds-date-input__part-label" for="{{monthId}}">Month</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{monthId}}"
+          name="{{monthName}}"
+          autocomplete="bday-month"{{monthValueAttr}}{{disabledAttr}}{{invalidMonthAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--year">
+      <label class="nds-date-input__part-label" for="{{yearId}}">Year</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{yearId}}"
+          name="{{yearName}}"
+          autocomplete="bday-year"{{yearValueAttr}}{{disabledAttr}}{{invalidYearAttr}}
+        />
+      </div>
+    </div>
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->
+
+<!-- @example typed-active -->
+<fieldset class="nds-date-input nds-date-input--typed{{typedModifierClasses}}" id="{{fieldId}}"{{describedByAttr}}>
+  <legend class="nds-date-input__legend">{{legend}}{{requiredMarker}}</legend>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__boxes">
+    <div class="nds-date-input__part nds-date-input__part--day nds-date-input__part--active">
+      <label class="nds-date-input__part-label" for="{{dayId}}">Day</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{dayId}}"
+          name="{{dayName}}"
+          autocomplete="bday-day"{{dayValueAttr}}{{disabledAttr}}{{invalidDayAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--month">
+      <label class="nds-date-input__part-label" for="{{monthId}}">Month</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{monthId}}"
+          name="{{monthName}}"
+          autocomplete="bday-month"{{monthValueAttr}}{{disabledAttr}}{{invalidMonthAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--year">
+      <label class="nds-date-input__part-label" for="{{yearId}}">Year</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{yearId}}"
+          name="{{yearName}}"
+          autocomplete="bday-year"{{yearValueAttr}}{{disabledAttr}}{{invalidYearAttr}}
+        />
+      </div>
+    </div>
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->
+
+<!-- @example typed-error -->
+<fieldset class="nds-date-input nds-date-input--typed{{typedModifierClasses}}" id="{{fieldId}}"{{describedByAttr}}>
+  <legend class="nds-date-input__legend">{{legend}}{{requiredMarker}}</legend>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__boxes">
+    <div class="nds-date-input__part nds-date-input__part--day">
+      <label class="nds-date-input__part-label" for="{{dayId}}">Day</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{dayId}}"
+          name="{{dayName}}"
+          autocomplete="bday-day"{{dayValueAttr}}{{disabledAttr}}{{invalidDayAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--month">
+      <label class="nds-date-input__part-label" for="{{monthId}}">Month</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{monthId}}"
+          name="{{monthName}}"
+          autocomplete="bday-month"{{monthValueAttr}}{{disabledAttr}}{{invalidMonthAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--year">
+      <label class="nds-date-input__part-label" for="{{yearId}}">Year</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{yearId}}"
+          name="{{yearName}}"
+          autocomplete="bday-year"{{yearValueAttr}}{{disabledAttr}}{{invalidYearAttr}}
+        />
+      </div>
+    </div>
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->
+
+<!-- @example typed-disabled -->
+<fieldset class="nds-date-input nds-date-input--typed{{typedModifierClasses}}" id="{{fieldId}}"{{describedByAttr}}>
+  <legend class="nds-date-input__legend">{{legend}}{{requiredMarker}}</legend>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__boxes">
+    <div class="nds-date-input__part nds-date-input__part--day">
+      <label class="nds-date-input__part-label" for="{{dayId}}">Day</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{dayId}}"
+          name="{{dayName}}"
+          autocomplete="bday-day"{{dayValueAttr}}{{disabledAttr}}{{invalidDayAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--month">
+      <label class="nds-date-input__part-label" for="{{monthId}}">Month</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{monthId}}"
+          name="{{monthName}}"
+          autocomplete="bday-month"{{monthValueAttr}}{{disabledAttr}}{{invalidMonthAttr}}
+        />
+      </div>
+    </div>
+    <div class="nds-date-input__part nds-date-input__part--year">
+      <label class="nds-date-input__part-label" for="{{yearId}}">Year</label>
+      <div class="nds-date-input__control-wrap">
+        <input
+          class="nds-date-input__control"
+          type="text"
+          inputmode="numeric"
+          id="{{yearId}}"
+          name="{{yearName}}"
+          autocomplete="bday-year"{{yearValueAttr}}{{disabledAttr}}{{invalidYearAttr}}
+        />
+      </div>
+    </div>
+  </div>{{errorBlock}}
+</fieldset>
+<!-- @end -->
+
+<!-- @example picker-default -->
+<div class="nds-date-input nds-date-input--picker{{pickerModifierClasses}}" id="{{fieldId}}">
+  <div class="nds-date-input__label-row">
+    <label class="nds-date-input__label" for="{{inputId}}">{{legend}}</label>{{requiredMarker}}
+  </div>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__picker-row">
+    <div class="nds-date-input__control-wrap nds-date-input__picker-control">
+      <input
+        class="nds-date-input__control"
+        type="text"
+        id="{{inputId}}"
+        name="{{inputName}}"{{pickerPlaceholderAttr}}{{pickerValueAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+      />
+    </div>
+    <button
+      type="button"
+      class="nds-date-input__calendar-action"
+      aria-label="{{calendarLabel}}"{{disabledAttr}}
+    >
+      <svg class="nds-date-input__calendar-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-calendar"></use>
+      </svg>
+    </button>
+  </div>{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example picker-active -->
+<div class="nds-date-input nds-date-input--picker{{pickerModifierClasses}}" id="{{fieldId}}">
+  <div class="nds-date-input__label-row">
+    <label class="nds-date-input__label" for="{{inputId}}">{{legend}}</label>{{requiredMarker}}
+  </div>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__picker-row">
+    <div class="nds-date-input__control-wrap nds-date-input__picker-control">
+      <input
+        class="nds-date-input__control"
+        type="text"
+        id="{{inputId}}"
+        name="{{inputName}}"{{pickerPlaceholderAttr}}{{pickerValueAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+      />
+    </div>
+    <button
+      type="button"
+      class="nds-date-input__calendar-action"
+      aria-label="{{calendarLabel}}"{{disabledAttr}}
+    >
+      <svg class="nds-date-input__calendar-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-calendar"></use>
+      </svg>
+    </button>
+  </div>{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example picker-error -->
+<div class="nds-date-input nds-date-input--picker{{pickerModifierClasses}}" id="{{fieldId}}">
+  <div class="nds-date-input__label-row">
+    <label class="nds-date-input__label" for="{{inputId}}">{{legend}}</label>{{requiredMarker}}
+  </div>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__picker-row">
+    <div class="nds-date-input__control-wrap nds-date-input__picker-control">
+      <input
+        class="nds-date-input__control"
+        type="text"
+        id="{{inputId}}"
+        name="{{inputName}}"{{pickerPlaceholderAttr}}{{pickerValueAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+      />
+    </div>
+    <button
+      type="button"
+      class="nds-date-input__calendar-action"
+      aria-label="{{calendarLabel}}"{{disabledAttr}}
+    >
+      <svg class="nds-date-input__calendar-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-calendar"></use>
+      </svg>
+    </button>
+  </div>{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example picker-disabled -->
+<div class="nds-date-input nds-date-input--picker{{pickerModifierClasses}}" id="{{fieldId}}">
+  <div class="nds-date-input__label-row">
+    <label class="nds-date-input__label" for="{{inputId}}">{{legend}}</label>{{requiredMarker}}
+  </div>
+  <p class="nds-date-input__hint" id="{{hintId}}">{{hint}}</p>
+  <div class="nds-date-input__picker-row">
+    <div class="nds-date-input__control-wrap nds-date-input__picker-control">
+      <input
+        class="nds-date-input__control"
+        type="text"
+        id="{{inputId}}"
+        name="{{inputName}}"{{pickerPlaceholderAttr}}{{pickerValueAttr}}{{describedByAttr}}{{disabledAttr}}{{invalidAttr}}
+      />
+    </div>
+    <button
+      type="button"
+      class="nds-date-input__calendar-action"
+      aria-label="{{calendarLabel}}"{{disabledAttr}}
+    >
+      <svg class="nds-date-input__calendar-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-calendar"></use>
+      </svg>
+    </button>
+  </div>{{errorBlock}}
+</div>
+<!-- @end -->
+
+<!--
+  Calendar dialog (picker only). Three views: days, months, years. Esc goes back one view.
+  Part of the date input picker — not a standalone component.
+-->
+
+<!-- @example calendar-days -->
+<div class="nds-date-input__calendar" role="application" aria-label="October 2026">
+  <div class="nds-date-input__calendar-header">
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Previous month">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+    <button type="button" class="nds-date-input__calendar-title" aria-live="polite">
+      <span class="nds-date-input__calendar-title-text">October 2026</span>
+      <svg class="nds-date-input__calendar-title-icon" width="16" height="16" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Next month">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+  </div>
+  <div class="nds-date-input__calendar-view nds-date-input__calendar-view--days">
+    <div class="nds-date-input__calendar-weekdays" aria-hidden="true">
+      <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+    </div>
+    <div class="nds-date-input__calendar-grid" role="grid">
+      <div class="nds-date-input__calendar-row" role="row">
+        <span role="presentation"></span><span role="presentation"></span><span role="presentation"></span>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell" aria-colindex="4">1</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">2</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">3</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">4</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">5</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">6</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">7</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">8</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">9</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">10</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">11</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">12</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">13</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--selected" role="gridcell" aria-selected="true">14</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">15</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">16</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">17</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">18</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">19</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">20</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">21</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">22</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">23</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">24</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">25</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">26</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--keyboard-focus" role="gridcell" tabindex="0">27</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">28</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">29</button>
+        <button type="button" class="nds-date-input__calendar-cell" role="gridcell">30</button>
+        <button type="button" class="nds-date-input__calendar-cell nds-date-input__calendar-cell--unavailable" role="gridcell" disabled aria-disabled="true">31</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example calendar-months -->
+<div class="nds-date-input__calendar" role="application" aria-label="2026">
+  <div class="nds-date-input__calendar-header">
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Previous year">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+    <button type="button" class="nds-date-input__calendar-title" aria-live="polite">
+      <span class="nds-date-input__calendar-title-text">2026</span>
+      <svg class="nds-date-input__calendar-title-icon" width="16" height="16" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Next year">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+  </div>
+  <div class="nds-date-input__calendar-view nds-date-input__calendar-view--months">
+    <div class="nds-date-input__calendar-grid nds-date-input__calendar-grid--choice" role="grid">
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Jan</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Feb</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Mar</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Apr</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">May</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Jun</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Jul</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">Aug</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--unavailable" role="gridcell" disabled aria-disabled="true">Sep</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--selected" role="gridcell" aria-selected="true">Oct</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">Nov</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">Dec</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example calendar-years -->
+<div class="nds-date-input__calendar" role="application" aria-label="2024 to 2035">
+  <div class="nds-date-input__calendar-header">
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Previous years">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+    <button type="button" class="nds-date-input__calendar-title" aria-live="polite">
+      <span class="nds-date-input__calendar-title-text">2024 – 2035</span>
+    </button>
+    <button type="button" class="nds-date-input__calendar-nav" aria-label="Next years">
+      <svg class="nds-date-input__calendar-nav-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-caret"></use>
+      </svg>
+    </button>
+  </div>
+  <div class="nds-date-input__calendar-view nds-date-input__calendar-view--years">
+    <div class="nds-date-input__calendar-grid nds-date-input__calendar-grid--choice" role="grid">
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--muted" role="gridcell" disabled aria-disabled="true">2024</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--muted" role="gridcell" disabled aria-disabled="true">2025</button>
+        <button type="button" class="nds-date-input__calendar-choice nds-date-input__calendar-choice--selected" role="gridcell" aria-selected="true">2026</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2027</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2028</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2029</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2030</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2031</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2032</button>
+      </div>
+      <div class="nds-date-input__calendar-row" role="row">
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2033</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2034</button>
+        <button type="button" class="nds-date-input__calendar-choice" role="gridcell">2035</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @end -->

@@ -1,0 +1,94 @@
+{
+  "name": "banner",
+  "template": "banner.html",
+  "description": "A full-width bar at the top of the page for site-wide announcements or to mark an official government site.",
+  "attributes": [
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "description": "Required. What and when. 90 characters at most on mobile."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "site-wide",
+      "description": "site-wide for announcements; official to mark a government site."
+    },
+    {
+      "name": "linkText",
+      "type": "string",
+      "required": false,
+      "description": "Optional. Names a destination link. Pass linkHref with it."
+    },
+    {
+      "name": "linkHref",
+      "type": "string",
+      "required": false,
+      "description": "Where the site-wide link goes."
+    },
+    {
+      "name": "knowText",
+      "type": "string",
+      "required": false,
+      "description": "Official banner only. Link label. Defaults to “How you know”."
+    },
+    {
+      "name": "knowHref",
+      "type": "string",
+      "required": false,
+      "description": "Official banner only. Where the “How you know” link goes."
+    },
+    {
+      "name": "showContact",
+      "type": "boolean",
+      "default": false,
+      "description": "Official banner only. Adds phone and email on desktop."
+    }
+  ],
+  "examples": [
+    {
+      "id": "site-wide-with-link",
+      "description": "Site-wide announcement with link and dismiss",
+      "placeholders": {
+        "message": "Online services unavailable Saturday 8 November, 10pm to 2am.",
+        "linkHref": "/notice",
+        "linkText": "Read the notice"
+      }
+    },
+    {
+      "id": "site-wide-no-link",
+      "description": "Site-wide announcement without link",
+      "placeholders": {
+        "message": "Online services unavailable Saturday 8 November, 10pm to 2am"
+      }
+    },
+    {
+      "id": "site-wide-short",
+      "description": "Site-wide short single-line message",
+      "placeholders": {
+        "message": "Offices closed Monday 1 December"
+      }
+    },
+    {
+      "id": "official",
+      "description": "Official government website banner",
+      "placeholders": {
+        "knowHref": "/how-you-know",
+        "knowText": "How you know"
+      }
+    },
+    {
+      "id": "official-contact",
+      "description": "Official banner with desktop contact details",
+      "placeholders": {
+        "knowHref": "/how-you-know",
+        "knowText": "How you know",
+        "phoneHref": "tel:+2348000000000",
+        "phoneText": "0800 000 0000",
+        "emailHref": "mailto:help@example.gov.ng",
+        "emailText": "help@example.gov.ng"
+      }
+    }
+  ]
+}

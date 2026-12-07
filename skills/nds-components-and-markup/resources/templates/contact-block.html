@@ -1,0 +1,170 @@
+<!--
+  NDS Contact block — canonical markup contract.
+  Agency email, phone, address and opening hours. Wrap in <address> inside a contact section or footer.
+  Design (01 Library – Foundations, approved):
+  - NDS docs: https://www.figma.com/design/y1z07EWwEqlBOcsh5jcBWo/NDS-Website?node-id=538-137352
+  - Library component: Contact Block (538:126191)
+-->
+
+<!-- @example full -->
+<address class="nds-contact-block nds-contact-block--full">
+  <h2 class="nds-contact-block__heading">{{heading}}</h2>
+  <div class="nds-contact-block__items">
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-mail"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label">Email</p>
+        <a class="nds-link nds-link--lg" href="mailto:info@fmic.gov.ng">info@fmic.gov.ng</a>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-phone"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label">Phone</p>
+        <a class="nds-link nds-link--lg" href="tel:+2348001234567">0800 123 4567</a>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-map-pin"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label">Offices</p>
+        <div class="nds-contact-item__entries">
+          <div class="nds-contact-item__entry">
+            <p class="nds-contact-item__entry-region">Federal Capital Territory</p>
+            <p class="nds-contact-item__entry-text">
+              Federal Secretariat, Phase 1<br />
+              Shehu Shagari Way, Abuja
+            </p>
+          </div>
+          <div class="nds-contact-item__entry">
+            <p class="nds-contact-item__entry-region">Lagos</p>
+            <p class="nds-contact-item__entry-text">
+              Alausa Secretariat, Block 5<br />
+              Ikeja
+            </p>
+          </div>
+          <div class="nds-contact-item__entry">
+            <p class="nds-contact-item__entry-region">Kano</p>
+            <p class="nds-contact-item__entry-text">
+              Audu Bako Secretariat<br />
+              Kano
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-clock"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label">Opening hours</p>
+        <p class="nds-contact-item__text">
+          Monday to Friday, 8am to 4pm<br />
+          Closed on public holidays
+        </p>
+      </div>
+    </div>
+  </div>
+</address>
+<!-- @end -->
+
+<!-- @example compact -->
+<address class="nds-contact-block nds-contact-block--compact">
+  <h2 class="nds-contact-block__heading">{{heading}}</h2>
+  <div class="nds-contact-block__items">
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-mail"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label nds-sr-only">Email</p>
+        <a class="nds-link nds-link--md" href="mailto:info@fmic.gov.ng">info@fmic.gov.ng</a>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-phone"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label nds-sr-only">Phone</p>
+        <a class="nds-link nds-link--md" href="tel:+2348001234567">0800 123 4567</a>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-map-pin"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label nds-sr-only">Address</p>
+        <div class="nds-contact-item__entries">
+          <div class="nds-contact-item__entry">
+            <p class="nds-contact-item__entry-region">Federal Capital Territory</p>
+            <p class="nds-contact-item__entry-text">
+              Federal Secretariat, Phase 1<br />
+              Shehu Shagari Way, Abuja
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-clock"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label nds-sr-only">Opening hours</p>
+        <p class="nds-contact-item__text">
+          Monday to Friday, 8am to 4pm<br />
+          Closed on public holidays
+        </p>
+      </div>
+    </div>
+  </div>
+</address>
+<!-- @end -->
+
+<!-- @example multi-phone -->
+<address class="nds-contact-block nds-contact-block--full">
+  <h2 class="nds-contact-block__heading">{{heading}}</h2>
+  <div class="nds-contact-block__items">
+    <div class="nds-contact-item">
+      <div class="nds-contact-item__icon" aria-hidden="true">
+        <svg class="nds-contact-item__icon-svg" width="20" height="20" focusable="false" aria-hidden="true">
+          <use href="#nds-icon-phone"></use>
+        </svg>
+      </div>
+      <div class="nds-contact-item__body">
+        <p class="nds-contact-item__label">Phone</p>
+        <p class="nds-contact-item__text">
+          <a class="nds-link nds-link--lg" href="tel:+2348001234567">0800 123 4567</a>,
+          <a class="nds-link nds-link--lg" href="tel:+2348007654321">0800 765 4321</a>,
+          <a class="nds-link nds-link--lg" href="tel:+2348002223333">0800 222 3333</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</address>
+<!-- @end -->

@@ -1,0 +1,42 @@
+{
+  "name": "contact-block",
+  "template": "contact-block.html",
+  "description": "The organisation’s email, phone, address and opening hours in one accessible block for a contact page or footer.",
+  "attributes": [
+    {
+      "name": "heading",
+      "type": "string",
+      "default": "Contact us",
+      "description": "Optional section heading. Use the right heading level for the page."
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "default": "full",
+      "description": "full shows row labels and Lg links; compact hides labels visually and uses Md links."
+    }
+  ],
+  "examples": [
+    {
+      "id": "full",
+      "description": "Contact page layout with labels and three offices",
+      "placeholders": {
+        "heading": "Contact us"
+      }
+    },
+    {
+      "id": "compact",
+      "description": "Footer or sidebar layout with visually hidden labels",
+      "placeholders": {
+        "heading": "Contact us"
+      }
+    },
+    {
+      "id": "multi-phone",
+      "description": "One phone row with two numbers",
+      "placeholders": {
+        "heading": "Contact us"
+      }
+    }
+  ]
+}

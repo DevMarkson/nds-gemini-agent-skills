@@ -1,0 +1,86 @@
+{
+  "name": "map-embed",
+  "template": "map-embed.html",
+  "description": "A map frame and a directions link. The written address stays on the page. The provider draws the map.",
+  "attributes": [
+    {
+      "name": "variant",
+      "type": "string",
+      "default": "interactive",
+      "allowedValues": ["interactive", "static", "loading", "unavailable"],
+      "description": "Interactive embeds the provider’s map. Static shows an image that links to the directions. Loading and unavailable are set by the page."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Required. Names the place for the map frame, like “Map showing the Ministry, Abuja”."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "required": true,
+      "description": "Required. The address or coordinates. One marker only, centred on it."
+    },
+    {
+      "name": "directionsHref",
+      "type": "string",
+      "required": true,
+      "description": "Required. The “Get directions in Google Maps” link."
+    },
+    {
+      "name": "mapSrc",
+      "type": "string",
+      "required": false,
+      "description": "Provider map URL for the interactive iframe."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "required": false,
+      "description": "Map image for the static variant. The whole image links to the directions."
+    }
+  ],
+  "examples": [
+    {
+      "id": "interactive",
+      "placeholders": {
+        "title": "Map showing the Ministry, Abuja",
+        "location": "Federal Secretariat, Phase 1, Shehu Shagari Way, Abuja",
+        "directionsHref": "https://www.google.com/maps/search/?api=1&query=Federal%20Secretariat%20Abuja",
+        "mapSrc": "/images/office-location-map.png",
+        "imageSrc": "/images/office-location-map.png"
+      }
+    },
+    {
+      "id": "static",
+      "placeholders": {
+        "title": "Map showing the Ministry, Abuja",
+        "location": "Federal Secretariat, Phase 1, Shehu Shagari Way, Abuja",
+        "directionsHref": "https://www.google.com/maps/search/?api=1&query=Federal%20Secretariat%20Abuja",
+        "mapSrc": "/images/office-location-map.png",
+        "imageSrc": "/images/office-location-map.png"
+      }
+    },
+    {
+      "id": "loading",
+      "placeholders": {
+        "title": "Map showing the Ministry, Abuja",
+        "location": "Federal Secretariat, Phase 1, Shehu Shagari Way, Abuja",
+        "directionsHref": "https://www.google.com/maps/search/?api=1&query=Federal%20Secretariat%20Abuja",
+        "mapSrc": "/images/office-location-map.png",
+        "imageSrc": "/images/office-location-map.png"
+      }
+    },
+    {
+      "id": "unavailable",
+      "placeholders": {
+        "title": "Map showing the Ministry, Abuja",
+        "location": "Federal Secretariat, Phase 1, Shehu Shagari Way, Abuja",
+        "directionsHref": "https://www.google.com/maps/search/?api=1&query=Federal%20Secretariat%20Abuja",
+        "mapSrc": "/images/office-location-map.png",
+        "imageSrc": "/images/office-location-map.png"
+      }
+    }
+  ]
+}

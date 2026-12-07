@@ -1,0 +1,38 @@
+{
+  "name": "link",
+  "template": "link.html",
+  "description": "Text link for navigation within or between pages.",
+  "attributes": [
+    {
+      "name": "size",
+      "type": "enum",
+      "required": true,
+      "default": "md",
+      "allowedValues": ["sm", "md", "lg"],
+      "description": "Text size: 12/16, 14/20 or 16/20"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible link text"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "Destination URL or path"
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Default navigation link",
+      "placeholders": {
+        "size": "md",
+        "label": "Check your application status",
+        "href": "/applications/status"
+      }
+    }
+  ]
+}

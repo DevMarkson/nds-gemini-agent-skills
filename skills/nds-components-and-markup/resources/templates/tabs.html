@@ -1,0 +1,115 @@
+<!--
+  NDS Tabs — canonical markup contract.
+  Render the stacked example from the server: every panel shows in order under its own heading,
+  with no hidden attributes. That is what people get without JavaScript and in print.
+  The script (or a client-side library) then adds nds-tabs--enhanced, which shows the tab list,
+  and puts the hidden attribute on every panel except the open one. The default and more
+  examples are what the page looks like after that.
+  The row is role="tablist" with an aria-label that says what the tabs are about. Each tab is
+  <button type="button" role="tab" aria-selected aria-controls>. Only the open tab has
+  tabindex="0"; the others have tabindex="-1" (roving tabindex). Left and Right move between
+  tabs and wrap; Home and End go to the first and last. With automatic activation a tab opens as
+  focus reaches it; with manual activation Enter or Space opens it.
+  Each panel is role="tabpanel" with aria-labelledby and tabindex="0", and starts with a heading
+  that repeats the tab label. Use the heading level that fits the page.
+  More (optional): when the tabs do not fit, the ones that don't fit get the hidden attribute and
+  are listed in the More menu. More sits after the tablist, not inside it: a <button
+  aria-haspopup="true" aria-expanded aria-controls> and a role="menu" of role="menuitem" buttons.
+  A tab chosen from the menu swaps into the last visible slot, next to More. More always says
+  “More”. Hide the whole nds-tabs__more element when every tab fits. The caret comes from the
+  icon sprite (#nds-icon-caret) and is decorative.
+-->
+
+<!-- @example default -->
+<div class="nds-tabs nds-tabs--enhanced">
+  <div class="nds-tabs__bar">
+    <div class="nds-tabs__list" role="tablist" aria-label="{{label}}">
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-1" aria-selected="true" aria-controls="{{idPrefix}}-panel-1" tabindex="0">Overview</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-2" aria-selected="false" aria-controls="{{idPrefix}}-panel-2" tabindex="-1">Who can apply</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-3" aria-selected="false" aria-controls="{{idPrefix}}-panel-3" tabindex="-1">What you need</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-4" aria-selected="false" aria-controls="{{idPrefix}}-panel-4" tabindex="-1">Fees</button>
+    </div>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-1" aria-labelledby="{{idPrefix}}-tab-1" tabindex="0">
+    <h2 class="nds-tabs__heading">Overview</h2>
+    <p>Use this service to apply for a new Nigerian passport or renew one that has expired. It takes about 20 minutes, and you will need to book an appointment to have your photo and fingerprints taken.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-2" aria-labelledby="{{idPrefix}}-tab-2" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">Who can apply</h2>
+    <p>Any Nigerian citizen can apply. A parent or guardian applies for children under 18.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-3" aria-labelledby="{{idPrefix}}-tab-3" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">What you need</h2>
+    <p>Your National Identification Number (NIN), a recent photo, and your old passport if you are renewing.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-4" aria-labelledby="{{idPrefix}}-tab-4" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">Fees</h2>
+    <p>The fee depends on the number of pages and how long the passport is valid. You pay online when you book your appointment.</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example more -->
+<div class="nds-tabs nds-tabs--enhanced">
+  <div class="nds-tabs__bar">
+    <div class="nds-tabs__list" role="tablist" aria-label="{{label}}">
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-1" aria-selected="true" aria-controls="{{idPrefix}}-panel-1" tabindex="0">Overview</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-2" aria-selected="false" aria-controls="{{idPrefix}}-panel-2" tabindex="-1">Who can apply</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-3" aria-selected="false" aria-controls="{{idPrefix}}-panel-3" tabindex="-1" hidden>What you need</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-4" aria-selected="false" aria-controls="{{idPrefix}}-panel-4" tabindex="-1" hidden>Fees</button>
+    </div>
+    <div class="nds-tabs__more">
+      <button type="button" class="nds-tabs__more-button" id="{{idPrefix}}-more" aria-haspopup="true" aria-expanded="false" aria-controls="{{idPrefix}}-more-menu">More<svg class="nds-tabs__more-icon" aria-hidden="true" focusable="false"><use href="#nds-icon-caret"></use></svg></button>
+      <ul class="nds-tabs__menu" id="{{idPrefix}}-more-menu" role="menu" aria-labelledby="{{idPrefix}}-more" hidden>
+        <li class="nds-tabs__menu-entry" role="none"><button type="button" class="nds-tabs__menu-item" role="menuitem" tabindex="-1" aria-controls="{{idPrefix}}-panel-3">What you need</button></li>
+        <li class="nds-tabs__menu-entry" role="none"><button type="button" class="nds-tabs__menu-item" role="menuitem" tabindex="-1" aria-controls="{{idPrefix}}-panel-4">Fees</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-1" aria-labelledby="{{idPrefix}}-tab-1" tabindex="0">
+    <h2 class="nds-tabs__heading">Overview</h2>
+    <p>Use this service to apply for a new Nigerian passport or renew one that has expired. It takes about 20 minutes, and you will need to book an appointment to have your photo and fingerprints taken.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-2" aria-labelledby="{{idPrefix}}-tab-2" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">Who can apply</h2>
+    <p>Any Nigerian citizen can apply. A parent or guardian applies for children under 18.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-3" aria-labelledby="{{idPrefix}}-tab-3" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">What you need</h2>
+    <p>Your National Identification Number (NIN), a recent photo, and your old passport if you are renewing.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-4" aria-labelledby="{{idPrefix}}-tab-4" tabindex="0" hidden>
+    <h2 class="nds-tabs__heading">Fees</h2>
+    <p>The fee depends on the number of pages and how long the passport is valid. You pay online when you book your appointment.</p>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example stacked -->
+<div class="nds-tabs">
+  <div class="nds-tabs__bar">
+    <div class="nds-tabs__list" role="tablist" aria-label="{{label}}">
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-1" aria-selected="true" aria-controls="{{idPrefix}}-panel-1" tabindex="0">Overview</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-2" aria-selected="false" aria-controls="{{idPrefix}}-panel-2" tabindex="-1">Who can apply</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-3" aria-selected="false" aria-controls="{{idPrefix}}-panel-3" tabindex="-1">What you need</button>
+      <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-4" aria-selected="false" aria-controls="{{idPrefix}}-panel-4" tabindex="-1">Fees</button>
+    </div>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-1" aria-labelledby="{{idPrefix}}-tab-1" tabindex="0">
+    <h2 class="nds-tabs__heading">Overview</h2>
+    <p>Use this service to apply for a new Nigerian passport or renew one that has expired. It takes about 20 minutes, and you will need to book an appointment to have your photo and fingerprints taken.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-2" aria-labelledby="{{idPrefix}}-tab-2" tabindex="0">
+    <h2 class="nds-tabs__heading">Who can apply</h2>
+    <p>Any Nigerian citizen can apply. A parent or guardian applies for children under 18.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-3" aria-labelledby="{{idPrefix}}-tab-3" tabindex="0">
+    <h2 class="nds-tabs__heading">What you need</h2>
+    <p>Your National Identification Number (NIN), a recent photo, and your old passport if you are renewing.</p>
+  </div>
+  <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-4" aria-labelledby="{{idPrefix}}-tab-4" tabindex="0">
+    <h2 class="nds-tabs__heading">Fees</h2>
+    <p>The fee depends on the number of pages and how long the passport is valid. You pay online when you book your appointment.</p>
+  </div>
+</div>
+<!-- @end -->

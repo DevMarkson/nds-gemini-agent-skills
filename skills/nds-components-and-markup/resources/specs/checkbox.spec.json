@@ -1,0 +1,107 @@
+{
+  "name": "checkbox",
+  "template": "checkbox.html",
+  "description": "Lets people pick one or more answers from a list, or confirm something in a single box.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The option, in a few words. The whole label is clickable."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form name. Options in one group share a name."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Value sent when the box is ticked."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the box is ticked."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Avoid where you can; explain why an option is unavailable instead."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Unchecked checkbox with label",
+      "placeholders": {
+        "rootClass": "nds-checkbox",
+        "inputId": "contact-email",
+        "name": "contact",
+        "value": "email",
+        "label": "Email",
+        "checkedAttr": "",
+        "disabledAttr": "",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "checked",
+      "description": "Checked checkbox",
+      "placeholders": {
+        "rootClass": "nds-checkbox",
+        "inputId": "contact-email-checked",
+        "name": "contact",
+        "value": "email",
+        "label": "Email",
+        "checkedAttr": " checked",
+        "disabledAttr": "",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled checkbox",
+      "placeholders": {
+        "rootClass": "nds-checkbox nds-checkbox--disabled",
+        "inputId": "contact-email-disabled",
+        "name": "contact",
+        "value": "email",
+        "label": "Email",
+        "checkedAttr": "",
+        "disabledAttr": " disabled",
+        "ariaInvalidAttr": ""
+      }
+    },
+    {
+      "id": "error",
+      "description": "Checkbox in error (group error is announced separately)",
+      "placeholders": {
+        "rootClass": "nds-checkbox nds-checkbox--error",
+        "inputId": "contact-email-error",
+        "name": "contact",
+        "value": "email",
+        "label": "Email",
+        "checkedAttr": "",
+        "disabledAttr": "",
+        "ariaInvalidAttr": " aria-invalid=\"true\""
+      }
+    },
+    {
+      "id": "group",
+      "description": "Checkbox group with legend and hint",
+      "placeholders": {
+        "legend": "How would you like us to contact you?",
+        "hintId": "contact-methods-hint",
+        "hint": "Select all that apply",
+        "fieldsetDescribedBy": " aria-describedby=\"contact-methods-hint\"",
+        "errorBlock": "",
+        "optionsHtml": "<div class=\"nds-checkbox\">\n  <input class=\"nds-checkbox__input\" type=\"checkbox\" id=\"contact-email\" name=\"contact\" value=\"email\" checked />\n  <label class=\"nds-checkbox__label\" for=\"contact-email\">\n    <span class=\"nds-checkbox__control\" aria-hidden=\"true\"></span>\n    <span class=\"nds-checkbox__text\">Email</span>\n  </label>\n</div>\n<div class=\"nds-checkbox\">\n  <input class=\"nds-checkbox__input\" type=\"checkbox\" id=\"contact-phone\" name=\"contact\" value=\"phone\" />\n  <label class=\"nds-checkbox__label\" for=\"contact-phone\">\n    <span class=\"nds-checkbox__control\" aria-hidden=\"true\"></span>\n    <span class=\"nds-checkbox__text\">Phone</span>\n  </label>\n</div>\n<div class=\"nds-checkbox\">\n  <input class=\"nds-checkbox__input\" type=\"checkbox\" id=\"contact-text\" name=\"contact\" value=\"text\" />\n  <label class=\"nds-checkbox__label\" for=\"contact-text\">\n    <span class=\"nds-checkbox__control\" aria-hidden=\"true\"></span>\n    <span class=\"nds-checkbox__text\">Text message</span>\n  </label>\n</div>"
+      }
+    }
+  ]
+}

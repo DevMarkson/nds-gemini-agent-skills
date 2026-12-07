@@ -1,0 +1,18 @@
+{
+  "name": "design-gov-ng-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Comprehensive agent skills, references, and zero-dependency validators for the Nigerian Design System (https://www.design.gov.ng/).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "nds:contrast": "node skills/nds-foundations-and-tokens/scripts/check_contrast.mjs",
+    "nds:tokens": "node skills/nds-foundations-and-tokens/scripts/lookup_token.mjs",
+    "nds:spec": "node skills/nds-components-and-markup/scripts/component_spec_lookup.mjs",
+    "nds:validate-html": "node skills/nds-components-and-markup/scripts/validate_nds_markup.mjs",
+    "nds:audit-budget": "node skills/nds-principles-and-governance/scripts/audit_page_budget.mjs",
+    "nds:audit-a11y": "node skills/nds-accessibility-and-testing/scripts/audit_html_a11y.mjs"
+  }
+}

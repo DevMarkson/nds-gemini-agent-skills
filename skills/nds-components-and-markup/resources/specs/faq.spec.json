@@ -1,0 +1,54 @@
+{
+  "name": "faq",
+  "template": "faq.html",
+  "description": "A section of common questions and short answers, optionally grouped by topic tabs.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": "Frequently asked questions",
+      "description": "The section heading."
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "required": false,
+      "description": "A short intro under the heading."
+    },
+    {
+      "name": "showTabs",
+      "type": "boolean",
+      "default": true,
+      "description": "Topic tabs. Turn off for a short list on one topic."
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "Each question becomes an accordion item. Items may include a topic when tabs are on."
+    }
+  ],
+  "examples": [
+    {
+      "id": "with-tabs",
+      "description": "Desktop FAQ with topic tabs; title at the top, then tabs, then questions",
+      "placeholders": {
+        "title": "Frequently asked questions",
+        "body": "Answers to common questions about our services.",
+        "titleId": "faq-title-with-tabs",
+        "tabsLabel": "FAQ topics",
+        "idPrefix": "faq-demo"
+      }
+    },
+    {
+      "id": "without-tabs",
+      "description": "Short FAQ list on one topic, without tabs",
+      "placeholders": {
+        "title": "Frequently asked questions",
+        "body": "Answers to common questions about our services.",
+        "titleId": "faq-title-without-tabs",
+        "idPrefix": "faq-plain"
+      }
+    }
+  ]
+}

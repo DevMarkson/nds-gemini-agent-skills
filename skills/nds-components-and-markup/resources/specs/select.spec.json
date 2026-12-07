@@ -1,0 +1,201 @@
+{
+  "name": "select",
+  "template": "select.html",
+  "description": "Single-choice dropdown for lists such as state, LGA, or service category.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible field label; associated with the select via for/id"
+    },
+    {
+      "name": "labelId",
+      "type": "string",
+      "required": true,
+      "description": "Stable id on the label for aria-labelledby when needed"
+    },
+    {
+      "name": "selectId",
+      "type": "string",
+      "required": true,
+      "description": "Stable id linking label and control"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Form name attribute"
+    },
+    {
+      "name": "optionsHtml",
+      "type": "string",
+      "required": true,
+      "description": "HTML for option elements inside the select"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "",
+      "description": "Supporting hint below the field"
+    },
+    {
+      "name": "optionalText",
+      "type": "string",
+      "default": "",
+      "description": "Optional marker beside the label, e.g. (optional)"
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": "",
+      "description": "Error text when validation fails"
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Default select with placeholder option",
+      "placeholders": {
+        "label": "State",
+        "labelId": "state-label",
+        "selectId": "state",
+        "name": "state",
+        "optionalText": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-select__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "",
+        "hintBlock": "",
+        "errorId": "",
+        "errorBlock": "",
+        "optionsHtml": "<option value=\"\">Select a state</option><option value=\"lagos\">Lagos</option><option value=\"abuja\">Federal Capital Territory</option><option value=\"kano\">Kano</option>",
+        "autocompleteAttr": " autocomplete=\"address-level1\"",
+        "requiredAttr": " required",
+        "disabledAttr": "",
+        "ariaDescribedByAttr": "",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-select"
+      }
+    },
+    {
+      "id": "optional",
+      "description": "Optional field with hint",
+      "placeholders": {
+        "label": "Local government area",
+        "labelId": "lga-label",
+        "selectId": "lga",
+        "name": "lga",
+        "optionalText": "(optional)",
+        "optionalSpan": " <span class=\"nds-select__optional\">(optional)</span>",
+        "requiredMarker": "",
+        "hintId": "lga-hint",
+        "hintBlock": "\n  <p class=\"nds-select__hint\" id=\"lga-hint\">Choose the LGA that matches your residential address.</p>",
+        "errorId": "",
+        "errorBlock": "",
+        "optionsHtml": "<option value=\"\">Select an LGA</option><option value=\"ikeja\">Ikeja</option><option value=\"epe\">Epe</option>",
+        "autocompleteAttr": "",
+        "requiredAttr": "",
+        "disabledAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"lga-hint\"",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-select"
+      }
+    },
+    {
+      "id": "with-value",
+      "description": "Pre-selected option",
+      "placeholders": {
+        "label": "Service category",
+        "labelId": "category-label",
+        "selectId": "category",
+        "name": "category",
+        "optionalText": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-select__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "",
+        "hintBlock": "",
+        "errorId": "",
+        "errorBlock": "",
+        "optionsHtml": "<option value=\"\">Select a category</option><option value=\"tax\" selected>Tax and revenue</option><option value=\"permits\">Permits and licensing</option>",
+        "autocompleteAttr": "",
+        "requiredAttr": " required",
+        "disabledAttr": "",
+        "ariaDescribedByAttr": "",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-select"
+      }
+    },
+    {
+      "id": "with-hint",
+      "description": "Required field with hint below the control",
+      "placeholders": {
+        "label": "State",
+        "labelId": "state-hint-label",
+        "selectId": "state-hint",
+        "name": "state",
+        "optionalText": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-select__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "state-hint-text",
+        "hintBlock": "\n  <p class=\"nds-select__hint\" id=\"state-hint-text\">Where you live, so we can send your message to the right office.</p>",
+        "errorId": "",
+        "errorBlock": "",
+        "optionsHtml": "<option value=\"\">Select a state</option><option value=\"lagos\" selected>Lagos</option><option value=\"kano\">Kano</option>",
+        "autocompleteAttr": " autocomplete=\"address-level1\"",
+        "requiredAttr": " required",
+        "disabledAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"state-hint-text\"",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-select"
+      }
+    },
+    {
+      "id": "error",
+      "description": "Validation error",
+      "placeholders": {
+        "label": "State",
+        "labelId": "state-error-label",
+        "selectId": "state-error",
+        "name": "state",
+        "optionalText": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-select__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "",
+        "hintBlock": "",
+        "errorId": "state-error-msg",
+        "errorBlock": "\n  <p class=\"nds-select__error\" id=\"state-error-msg\" role=\"alert\">Select the state you live in</p>",
+        "optionsHtml": "<option value=\"\">Select a state</option><option value=\"lagos\">Lagos</option>",
+        "autocompleteAttr": "",
+        "requiredAttr": " required",
+        "disabledAttr": "",
+        "ariaDescribedByAttr": " aria-describedby=\"state-error-msg\"",
+        "ariaInvalidAttr": " aria-invalid=\"true\"",
+        "rootClass": "nds-select nds-select--error"
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled select",
+      "placeholders": {
+        "label": "State",
+        "labelId": "state-disabled-label",
+        "selectId": "state-disabled",
+        "name": "state",
+        "optionalText": "",
+        "optionalSpan": "",
+        "requiredMarker": "",
+        "hintId": "",
+        "hintBlock": "",
+        "errorId": "",
+        "errorBlock": "",
+        "optionsHtml": "<option value=\"lagos\" selected>Lagos</option><option value=\"abuja\">Federal Capital Territory</option>",
+        "autocompleteAttr": "",
+        "requiredAttr": "",
+        "disabledAttr": " disabled",
+        "ariaDescribedByAttr": "",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-select nds-select--disabled"
+      }
+    }
+  ]
+}

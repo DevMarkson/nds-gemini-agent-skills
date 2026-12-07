@@ -1,0 +1,69 @@
+{
+  "name": "stepper",
+  "template": "stepper.html",
+  "description": "Shows how many steps a task has, where someone is, and what is left.",
+  "attributes": [
+    {
+      "name": "layout",
+      "type": "enum",
+      "required": true,
+      "allowedValues": ["inline", "stacked", "vertical", "compact"],
+      "description": "How the steps are laid out. Use compact for progress on mobile."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the list for screen readers, like “Progress” or “How it works”."
+    },
+    {
+      "name": "currentStep",
+      "type": "number",
+      "required": false,
+      "description": "The step people are on. Earlier steps show as done. Leave empty for an explainer."
+    },
+    {
+      "name": "steps",
+      "type": "array",
+      "required": true,
+      "description": "Three to five steps. Each has a label and, for stacked and vertical, an optional description."
+    }
+  ],
+  "examples": [
+    {
+      "id": "inline-progress",
+      "description": "Inline progress on desktop with four steps",
+      "placeholders": {}
+    },
+    {
+      "id": "inline-explainer",
+      "description": "Inline explainer without a current step",
+      "placeholders": {}
+    },
+    {
+      "id": "stacked-explainer",
+      "description": "Stacked explainer with title and description per step",
+      "placeholders": {}
+    },
+    {
+      "id": "vertical-progress",
+      "description": "Vertical progress with descriptions",
+      "placeholders": {}
+    },
+    {
+      "id": "vertical-explainer",
+      "description": "Vertical explainer without progress states",
+      "placeholders": {}
+    },
+    {
+      "id": "compact",
+      "description": "Compact progress bar for small screens",
+      "placeholders": {}
+    },
+    {
+      "id": "inline-error",
+      "description": "Inline flow with an error on the current step",
+      "placeholders": {}
+    }
+  ]
+}

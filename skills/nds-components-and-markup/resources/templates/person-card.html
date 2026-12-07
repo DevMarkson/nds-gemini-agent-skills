@@ -1,0 +1,34 @@
+<!--
+  NDS Person card — canonical markup contract.
+  One link to a profile: 1:1 photo, optional badge, name (accessible name) and role.
+  Design: 01 Library – Foundations (nds-person-card, node 2544:23207).
+-->
+
+<!-- @example default -->
+<a class="nds-person-card" href="{{href}}">
+  <span class="nds-person-card__media">
+    <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+  </span>
+  <span class="nds-person-card__body">
+    <span class="nds-person-card__header">
+      <span class="nds-badge nds-badge--standard nds-badge--neutral">
+        <span class="nds-badge__label">{{badgeLabel}}</span>
+      </span>
+      <span class="nds-person-card__name">{{name}}</span>
+    </span>
+    <span class="nds-person-card__role">{{role}}</span>
+  </span>
+</a>
+<!-- @end -->
+
+<!-- @example no-badge -->
+<a class="nds-person-card" href="{{href}}">
+  <span class="nds-person-card__media">
+    <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+  </span>
+  <span class="nds-person-card__body">
+    <span class="nds-person-card__name">{{name}}</span>
+    <span class="nds-person-card__role">{{role}}</span>
+  </span>
+</a>
+<!-- @end -->

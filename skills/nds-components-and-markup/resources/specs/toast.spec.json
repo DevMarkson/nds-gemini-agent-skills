@@ -1,0 +1,71 @@
+{
+  "name": "toast",
+  "template": "toast.html",
+  "description": "A short, temporary message that confirms an action or reports a change.",
+  "attributes": [
+    {
+      "name": "state",
+      "type": "enum",
+      "required": true,
+      "default": "info",
+      "allowedValues": ["info", "success", "warning", "error"],
+      "description": "What the message means. Sets the icon and its colour. Error uses a status/error disc and icon/exclamation (not the Fill error icon)."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Optional. A few words. Leave it out for a one-line message."
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "required": true,
+      "description": "One or two sentences. For problems, say what to do next."
+    },
+    {
+      "name": "role",
+      "type": "enum",
+      "required": true,
+      "allowedValues": ["status", "alert"],
+      "description": "alert for error and warning; status for info and success",
+      "aria": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "success",
+      "placeholders": {
+        "title": "Changes saved",
+        "message": "Your profile details have been updated."
+      }
+    },
+    {
+      "id": "success-message-only",
+      "placeholders": {
+        "message": "Your reference number has been copied."
+      }
+    },
+    {
+      "id": "info",
+      "placeholders": {
+        "title": "Service update",
+        "message": "Online renewals will be unavailable on Saturday."
+      }
+    },
+    {
+      "id": "warning",
+      "placeholders": {
+        "title": "Connection is slow",
+        "message": "Some changes may take longer to save."
+      }
+    },
+    {
+      "id": "error",
+      "placeholders": {
+        "title": "Upload failed",
+        "message": "We couldn’t upload your file. Check your connection and try again."
+      }
+    }
+  ]
+}

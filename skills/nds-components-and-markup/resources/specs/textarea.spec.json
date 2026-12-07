@@ -1,0 +1,225 @@
+{
+  "name": "textarea",
+  "template": "textarea.html",
+  "description": "Multi-line text field for messages, complaints, and descriptions with optional character limit.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible field label; associated with the textarea via for/id"
+    },
+    {
+      "name": "textareaId",
+      "type": "string",
+      "required": true,
+      "description": "Stable id linking label and control"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Form name attribute"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "",
+      "description": "Current value"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "default": "",
+      "description": "Supporting hint or character countdown below the control"
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "default": "",
+      "description": "When set, field is in error state with aria-invalid"
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "default": 5,
+      "description": "Starting height in lines (default 5, 136px)"
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "default": 0,
+      "description": "Optional character limit"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Native disabled state"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": false,
+      "description": "Required field; shows asterisk in label row"
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "default": false,
+      "description": "Optional field; shows (optional) in label row"
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Required field with hint",
+      "placeholders": {
+        "label": "Your message",
+        "textareaId": "message",
+        "name": "message",
+        "value": "I'd like to know the opening hours of the Ikeja office.",
+        "valueContent": "I'd like to know the opening hours of the Ikeja office.",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-textarea__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "message-hint",
+        "hintBlock": "\n  <p class=\"nds-textarea__hint\" id=\"message-hint\">Don't include your NIN, BVN or bank details</p>",
+        "hintLiveAttr": "",
+        "errorId": "",
+        "errorBlock": "",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "ariaDescribedByAttr": " aria-describedby=\"message-hint\"",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-textarea"
+      }
+    },
+    {
+      "id": "optional",
+      "description": "Optional field",
+      "placeholders": {
+        "label": "Additional details",
+        "textareaId": "details",
+        "name": "details",
+        "value": "",
+        "valueContent": "",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": "",
+        "optionalSpan": " <span class=\"nds-textarea__optional\">(optional)</span>",
+        "requiredMarker": "",
+        "hintId": "",
+        "hintBlock": "",
+        "hintLiveAttr": "",
+        "errorId": "",
+        "errorBlock": "",
+        "disabledAttr": "",
+        "requiredAttr": "",
+        "ariaDescribedByAttr": "",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-textarea"
+      }
+    },
+    {
+      "id": "with-hint",
+      "description": "Hint under the control",
+      "placeholders": {
+        "label": "Your message",
+        "textareaId": "message-hint-field",
+        "name": "message",
+        "value": "",
+        "valueContent": "",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-textarea__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "message-hint-field-hint",
+        "hintBlock": "\n  <p class=\"nds-textarea__hint\" id=\"message-hint-field-hint\">You can enter up to 500 characters</p>",
+        "hintLiveAttr": "",
+        "errorId": "",
+        "errorBlock": "",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "ariaDescribedByAttr": " aria-describedby=\"message-hint-field-hint\"",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-textarea"
+      }
+    },
+    {
+      "id": "character-count",
+      "description": "Character countdown in the hint",
+      "placeholders": {
+        "label": "Your message",
+        "textareaId": "message-count",
+        "name": "message",
+        "value": "I'd like to know the opening hours of the Ikeja office.",
+        "valueContent": "I'd like to know the opening hours of the Ikeja office.",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": " maxlength=\"500\"",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-textarea__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "message-count-hint",
+        "hintBlock": "\n  <p class=\"nds-textarea__hint\" id=\"message-count-hint\" aria-live=\"polite\">You have 446 characters remaining</p>",
+        "hintLiveAttr": " aria-live=\"polite\"",
+        "errorId": "",
+        "errorBlock": "",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "ariaDescribedByAttr": " aria-describedby=\"message-count-hint\"",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-textarea"
+      }
+    },
+    {
+      "id": "error",
+      "description": "Validation error",
+      "placeholders": {
+        "label": "Your message",
+        "textareaId": "message-error",
+        "name": "message",
+        "value": "I'd like to know the opening hours of the Ikeja office.",
+        "valueContent": "I'd like to know the opening hours of the Ikeja office.",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": "",
+        "optionalSpan": "",
+        "requiredMarker": "\n    <span class=\"nds-textarea__required\" aria-hidden=\"true\">*</span>",
+        "hintId": "",
+        "hintBlock": "",
+        "hintLiveAttr": "",
+        "errorId": "message-error-error",
+        "errorBlock": "\n  <p class=\"nds-textarea__error\" id=\"message-error-error\" role=\"alert\">Enter your message</p>",
+        "disabledAttr": "",
+        "requiredAttr": " required",
+        "ariaDescribedByAttr": " aria-describedby=\"message-error-error\"",
+        "ariaInvalidAttr": " aria-invalid=\"true\"",
+        "rootClass": "nds-textarea nds-textarea--error"
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled field",
+      "placeholders": {
+        "label": "Your message",
+        "textareaId": "message-disabled",
+        "name": "message",
+        "value": "I'd like to know the opening hours of the Ikeja office.",
+        "valueContent": "I'd like to know the opening hours of the Ikeja office.",
+        "rowsAttr": " rows=\"5\"",
+        "maxLengthAttr": "",
+        "optionalSpan": "",
+        "requiredMarker": "",
+        "hintId": "",
+        "hintBlock": "",
+        "hintLiveAttr": "",
+        "errorId": "",
+        "errorBlock": "",
+        "disabledAttr": " disabled",
+        "requiredAttr": "",
+        "ariaDescribedByAttr": "",
+        "ariaInvalidAttr": "",
+        "rootClass": "nds-textarea nds-textarea--disabled"
+      }
+    }
+  ]
+}

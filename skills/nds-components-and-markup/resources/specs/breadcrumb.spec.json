@@ -1,0 +1,78 @@
+{
+  "name": "breadcrumb",
+  "template": "breadcrumb.html",
+  "description": "Shows where a page sits in the site, so people can go back up a level.",
+  "attributes": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "One link per level (text + href), from Home to the parent page, in order."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": true,
+      "description": "The page you are on. Shown last, as text, not a link."
+    },
+    {
+      "name": "collapse",
+      "type": "enum",
+      "required": false,
+      "default": "auto",
+      "allowedValues": ["auto", "never"],
+      "description": "auto collapses to Home › … › Current when the trail has more than 4 steps or would wrap."
+    },
+    {
+      "name": "mobile",
+      "type": "enum",
+      "required": false,
+      "default": "parent",
+      "allowedValues": ["trail", "parent"],
+      "description": "parent shows one ‹ Parent link on small screens; trail keeps the full trail."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Full trail, 4 steps or fewer",
+      "placeholders": {
+        "homeLabel": "Home",
+        "homeHref": "/",
+        "sectionLabel": "Services",
+        "sectionHref": "/services",
+        "parentLabel": "Births and deaths",
+        "parentHref": "/services/births-and-deaths",
+        "current": "Request a copy of a birth certificate"
+      }
+    },
+    {
+      "id": "collapsed",
+      "description": "Home › … › Current, with the hidden levels revealed by the … button",
+      "placeholders": {
+        "homeLabel": "Home",
+        "homeHref": "/",
+        "sectionLabel": "Services",
+        "sectionHref": "/services",
+        "topicLabel": "Births and deaths",
+        "topicHref": "/services/births-and-deaths",
+        "parentLabel": "Birth certificates",
+        "parentHref": "/services/births-and-deaths/birth-certificates",
+        "current": "Request a copy of a birth certificate"
+      }
+    },
+    {
+      "id": "mobile-parent",
+      "description": "One ‹ Parent link with a 48px tap area on every screen",
+      "placeholders": {
+        "homeLabel": "Home",
+        "homeHref": "/",
+        "sectionLabel": "Services",
+        "sectionHref": "/services",
+        "parentLabel": "Births and deaths",
+        "parentHref": "/services/births-and-deaths",
+        "current": "Request a copy of a birth certificate"
+      }
+    }
+  ]
+}

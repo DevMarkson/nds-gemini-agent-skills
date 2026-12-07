@@ -1,0 +1,90 @@
+<!--
+  NDS Pagination — canonical markup contract.
+  <nav aria-label="Pagination"> after the list it controls, with a <ul>. Give a second pager on
+  the same page a different label.
+  Each page is <a href aria-label="Page n">. The current page adds aria-current="page".
+  Previous and Next use rel="prev" and rel="next". Leave Previous out on page 1 and Next on the
+  last page; never show them disabled. Arrows come from the icon sprite (#nds-icon-arrow-left,
+  #nds-icon-arrow-right) and are decorative.
+  The ellipsis is <li aria-hidden="true">, for gaps of 2 or more pages. With 7 pages or fewer,
+  show every number.
+  Desktop shows the first page, one page either side of the current one and the last page.
+  Below 48rem, items with nds-pagination__item--desktop hide, items with
+  nds-pagination__item--mobile show, and the words Previous and Next are visually hidden but
+  still read. nds-pagination--compact uses that layout on every screen (Table always does).
+  Table: the count is a polite live region. Changing rows per page goes back to page 1 and keeps
+  the sort; core ships no script, so submit the choice or handle it in your app.
+-->
+
+<!-- @example numbered -->
+<nav class="nds-pagination" aria-label="Pagination">
+  <ul class="nds-pagination__list">
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--prev" href="{{hrefPrefix}}6" rel="prev"><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-left"></use></svg><span class="nds-pagination__label">Previous</span></a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}1" aria-label="Page 1">1</a></li>
+    <li class="nds-pagination__item nds-pagination__item--ellipsis" aria-hidden="true">…</li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}6" aria-label="Page 6">6</a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}7" aria-label="Page 7" aria-current="page">7</a></li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}8" aria-label="Page 8">8</a></li>
+    <li class="nds-pagination__item nds-pagination__item--ellipsis" aria-hidden="true">…</li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}20" aria-label="Page 20">20</a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--next" href="{{hrefPrefix}}8" rel="next"><span class="nds-pagination__label">Next</span><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-right"></use></svg></a></li>
+  </ul>
+</nav>
+<!-- @end -->
+
+<!-- @example numbered-first -->
+<nav class="nds-pagination" aria-label="Pagination">
+  <ul class="nds-pagination__list">
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}1" aria-label="Page 1" aria-current="page">1</a></li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}2" aria-label="Page 2">2</a></li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}3" aria-label="Page 3">3</a></li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}4" aria-label="Page 4">4</a></li>
+    <li class="nds-pagination__item nds-pagination__item--mobile nds-pagination__item--ellipsis" aria-hidden="true">…</li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}5" aria-label="Page 5">5</a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--next" href="{{hrefPrefix}}2" rel="next"><span class="nds-pagination__label">Next</span><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-right"></use></svg></a></li>
+  </ul>
+</nav>
+<!-- @end -->
+
+<!-- @example prev-next -->
+<nav class="nds-pagination nds-pagination--prev-next" aria-label="Pagination">
+  <ul class="nds-pagination__list">
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--prev" href="{{hrefPrefix}}6" rel="prev"><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-left"></use></svg><span class="nds-pagination__label">Previous</span></a></li>
+    <li class="nds-pagination__item nds-pagination__item--status">Page 7 of 20</li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--next" href="{{hrefPrefix}}8" rel="next"><span class="nds-pagination__label">Next</span><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-right"></use></svg></a></li>
+  </ul>
+</nav>
+<!-- @end -->
+
+<!-- @example table -->
+<nav class="nds-pagination nds-pagination--table nds-pagination--compact" aria-label="Pagination">
+  <div class="nds-pagination__summary">
+    <p class="nds-pagination__count" aria-live="polite">61–70 of 200</p>
+    <div class="nds-pagination__rows">
+      <label class="nds-pagination__rows-label" for="{{rowsId}}">Rows per page</label>
+      <div class="nds-select nds-pagination__rows-select">
+        <div class="nds-select__control-wrap">
+          <select class="nds-select__control" id="{{rowsId}}" name="rows">
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <span class="nds-select__icon" aria-hidden="true"><svg class="nds-select__icon-svg" focusable="false"><use href="#nds-icon-caret"></use></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="nds-pagination__list">
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--prev" href="{{hrefPrefix}}6" rel="prev"><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-left"></use></svg><span class="nds-pagination__label">Previous</span></a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}1" aria-label="Page 1">1</a></li>
+    <li class="nds-pagination__item nds-pagination__item--ellipsis" aria-hidden="true">…</li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}6" aria-label="Page 6">6</a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}7" aria-label="Page 7" aria-current="page">7</a></li>
+    <li class="nds-pagination__item nds-pagination__item--desktop"><a class="nds-pagination__link" href="{{hrefPrefix}}8" aria-label="Page 8">8</a></li>
+    <li class="nds-pagination__item nds-pagination__item--ellipsis" aria-hidden="true">…</li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link" href="{{hrefPrefix}}20" aria-label="Page 20">20</a></li>
+    <li class="nds-pagination__item"><a class="nds-pagination__link nds-pagination__link--next" href="{{hrefPrefix}}8" rel="next"><span class="nds-pagination__label">Next</span><svg class="nds-pagination__icon" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-right"></use></svg></a></li>
+  </ul>
+</nav>
+<!-- @end -->

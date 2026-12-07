@@ -1,0 +1,52 @@
+<!--
+  NDS Lockup — organisation identity linking home.
+  Type (ministry | agency | logo-with-name | seal-name | government-service) from site setup.
+  Size: nds-lockup--desktop (default) or nds-lockup--mobile.
+  Ministry prefix is rendered as text; do not include “Federal Ministry of” in name.
+  Coat of arms and seal are decorative (alt="") when the name is visible text beside them.
+  Logo-with-name and government-service: name lives in the logo image alt only.
+-->
+
+<!-- @example ministry -->
+<a class="nds-lockup nds-lockup--ministry{{sizeClass}}" href="{{href}}" aria-label="{{homeLabel}}">
+  <img class="nds-lockup__coat-of-arms" src="{{coatOfArmsSrc}}" width="66" height="56" alt="">
+  <span class="nds-lockup__divider" aria-hidden="true"></span>
+  <span class="nds-lockup__text">
+    <span class="nds-lockup__prefix">Federal Ministry of</span>
+    <span class="nds-lockup__name">{{name}}</span>
+  </span>
+</a>
+<!-- @end -->
+
+<!-- @example agency -->
+<a class="nds-lockup nds-lockup--agency{{sizeClass}}" href="{{href}}" aria-label="{{homeLabel}}">
+  <img class="nds-lockup__coat-of-arms" src="{{coatOfArmsSrc}}" width="66" height="56" alt="">
+  <span class="nds-lockup__divider" aria-hidden="true"></span>
+  <span class="nds-lockup__text">
+    <span class="nds-lockup__name">{{name}}</span>
+  </span>
+</a>
+<!-- @end -->
+
+<!-- @example logo-with-name -->
+<a class="nds-lockup nds-lockup--logo-with-name{{sizeClass}}" href="{{href}}" aria-label="{{homeLabel}}">
+  <img class="nds-lockup__coat-of-arms" src="{{coatOfArmsSrc}}" width="66" height="56" alt="">
+  <span class="nds-lockup__divider" aria-hidden="true"></span>
+  <img class="nds-lockup__logo" src="{{logoSrc}}" width="120" height="44" alt="{{logoAlt}}">
+</a>
+<!-- @end -->
+
+<!-- @example seal-name -->
+<a class="nds-lockup nds-lockup--seal-name{{sizeClass}}" href="{{href}}" aria-label="{{homeLabel}}">
+  <img class="nds-lockup__seal" src="{{sealSrc}}" width="72" height="72" alt="">
+  <span class="nds-lockup__text">
+    <span class="nds-lockup__name">{{name}}</span>
+  </span>
+</a>
+<!-- @end -->
+
+<!-- @example government-service -->
+<a class="nds-lockup nds-lockup--government-service{{sizeClass}}" href="{{href}}" aria-label="{{homeLabel}}">
+  <img class="nds-lockup__logo" src="{{logoSrc}}" width="90" height="56" alt="{{logoAlt}}">
+</a>
+<!-- @end -->

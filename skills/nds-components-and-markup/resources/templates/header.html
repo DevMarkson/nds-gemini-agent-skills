@@ -1,0 +1,92 @@
+<!--
+  NDS Header — site masthead (role="banner").
+  One per page: identity row (lockup + optional search), nav row (primary nav + optional ReportGov), 4px brand rule.
+  Device: nds-header--desktop | nds-header--mobile on the root.
+  Loading: nds-header--loading on the root (skeleton content in placeholders).
+  Mobile menu pattern: nds-header--menu-drill-down | nds-header--menu-dropdown.
+  Lockup, search field, navigation list and ReportGov control are composed via placeholders.
+-->
+
+<!-- @example desktop-with-search -->
+<header class="nds-header{{rootClass}}{{loadingClass}}" role="banner">
+  <div class="nds-header__inner">
+    <div class="nds-header__identity-row">
+      {{lockupHtml}}
+      {{searchHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+    <div class="nds-header__nav-row">
+      <nav class="nds-primary-nav" aria-label="Main">
+        {{navigationHtml}}
+      </nav>
+      {{reportGovHtml}}
+      {{navToolsHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+  </div>
+  <div class="nds-header__brand-rule" aria-hidden="true"></div>
+</header>
+<!-- @end -->
+
+<!-- @example desktop-without-search -->
+<header class="nds-header{{rootClass}}{{loadingClass}}" role="banner">
+  <div class="nds-header__inner">
+    <div class="nds-header__identity-row">
+      {{lockupHtml}}
+      {{searchHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+    <div class="nds-header__nav-row">
+      <nav class="nds-primary-nav" aria-label="Main">
+        {{navigationHtml}}
+      </nav>
+      {{reportGovHtml}}
+      {{navToolsHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+  </div>
+  <div class="nds-header__brand-rule" aria-hidden="true"></div>
+</header>
+<!-- @end -->
+
+<!-- @example mobile -->
+<header class="nds-header{{rootClass}}{{loadingClass}}" role="banner">
+  <div class="nds-header__inner">
+    <div class="nds-header__identity-row">
+      {{lockupHtml}}
+      {{searchHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+    <div class="nds-header__nav-row">
+      <nav class="nds-primary-nav" aria-label="Main">
+        {{navigationHtml}}
+      </nav>
+      {{reportGovHtml}}
+      {{navToolsHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+  </div>
+  <div class="nds-header__brand-rule" aria-hidden="true"></div>
+</header>
+<!-- @end -->
+
+<!-- @example loading -->
+<header class="nds-header{{rootClass}}{{loadingClass}}" role="banner" aria-busy="true">
+  <div class="nds-header__inner">
+    <div class="nds-header__identity-row">
+      {{lockupHtml}}
+      {{searchHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+    <div class="nds-header__nav-row">
+      <nav class="nds-primary-nav" aria-label="Main">
+        {{navigationHtml}}
+      </nav>
+      {{reportGovHtml}}
+      {{navToolsHtml}}
+    </div>
+    <div class="nds-header__divider" aria-hidden="true"></div>
+  </div>
+  <div class="nds-header__brand-rule" aria-hidden="true"></div>
+</header>
+<!-- @end -->

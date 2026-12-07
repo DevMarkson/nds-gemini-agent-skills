@@ -1,0 +1,115 @@
+<!--
+  NDS Toast — canonical markup contract.
+  state: info | success | warning | error
+  role="alert" for error and warning; role="status" for info and success.
+  Start with nds-sr-only state words when there is no title.
+  Status icons: Fill shapes (info, success, warning). Error: status/error disc + icon/exclamation (text/white).
+-->
+
+<!-- @example success -->
+<div class="nds-toast nds-toast--success" role="status">
+  <div class="nds-toast__inner">
+    <div class="nds-toast__leading">
+      <svg class="nds-toast__status-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-success"></use>
+      </svg>
+    </div>
+    <div class="nds-toast__content">
+      <p class="nds-toast__title">{{title}}</p>
+      <p class="nds-toast__message">{{message}}</p>
+    </div>
+    <button type="button" class="nds-toast__close" aria-label="Close notification">
+      <svg class="nds-toast__icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example success-message-only -->
+<div class="nds-toast nds-toast--success" role="status">
+  <div class="nds-toast__inner">
+    <div class="nds-toast__leading">
+      <svg class="nds-toast__status-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-success"></use>
+      </svg>
+    </div>
+    <div class="nds-toast__content">
+      <span class="nds-sr-only">Success: </span>
+      <p class="nds-toast__message">{{message}}</p>
+    </div>
+    <button type="button" class="nds-toast__close" aria-label="Close notification">
+      <svg class="nds-toast__icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example info -->
+<div class="nds-toast nds-toast--info" role="status">
+  <div class="nds-toast__inner">
+    <div class="nds-toast__leading">
+      <svg class="nds-toast__status-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-info"></use>
+      </svg>
+    </div>
+    <div class="nds-toast__content">
+      <p class="nds-toast__title">{{title}}</p>
+      <p class="nds-toast__message">{{message}}</p>
+    </div>
+    <button type="button" class="nds-toast__close" aria-label="Close notification">
+      <svg class="nds-toast__icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example warning -->
+<div class="nds-toast nds-toast--warning" role="alert">
+  <div class="nds-toast__inner">
+    <div class="nds-toast__leading">
+      <svg class="nds-toast__status-icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-warning"></use>
+      </svg>
+    </div>
+    <div class="nds-toast__content">
+      <p class="nds-toast__title">{{title}}</p>
+      <p class="nds-toast__message">{{message}}</p>
+    </div>
+    <button type="button" class="nds-toast__close" aria-label="Close notification">
+      <svg class="nds-toast__icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="nds-toast nds-toast--error" role="alert">
+  <div class="nds-toast__inner">
+    <div class="nds-toast__leading">
+      <span class="nds-toast__status-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
+          <path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="14.5" r="1" fill="currentColor"/>
+        </svg>
+      </span>
+    </div>
+    <div class="nds-toast__content">
+      <p class="nds-toast__title">{{title}}</p>
+      <p class="nds-toast__message">{{message}}</p>
+    </div>
+    <button type="button" class="nds-toast__close" aria-label="Close notification">
+      <svg class="nds-toast__icon" width="20" height="20" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-close"></use>
+      </svg>
+    </button>
+  </div>
+</div>
+<!-- @end -->

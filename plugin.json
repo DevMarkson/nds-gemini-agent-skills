@@ -1,0 +1,17 @@
+{
+  "name": "nigerian-design-system",
+  "displayName": "Nigerian Design System (design.gov.ng)",
+  "version": "1.0.0",
+  "description": "Comprehensive Gemini & Antigravity agent skills, technical references, and automated compliance scripts for the Nigerian Design System (https://www.design.gov.ng/).",
+  "homepage": "https://www.design.gov.ng/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nds-ng/nigerian-design-standards"
+  },
+  "suggestedPrompts": [
+    "Build an accessible federal ministry service page using the Nigerian Design System HTML templates and CSS tokens.",
+    "Scaffold a multi-step government application form in React with @nigerian-design-system/react, ErrorSummary, DateInput, and FileUpload.",
+    "Audit this HTML page against NDS WCAG 2.2 AA rules, contrast tokens, masthead requirements, and the 700 KB low-connectivity budget.",
+    "Generate a WordPress block template for a Nigerian agency contact page using nds/* blocks and approved copywriting."
+  ]
+}

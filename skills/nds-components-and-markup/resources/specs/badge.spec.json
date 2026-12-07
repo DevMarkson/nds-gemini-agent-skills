@@ -1,0 +1,82 @@
+{
+  "name": "badge",
+  "template": "badge.html",
+  "description": "A compact label for status, category, or count. Dismissible badges remove a filter.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "One or two words, sentence case."
+    },
+    {
+      "name": "type",
+      "type": "enum",
+      "required": false,
+      "default": "standard",
+      "allowedValues": ["standard", "dismissible", "numeric"],
+      "description": "Dismissible adds a remove button."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "required": false,
+      "default": "neutral",
+      "allowedValues": ["neutral", "info", "success", "warning", "error"],
+      "description": "Same variant for the same status everywhere."
+    },
+    {
+      "name": "icon",
+      "type": "boolean",
+      "default": false,
+      "description": "Leading icon on standard badges only, not numeric."
+    },
+    {
+      "name": "removeLabel",
+      "type": "string",
+      "required": false,
+      "description": "Dismissible only. Accessible name for remove, e.g. Remove Lagos filter."
+    },
+    {
+      "name": "countLabel",
+      "type": "string",
+      "required": false,
+      "description": "Numeric only. Visually hidden text for what the number counts."
+    }
+  ],
+  "examples": [
+    {
+      "id": "standard-success",
+      "placeholders": {
+        "label": "Approved"
+      }
+    },
+    {
+      "id": "dismissible-neutral",
+      "placeholders": {
+        "label": "Lagos",
+        "removeLabel": "Remove Lagos filter"
+      }
+    },
+    {
+      "id": "numeric-info",
+      "placeholders": {
+        "label": "3",
+        "countLabel": " unread notifications"
+      }
+    },
+    {
+      "id": "numeric-error",
+      "placeholders": {
+        "label": "3",
+        "countLabel": " unread notifications"
+      }
+    },
+    {
+      "id": "standard-warning-icon",
+      "placeholders": {
+        "label": "Pending review"
+      }
+    }
+  ]
+}

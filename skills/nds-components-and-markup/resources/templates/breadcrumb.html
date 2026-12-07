@@ -1,0 +1,47 @@
+<!--
+  NDS Breadcrumb — canonical markup contract.
+  <nav aria-label="Breadcrumb"> with an <ol>, one <li> per step, Home first.
+  The current page is the last <li aria-current="page">, as text, never a link.
+  Separators are drawn in CSS and never read out.
+  The last link carries nds-breadcrumb__item--parent. Below 48rem only that link shows, as a
+  ‹ Parent link with a 48px tap area. Add nds-breadcrumb--mobile-trail to keep the full trail,
+  or nds-breadcrumb--parent to show the parent link on every screen.
+  Collapsed (more than 4 steps, or the trail would wrap): Home › … › Current. The … button
+  reveals the hidden levels in place: remove `hidden` from them, hide the button's <li>, set
+  aria-expanded="true" and move focus to the first revealed link.
+-->
+
+<!-- @example default -->
+<nav class="nds-breadcrumb" aria-label="Breadcrumb">
+  <ol class="nds-breadcrumb__list">
+    <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="{{homeHref}}">{{homeLabel}}</a></li>
+    <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="{{sectionHref}}">{{sectionLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--parent"><a class="nds-breadcrumb__link" href="{{parentHref}}">{{parentLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--current" aria-current="page">{{current}}</li>
+  </ol>
+</nav>
+<!-- @end -->
+
+<!-- @example collapsed -->
+<nav class="nds-breadcrumb nds-breadcrumb--collapsed" aria-label="Breadcrumb">
+  <ol class="nds-breadcrumb__list">
+    <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="{{homeHref}}">{{homeLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--toggle"><button type="button" class="nds-breadcrumb__toggle" aria-label="Show all breadcrumb levels" aria-expanded="false">…</button></li>
+    <li class="nds-breadcrumb__item" hidden><a class="nds-breadcrumb__link" href="{{sectionHref}}">{{sectionLabel}}</a></li>
+    <li class="nds-breadcrumb__item" hidden><a class="nds-breadcrumb__link" href="{{topicHref}}">{{topicLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--parent" hidden><a class="nds-breadcrumb__link" href="{{parentHref}}">{{parentLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--current" aria-current="page">{{current}}</li>
+  </ol>
+</nav>
+<!-- @end -->
+
+<!-- @example mobile-parent -->
+<nav class="nds-breadcrumb nds-breadcrumb--parent" aria-label="Breadcrumb">
+  <ol class="nds-breadcrumb__list">
+    <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="{{homeHref}}">{{homeLabel}}</a></li>
+    <li class="nds-breadcrumb__item"><a class="nds-breadcrumb__link" href="{{sectionHref}}">{{sectionLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--parent"><a class="nds-breadcrumb__link" href="{{parentHref}}">{{parentLabel}}</a></li>
+    <li class="nds-breadcrumb__item nds-breadcrumb__item--current" aria-current="page">{{current}}</li>
+  </ol>
+</nav>
+<!-- @end -->

@@ -1,0 +1,64 @@
+<!--
+  NDS Card — canonical markup contract.
+  A card is an <article> for one self-contained item: an optional image, an optional caption
+  (one line, such as a date), a title, a short body and, on static cards, its own actions.
+  Decide first what the card does:
+  - Clickable (nds-card--clickable): the whole card is one link. The <a class="nds-card__link">
+    sits on the title, so the link text is the title, and CSS stretches it over the whole card.
+    Never put buttons or links inside a clickable card.
+  - Static: the card isn't clickable and holds its own actions in nds-card__actions: one
+    nds-link, or one or two nds-button (secondary first, then tertiary). Never a link and buttons.
+  Modifiers: nds-card--horizontal (image at the side, from tablet width up), nds-card--large
+  (more padding, larger title and body), nds-card--full-bleed (no fill, border or side padding).
+  Image ratio defaults to 4:3; add nds-card__media--1-1, --3-4, --4-5, --5-4, --9-16 or --16-9.
+  Images need alt text, or alt="" when they are decorative. Use the heading level that fits the
+  page.
+-->
+
+<!-- @example clickable -->
+<article class="nds-card nds-card--clickable">
+  <div class="nds-card__media">
+    <img class="nds-card__image" src="{{imageSrc}}" alt="{{imageAlt}}">
+  </div>
+  <div class="nds-card__content">
+    <div class="nds-card__text">
+      <p class="nds-card__caption">1 Oct 2026</p>
+      <h3 class="nds-card__title"><a class="nds-card__link" href="{{href}}">Nigeria launches its national digital postcode system</a></h3>
+      <p class="nds-card__body">Every addressable building gets an 11-character code.</p>
+    </div>
+  </div>
+</article>
+<!-- @end -->
+
+<!-- @example static -->
+<article class="nds-card nds-card--horizontal nds-card--large">
+  <div class="nds-card__media">
+    <img class="nds-card__image" src="{{imageSrc}}" alt="{{imageAlt}}">
+  </div>
+  <div class="nds-card__content">
+    <div class="nds-card__text">
+      <p class="nds-card__caption">1 Oct 2026</p>
+      <h3 class="nds-card__title">Nigeria launches its national digital postcode system</h3>
+      <p class="nds-card__body">Every addressable building gets an 11-character code.</p>
+    </div>
+    <div class="nds-card__actions">
+      <button type="button" class="nds-button nds-button--secondary nds-button--md">Read the notice</button>
+    </div>
+  </div>
+</article>
+<!-- @end -->
+
+<!-- @example full-bleed -->
+<article class="nds-card nds-card--clickable nds-card--full-bleed">
+  <div class="nds-card__media">
+    <img class="nds-card__image" src="{{imageSrc}}" alt="{{imageAlt}}">
+  </div>
+  <div class="nds-card__content">
+    <div class="nds-card__text">
+      <p class="nds-card__caption">1 Oct 2026</p>
+      <h3 class="nds-card__title"><a class="nds-card__link" href="{{href}}">Nigeria launches its national digital postcode system</a></h3>
+      <p class="nds-card__body">Every addressable building gets an 11-character code.</p>
+    </div>
+  </div>
+</article>
+<!-- @end -->

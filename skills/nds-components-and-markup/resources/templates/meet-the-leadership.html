@@ -1,0 +1,333 @@
+<!--
+  NDS Meet the leadership — page pattern markup contract.
+  Preview: up to four nds-person-card items and a link to everyone. View all: searchable grid, sticky header.
+  Cards stay in a ul; each card is one a. Search filtering and live counts are added in JS (React, WordPress, etc.).
+  Design: https://www.figma.com/design/y1z07EWwEqlBOcsh5jcBWo/NDS-Website?node-id=538-152289
+-->
+
+<!-- @example preview -->
+<section class="nds-meet-the-leadership nds-meet-the-leadership--preview" aria-labelledby="meet-leadership-title-preview">
+  <div class="nds-meet-the-leadership__header">
+    <div class="nds-meet-the-leadership__intro">
+      <h2 class="nds-meet-the-leadership__title" id="meet-leadership-title-preview">{{title}}</h2>
+      <p class="nds-meet-the-leadership__lead">{{lead}}</p>
+    </div>
+    <div class="nds-meet-the-leadership__toolbar">
+      <a href="{{viewAllHref}}" class="nds-button nds-button--primary nds-button--md">
+        {{viewAllLabel}}
+        <svg class="nds-button__icon" aria-hidden="true" focusable="false" width="16" height="16">
+          <use href="{{iconHref}}"></use>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <ul class="nds-meet-the-leadership__grid">
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/ada-okafor/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Ada Okafor</span>
+          </span>
+          <span class="nds-person-card__role">Director, Public Health</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/chidi-nwosu/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Chidi Nwosu</span>
+          </span>
+          <span class="nds-person-card__role">Director, Digital Services</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/fatima-bello/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Fatima Bello</span>
+          </span>
+          <span class="nds-person-card__role">Head of Communications</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/ibrahim-sule/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Ibrahim Sule</span>
+          </span>
+          <span class="nds-person-card__role">Chief Finance Officer</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+<!-- @end -->
+
+<!-- @example view-all -->
+<section class="nds-meet-the-leadership nds-meet-the-leadership--all" aria-labelledby="meet-leadership-title-all">
+  <div class="nds-meet-the-leadership__header">
+    <div class="nds-meet-the-leadership__intro">
+      <h2 class="nds-meet-the-leadership__title" id="meet-leadership-title-all">{{title}}</h2>
+      <p class="nds-meet-the-leadership__lead">{{lead}}</p>
+    </div>
+    <div class="nds-meet-the-leadership__toolbar">
+      <div class="nds-text-input nds-text-input--search">
+        <label class="nds-text-input__label nds-sr-only" for="{{searchInputId}}">{{searchLabel}}</label>
+        <div class="nds-text-input__control-wrap">
+          <input
+            class="nds-text-input__control"
+            type="search"
+            id="{{searchInputId}}"
+            name="{{searchName}}"{{searchPlaceholderAttr}}{{searchValueAttr}}
+          />
+          <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+            <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+              <use href="{{searchIconHref}}"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="nds-sr-only nds-meet-the-leadership__status" aria-live="polite" aria-atomic="true">{{statusMessage}}</p>
+  <ul class="nds-meet-the-leadership__grid">
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/ada-okafor/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Ada Okafor</span>
+          </span>
+          <span class="nds-person-card__role">Director, Public Health</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/chidi-nwosu/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Chidi Nwosu</span>
+          </span>
+          <span class="nds-person-card__role">Director, Digital Services</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/fatima-bello/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Fatima Bello</span>
+          </span>
+          <span class="nds-person-card__role">Head of Communications</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/ibrahim-sule/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Ibrahim Sule</span>
+          </span>
+          <span class="nds-person-card__role">Chief Finance Officer</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/ngozi-eze/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Ngozi Eze</span>
+          </span>
+          <span class="nds-person-card__role">Director, Policy</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/yusuf-garba/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Yusuf Garba</span>
+          </span>
+          <span class="nds-person-card__role">Director, Operations</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/amina-hassan/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Amina Hassan</span>
+          </span>
+          <span class="nds-person-card__role">Head of Legal</span>
+        </span>
+      </a>
+    </li>
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/kunle-adeyemi/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Kunle Adeyemi</span>
+          </span>
+          <span class="nds-person-card__role">Director, Strategy</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+<!-- @end -->
+
+<!-- @example searching -->
+<section class="nds-meet-the-leadership nds-meet-the-leadership--all" aria-labelledby="meet-leadership-title-search">
+  <div class="nds-meet-the-leadership__header">
+    <div class="nds-meet-the-leadership__intro">
+      <h2 class="nds-meet-the-leadership__title" id="meet-leadership-title-search">{{title}}</h2>
+      <p class="nds-meet-the-leadership__lead">{{lead}}</p>
+    </div>
+    <div class="nds-meet-the-leadership__toolbar">
+      <div class="nds-text-input nds-text-input--search">
+        <label class="nds-text-input__label nds-sr-only" for="{{searchInputId}}">{{searchLabel}}</label>
+        <div class="nds-text-input__control-wrap">
+          <input
+            class="nds-text-input__control"
+            type="search"
+            id="{{searchInputId}}"
+            name="{{searchName}}"{{searchPlaceholderAttr}}{{searchValueAttr}}
+          />
+          <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+            <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+              <use href="{{searchIconHref}}"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="nds-sr-only nds-meet-the-leadership__status" aria-live="polite" aria-atomic="true">{{statusMessage}}</p>
+  <ul class="nds-meet-the-leadership__grid">
+    <li class="nds-meet-the-leadership__item">
+      <a class="nds-person-card" href="/about/leadership/lorem-adebayo/">
+        <span class="nds-person-card__media">
+          <img class="nds-person-card__photo" src="{{photoSrc}}" alt="" decoding="async" />
+        </span>
+        <span class="nds-person-card__body">
+          <span class="nds-person-card__header">
+            <span class="nds-badge nds-badge--standard nds-badge--neutral">
+              <span class="nds-badge__label">Agency</span>
+            </span>
+            <span class="nds-person-card__name">Lorem Adebayo</span>
+          </span>
+          <span class="nds-person-card__role">Director, Public Health</span>
+        </span>
+      </a>
+    </li>
+  </ul>
+</section>
+<!-- @end -->
+
+<!-- @example no-results -->
+<section class="nds-meet-the-leadership nds-meet-the-leadership--all" aria-labelledby="meet-leadership-title-empty">
+  <div class="nds-meet-the-leadership__header">
+    <div class="nds-meet-the-leadership__intro">
+      <h2 class="nds-meet-the-leadership__title" id="meet-leadership-title-empty">{{title}}</h2>
+      <p class="nds-meet-the-leadership__lead">{{lead}}</p>
+    </div>
+    <div class="nds-meet-the-leadership__toolbar">
+      <div class="nds-text-input nds-text-input--search">
+        <label class="nds-text-input__label nds-sr-only" for="{{searchInputId}}">{{searchLabel}}</label>
+        <div class="nds-text-input__control-wrap">
+          <input
+            class="nds-text-input__control"
+            type="search"
+            id="{{searchInputId}}"
+            name="{{searchName}}"{{searchPlaceholderAttr}}{{searchValueAttr}}
+          />
+          <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}">
+            <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+              <use href="{{searchIconHref}}"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="nds-sr-only nds-meet-the-leadership__status" aria-live="polite" aria-atomic="true">{{statusMessage}}</p>
+  <div class="nds-meet-the-leadership__empty">
+    <p class="nds-meet-the-leadership__empty-title">No results found for “{{searchQuery}}”</p>
+    <p class="nds-meet-the-leadership__empty-hint">Check the spelling, or try a different name or role.</p>
+  </div>
+</section>
+<!-- @end -->

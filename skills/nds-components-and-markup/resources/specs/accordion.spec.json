@@ -1,0 +1,65 @@
+{
+  "name": "accordion",
+  "template": "accordion.html",
+  "description": "A list of headers that each open and close a panel of related content.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Says what is inside, as a question or a short phrase."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the panel starts open."
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "required": true,
+      "description": "Keep it short and link out for long content."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "default": 3,
+      "description": "Heading level from 2 to 6. Follow the page outline."
+    }
+  ],
+  "examples": [
+    {
+      "id": "closed",
+      "description": "Accordion item closed",
+      "placeholders": {
+        "rootClass": "nds-accordion",
+        "headingStart": "<h3 class=\"nds-accordion__heading\">",
+        "headingEnd": "</h3>",
+        "triggerId": "accordion-register-trigger",
+        "panelId": "accordion-register-panel",
+        "title": "How do I register a business?",
+        "content": "Register with the Corporate Affairs Commission online. It takes about 3 days.",
+        "ariaExpanded": "false",
+        "hiddenAttr": " hidden",
+        "iconHref": "#nds-icon-plus-small"
+      }
+    },
+    {
+      "id": "open",
+      "description": "Accordion item open",
+      "placeholders": {
+        "rootClass": "nds-accordion nds-accordion--open",
+        "headingStart": "<h3 class=\"nds-accordion__heading\">",
+        "headingEnd": "</h3>",
+        "triggerId": "accordion-register-open-trigger",
+        "panelId": "accordion-register-open-panel",
+        "title": "How do I register a business?",
+        "content": "Register with the Corporate Affairs Commission online. It takes about 3 days.",
+        "ariaExpanded": "true",
+        "hiddenAttr": "",
+        "iconHref": "#nds-icon-minus-small"
+      }
+    }
+  ]
+}

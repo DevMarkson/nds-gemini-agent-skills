@@ -1,0 +1,80 @@
+{
+  "name": "footer",
+  "template": "footer.html",
+  "description": "The last thing on every page. It says who runs the site and gives people a reliable place to find contact details, policies and the main sections.",
+  "attributes": [
+    {
+      "name": "layout",
+      "type": "enum",
+      "required": false,
+      "default": "columns",
+      "allowedValues": ["columns", "split", "compact", "two-tone"],
+      "description": "Optional. Defaults to \"columns\". Only one layout per site."
+    },
+    {
+      "name": "organisation",
+      "type": "object",
+      "required": true,
+      "description": "name, logo and href for the identity lockup. Optional prefix for ministries. Optional parent link for agencies (Split)."
+    },
+    {
+      "name": "groups",
+      "type": "array",
+      "required": false,
+      "description": "Optional on Compact. Up to 4 groups of up to 6 links, each with a heading."
+    },
+    {
+      "name": "contact",
+      "type": "object",
+      "required": false,
+      "description": "Optional. General enquiries email, phone and address — not a person."
+    },
+    {
+      "name": "social",
+      "type": "array",
+      "required": false,
+      "description": "Optional. Official accounts only: name and href."
+    },
+    {
+      "name": "legal",
+      "type": "array",
+      "required": true,
+      "description": "Required. Privacy policy, Cookie settings, Accessibility statement, Terms of use, Freedom of information. Cookie settings is a button."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "required": true,
+      "description": "Required. One line such as \"© 2026 Organisation name\". No \"All rights reserved\"."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "required": false,
+      "allowedValues": ["lg", "xl", "2xl", "3xl"],
+      "description": "Optional. Constrains the inner container width: \"lg\" (1024px), \"xl\" (1280px), \"2xl\" (1536px) or \"3xl\" (1792px). Omit for full width."
+    }
+  ],
+  "examples": [
+    {
+      "id": "columns",
+      "description": "Columns: the default for ministries — identity, social, four columns and the legal row",
+      "placeholders": {}
+    },
+    {
+      "id": "split",
+      "description": "Split: identity, parent ministry and contact on the left; three link groups on the right",
+      "placeholders": {}
+    },
+    {
+      "id": "compact",
+      "description": "Compact: identity, social and the legal row only",
+      "placeholders": {}
+    },
+    {
+      "id": "two-tone",
+      "description": "Two-tone: contact and groups on surface/subtle; identity, social and legal on surface/muted",
+      "placeholders": {}
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<!--
+  NDS FAQ — page pattern markup contract.
+  Section: heading + optional intro, then accordion questions. Optional topic tabs (nds-tabs).
+  Each question is an nds-accordion item: button aria-expanded inside a heading, answer in a region.
+  Stacked layout on every screen: title and intro at the top, then tabs (optional), then questions.
+  Tabs optional.
+  Design: https://www.figma.com/design/y1z07EWwEqlBOcsh5jcBWo/NDS-Website?node-id=900-192570
+-->
+
+<!-- @example with-tabs -->
+<section class="nds-faq" aria-labelledby="{{titleId}}">
+  <div class="nds-faq__intro">
+    <h2 class="nds-faq__title" id="{{titleId}}">{{title}}</h2>
+    <p class="nds-faq__body">{{body}}</p>
+  </div>
+  <div class="nds-faq__main">
+    <div class="nds-tabs nds-tabs--enhanced">
+      <div class="nds-tabs__bar">
+        <div class="nds-tabs__list" role="tablist" aria-label="{{tabsLabel}}">
+          <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-1" aria-selected="true" aria-controls="{{idPrefix}}-panel-1" tabindex="0">General</button>
+          <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-2" aria-selected="false" aria-controls="{{idPrefix}}-panel-2" tabindex="-1">IT Project Clearance</button>
+          <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-3" aria-selected="false" aria-controls="{{idPrefix}}-panel-3" tabindex="-1">IICP Registration</button>
+          <button type="button" class="nds-tabs__tab" role="tab" id="{{idPrefix}}-tab-4" aria-selected="false" aria-controls="{{idPrefix}}-panel-4" tabindex="-1">Scholarship</button>
+        </div>
+      </div>
+      <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-1" aria-labelledby="{{idPrefix}}-tab-1" tabindex="0">
+        <div class="nds-accordion-group">
+          <div class="nds-accordion">
+            <h3 class="nds-accordion__heading">
+              <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-q1-trigger" aria-expanded="false" aria-controls="{{idPrefix}}-q1-panel">
+                <span class="nds-accordion__title">Placeholder title text here</span>
+                <span class="nds-accordion__icon-wrap" aria-hidden="true">
+                  <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                    <use href="#nds-icon-plus-small"></use>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id="{{idPrefix}}-q1-panel" class="nds-accordion__panel" hidden>
+              <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+            </div>
+          </div>
+          <div class="nds-accordion nds-accordion--open">
+            <h3 class="nds-accordion__heading">
+              <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-q2-trigger" aria-expanded="true" aria-controls="{{idPrefix}}-q2-panel">
+                <span class="nds-accordion__title">Placeholder title text here</span>
+                <span class="nds-accordion__icon-wrap" aria-hidden="true">
+                  <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                    <use href="#nds-icon-minus-small"></use>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id="{{idPrefix}}-q2-panel" class="nds-accordion__panel">
+              <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-2" aria-labelledby="{{idPrefix}}-tab-2" tabindex="0" hidden>
+        <div class="nds-accordion-group">
+          <div class="nds-accordion">
+            <h3 class="nds-accordion__heading">
+              <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-it-q1-trigger" aria-expanded="false" aria-controls="{{idPrefix}}-it-q1-panel">
+                <span class="nds-accordion__title">Placeholder title text here</span>
+                <span class="nds-accordion__icon-wrap" aria-hidden="true">
+                  <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                    <use href="#nds-icon-plus-small"></use>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id="{{idPrefix}}-it-q1-panel" class="nds-accordion__panel" hidden>
+              <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-3" aria-labelledby="{{idPrefix}}-tab-3" tabindex="0" hidden>
+        <div class="nds-accordion-group">
+          <div class="nds-accordion">
+            <h3 class="nds-accordion__heading">
+              <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-iicp-q1-trigger" aria-expanded="false" aria-controls="{{idPrefix}}-iicp-q1-panel">
+                <span class="nds-accordion__title">Placeholder title text here</span>
+                <span class="nds-accordion__icon-wrap" aria-hidden="true">
+                  <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                    <use href="#nds-icon-plus-small"></use>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id="{{idPrefix}}-iicp-q1-panel" class="nds-accordion__panel" hidden>
+              <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nds-tabs__panel" role="tabpanel" id="{{idPrefix}}-panel-4" aria-labelledby="{{idPrefix}}-tab-4" tabindex="0" hidden>
+        <div class="nds-accordion-group">
+          <div class="nds-accordion">
+            <h3 class="nds-accordion__heading">
+              <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-sch-q1-trigger" aria-expanded="false" aria-controls="{{idPrefix}}-sch-q1-panel">
+                <span class="nds-accordion__title">Placeholder title text here</span>
+                <span class="nds-accordion__icon-wrap" aria-hidden="true">
+                  <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                    <use href="#nds-icon-plus-small"></use>
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id="{{idPrefix}}-sch-q1-panel" class="nds-accordion__panel" hidden>
+              <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @end -->
+
+<!-- @example without-tabs -->
+<section class="nds-faq" aria-labelledby="{{titleId}}">
+  <div class="nds-faq__intro">
+    <h2 class="nds-faq__title" id="{{titleId}}">{{title}}</h2>
+    <p class="nds-faq__body">{{body}}</p>
+  </div>
+  <div class="nds-faq__main">
+    <div class="nds-accordion-group">
+      <div class="nds-accordion">
+        <h3 class="nds-accordion__heading">
+          <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-q1-trigger" aria-expanded="false" aria-controls="{{idPrefix}}-q1-panel">
+            <span class="nds-accordion__title">Placeholder title text here</span>
+            <span class="nds-accordion__icon-wrap" aria-hidden="true">
+              <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-plus-small"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+        <div id="{{idPrefix}}-q1-panel" class="nds-accordion__panel" hidden>
+          <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+        </div>
+      </div>
+      <div class="nds-accordion nds-accordion--open">
+        <h3 class="nds-accordion__heading">
+          <button type="button" class="nds-accordion__trigger" id="{{idPrefix}}-q2-trigger" aria-expanded="true" aria-controls="{{idPrefix}}-q2-panel">
+            <span class="nds-accordion__title">Placeholder title text here</span>
+            <span class="nds-accordion__icon-wrap" aria-hidden="true">
+              <svg class="nds-accordion__icon" width="20" height="20" focusable="false" aria-hidden="true">
+                <use href="#nds-icon-minus-small"></use>
+              </svg>
+            </span>
+          </button>
+        </h3>
+        <div id="{{idPrefix}}-q2-panel" class="nds-accordion__panel">
+          <div class="nds-accordion__content">Placeholder content here. Add anything you’d like the user to reveal when this section expands.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- @end -->

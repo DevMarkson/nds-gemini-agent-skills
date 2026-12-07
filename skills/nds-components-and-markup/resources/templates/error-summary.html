@@ -1,0 +1,40 @@
+<!--
+  NDS Error summary — canonical markup contract.
+  Show just above the submit button when a submit fails with at least one error.
+  role="alert" and tabindex="-1" so focus can move here after a failed submit.
+  Each link uses the same words as the error under its field.
+-->
+
+<!-- @example default -->
+<div class="nds-error-summary" role="alert" tabindex="-1">
+  <div class="nds-error-summary__inner">
+    <div class="nds-error-summary__heading">
+      <span class="nds-error-summary__icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
+          <path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="14.5" r="1" fill="currentColor"/>
+        </svg>
+      </span>
+      <h2 class="nds-error-summary__title">{{title}}</h2>
+    </div>
+{{errorsList}}
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example single -->
+<div class="nds-error-summary" role="alert" tabindex="-1">
+  <div class="nds-error-summary__inner">
+    <div class="nds-error-summary__heading">
+      <span class="nds-error-summary__icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" focusable="false" aria-hidden="true">
+          <path d="M10 5.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="14.5" r="1" fill="currentColor"/>
+        </svg>
+      </span>
+      <h2 class="nds-error-summary__title">{{title}}</h2>
+    </div>
+{{errorsList}}
+  </div>
+</div>
+<!-- @end -->

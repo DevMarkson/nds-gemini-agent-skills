@@ -1,0 +1,118 @@
+{
+  "name": "header",
+  "template": "header.html",
+  "description": "Site masthead with organisation lockup, optional search, primary navigation, optional ReportGov control, and the Naija Green brand rule.",
+  "attributes": [
+    {
+      "name": "device",
+      "type": "enum",
+      "required": false,
+      "default": "desktop",
+      "allowedValues": ["desktop", "mobile"],
+      "description": "Desktop shows inline navigation. Mobile uses a menu trigger and full-width rows."
+    },
+    {
+      "name": "organisation",
+      "type": "object",
+      "required": true,
+      "description": "Required. Composed lockup markup (see Lockup) linking to the site home page."
+    },
+    {
+      "name": "search",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Optional. Desktop: search field in the identity row. Mobile: 44px search button in the nav row."
+    },
+    {
+      "name": "showReportGov",
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Optional. When true, shows the red ReportGov special button at the end of the nav row."
+    },
+    {
+      "name": "navigation",
+      "type": "array",
+      "required": true,
+      "description": "Required. Top-level sections. Each item has a label, href and optional subMenu."
+    },
+    {
+      "name": "subMenu",
+      "type": "enum",
+      "required": false,
+      "allowedValues": ["list", "rich"],
+      "description": "Per navigation item. List is a simple link list. Rich adds a short heading above the links."
+    },
+    {
+      "name": "mobileMenu",
+      "type": "enum",
+      "required": false,
+      "default": "drill-down",
+      "allowedValues": ["drill-down", "dropdown"],
+      "description": "Mobile only. Drill-down pushes a full-screen panel per section. Dropdown opens sections in place."
+    },
+    {
+      "name": "state",
+      "type": "enum",
+      "required": false,
+      "default": "default",
+      "allowedValues": ["default", "loading"],
+      "description": "Loading shows skeleton placeholders and aria-busy on the banner."
+    }
+  ],
+  "examples": [
+    {
+      "id": "desktop-with-search",
+      "description": "Desktop masthead with ministry lockup, search, list and rich sub-menus, and ReportGov",
+      "placeholders": {
+        "rootClass": " nds-header--desktop",
+        "loadingClass": "",
+        "lockupHtml": "<a class=\"nds-lockup nds-lockup--ministry nds-lockup--desktop\" href=\"/\" aria-label=\"Federal Ministry of Communications, Innovation and Digital Economy, home\">\n  <img class=\"nds-lockup__coat-of-arms\" src=\"/images/coat-of-arms.png\" width=\"66\" height=\"56\" alt=\"\">\n  <span class=\"nds-lockup__divider\" aria-hidden=\"true\"></span>\n  <span class=\"nds-lockup__text\">\n    <span class=\"nds-lockup__prefix\">Federal Ministry of</span>\n    <span class=\"nds-lockup__name\">Communications, Innovation and Digital Economy</span>\n  </span>\n</a>",
+        "searchHtml": "<div class=\"nds-header__search\">\n  <form class=\"nds-text-input nds-text-input--search\" role=\"search\" action=\"/search\" method=\"get\">\n    <label class=\"nds-text-input__label nds-sr-only\" for=\"header-site-search\">Search website</label>\n    <div class=\"nds-text-input__control-wrap\">\n      <input class=\"nds-text-input__control\" type=\"search\" id=\"header-site-search\" name=\"q\" placeholder=\"Search website\" />\n      <button type=\"submit\" class=\"nds-text-input__search-action\" aria-label=\"Search\">\n        <svg class=\"nds-text-input__search-icon\" aria-hidden=\"true\" focusable=\"false\">\n          <use href=\"#nds-icon-search\"></use>\n        </svg>\n      </button>\n    </div>\n  </form>\n</div>",
+        "navigationHtml": "<ul class=\"nds-primary-nav__list nds-primary-nav__list--desktop\">\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link nds-primary-nav__link--current\" href=\"/\" aria-current=\"page\">Home</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/about\">About us</a>\n  </li>\n  <li class=\"nds-primary-nav__item nds-primary-nav__item--has-submenu\">\n    <button type=\"button\" class=\"nds-primary-nav__trigger\" aria-expanded=\"false\" aria-controls=\"header-nav-services\">Services</button>\n    <div class=\"nds-primary-nav__submenu nds-primary-nav__submenu--list\" id=\"header-nav-services\" hidden>\n      <ul class=\"nds-primary-nav__submenu-links\">\n        <li><a class=\"nds-primary-nav__submenu-link\" href=\"/services/passports\">Passports</a></li>\n        <li><a class=\"nds-primary-nav__submenu-link\" href=\"/services/visas\">Visas and permits</a></li>\n        <li><a class=\"nds-primary-nav__submenu-link\" href=\"/services/fees\">Fees and payments</a></li>\n      </ul>\n    </div>\n  </li>\n  <li class=\"nds-primary-nav__item nds-primary-nav__item--has-submenu\">\n    <button type=\"button\" class=\"nds-primary-nav__trigger\" aria-expanded=\"false\" aria-controls=\"header-nav-news\">News</button>\n    <div class=\"nds-primary-nav__submenu nds-primary-nav__submenu--rich\" id=\"header-nav-news\" hidden>\n      <p class=\"nds-primary-nav__submenu-heading\">Latest updates</p>\n      <ul class=\"nds-primary-nav__submenu-links\">\n        <li><a class=\"nds-primary-nav__submenu-link\" href=\"/news/press-releases\">Press releases</a></li>\n        <li><a class=\"nds-primary-nav__submenu-link\" href=\"/news/events\">Events</a></li>\n      </ul>\n    </div>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/contact\">Contact</a>\n  </li>\n</ul>",
+        "reportGovHtml": "<a class=\"nds-button nds-button--special nds-button--sm\" href=\"https://reportgov.ng/\">ReportGov</a>",
+        "navToolsHtml": ""
+      }
+    },
+    {
+      "id": "desktop-without-search",
+      "description": "Desktop masthead without search",
+      "placeholders": {
+        "rootClass": " nds-header--desktop",
+        "loadingClass": "",
+        "lockupHtml": "<a class=\"nds-lockup nds-lockup--agency nds-lockup--desktop\" href=\"/\" aria-label=\"Corporate Affairs Commission, home\">\n  <img class=\"nds-lockup__coat-of-arms\" src=\"/images/coat-of-arms.png\" width=\"66\" height=\"56\" alt=\"\">\n  <span class=\"nds-lockup__divider\" aria-hidden=\"true\"></span>\n  <span class=\"nds-lockup__text\">\n    <span class=\"nds-lockup__name\">Corporate Affairs Commission</span>\n  </span>\n</a>",
+        "searchHtml": "",
+        "navigationHtml": "<ul class=\"nds-primary-nav__list nds-primary-nav__list--desktop\">\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link nds-primary-nav__link--current\" href=\"/\" aria-current=\"page\">Home</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/about\">About us</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/services\">Services</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/contact\">Contact</a>\n  </li>\n</ul>",
+        "reportGovHtml": "<a class=\"nds-button nds-button--special nds-button--sm\" href=\"https://reportgov.ng/\">ReportGov</a>",
+        "navToolsHtml": ""
+      }
+    },
+    {
+      "id": "mobile",
+      "description": "Mobile masthead with search, drill-down menu trigger and ReportGov",
+      "placeholders": {
+        "rootClass": " nds-header--mobile nds-header--menu-drill-down",
+        "loadingClass": "",
+        "lockupHtml": "<a class=\"nds-lockup nds-lockup--ministry nds-lockup--mobile\" href=\"/\" aria-label=\"Federal Ministry of Communications, Innovation and Digital Economy, home\">\n  <img class=\"nds-lockup__coat-of-arms\" src=\"/images/coat-of-arms.png\" width=\"66\" height=\"56\" alt=\"\">\n  <span class=\"nds-lockup__divider\" aria-hidden=\"true\"></span>\n  <span class=\"nds-lockup__text\">\n    <span class=\"nds-lockup__prefix\">Federal Ministry of</span>\n    <span class=\"nds-lockup__name\">Communications, Innovation and Digital Economy</span>\n  </span>\n</a>",
+        "searchHtml": "",
+        "navigationHtml": "<button type=\"button\" class=\"nds-primary-nav__trigger nds-primary-nav__menu-trigger\" aria-expanded=\"false\" aria-controls=\"header-mobile-nav\"><span class=\"nds-primary-nav__menu-icon\" aria-hidden=\"true\"></span><span class=\"nds-primary-nav__trigger-label\">Menu</span></button>\n<ul class=\"nds-primary-nav__list nds-primary-nav__list--mobile\" id=\"header-mobile-nav\" hidden>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link nds-primary-nav__link--current\" href=\"/\" aria-current=\"page\">Home</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/about\">About us</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/services\">Services</a>\n  </li>\n  <li class=\"nds-primary-nav__item\">\n    <a class=\"nds-primary-nav__link\" href=\"/contact\">Contact</a>\n  </li>\n</ul>",
+        "reportGovHtml": "",
+        "navToolsHtml": "<button type=\"button\" class=\"nds-header__search-trigger\" aria-label=\"Search\"><svg class=\"nds-header__search-trigger-icon\" aria-hidden=\"true\" focusable=\"false\"><use href=\"#nds-icon-search\"></use></svg></button>"
+      }
+    },
+    {
+      "id": "loading",
+      "description": "Loading skeleton before navigation data is ready",
+      "placeholders": {
+        "rootClass": " nds-header--desktop",
+        "loadingClass": " nds-header--loading",
+        "lockupHtml": "<a class=\"nds-lockup nds-lockup--ministry nds-lockup--desktop nds-header__lockup-loading\" href=\"/\" aria-label=\"Loading organisation\">\n  <img class=\"nds-lockup__coat-of-arms\" src=\"/images/coat-of-arms.png\" width=\"66\" height=\"56\" alt=\"\">\n  <span class=\"nds-lockup__divider\" aria-hidden=\"true\"></span>\n  <span class=\"nds-header__skeleton-lines\" aria-hidden=\"true\">\n    <span class=\"nds-header__skeleton nds-header__skeleton--line nds-header__skeleton--line-short\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--line nds-header__skeleton--line-long\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--line nds-header__skeleton--line-medium\"></span>\n  </span>\n</a>",
+        "searchHtml": "<span class=\"nds-header__skeleton nds-header__skeleton--search\" aria-hidden=\"true\"></span>",
+        "navigationHtml": "<div class=\"nds-header__skeleton-nav\" aria-hidden=\"true\">\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n    <span class=\"nds-header__skeleton nds-header__skeleton--nav-item\"></span>\n  </div>",
+        "reportGovHtml": "<span class=\"nds-header__skeleton nds-header__skeleton--reportgov\" aria-hidden=\"true\"></span>",
+        "navToolsHtml": ""
+      }
+    }
+  ]
+}

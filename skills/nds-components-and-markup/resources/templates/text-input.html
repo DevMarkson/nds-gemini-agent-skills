@@ -1,0 +1,194 @@
+<!--
+  NDS Text input — canonical markup contract.
+  Wrap label, optional hint, control, and optional error in .nds-text-input.
+  Use aria-describedby for hint and/or error; aria-invalid="true" when in error.
+  Error text uses role="alert" and replaces the hint in the accessibility tree when both exist.
+  Phone fields use .nds-text-input--phone with a visible +234 prefix (not part of the value).
+  Search fields use .nds-text-input--search with no visible label; set aria-label on the input.
+-->
+
+<!-- @example default -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{valueAttr}}{{placeholderAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example required -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-text-input__required" aria-hidden="true">*</span>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{valueAttr}}{{placeholderAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example optional -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+    <span class="nds-text-input__optional">(optional)</span>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{valueAttr}}{{placeholderAttr}}{{autocompleteAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example with-hint -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"
+      aria-describedby="{{hintId}}"{{valueAttr}}{{placeholderAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+  <p class="nds-text-input__hint" id="{{hintId}}">{{hint}}</p>
+</div>
+<!-- @end -->
+
+<!-- @example with-placeholder -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example with-value -->
+<div class="nds-text-input">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{valueAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example phone -->
+<div class="nds-text-input nds-text-input--phone">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <span class="nds-text-input__prefix" aria-hidden="true">+234</span>
+    <input
+      class="nds-text-input__control"
+      type="tel"
+      id="{{inputId}}"
+      name="{{name}}"
+      inputmode="numeric"
+      autocomplete="tel-national"{{valueAttr}}{{ariaDescribedbyAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>{{hintBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example without-label -->
+<div class="nds-text-input">
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->
+
+<!-- @example search -->
+<form class="nds-text-input nds-text-input--search" role="search" action="/search" method="get">
+  <label class="nds-text-input__label nds-sr-only" for="{{inputId}}">{{searchLabel}}</label>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="search"
+      id="{{inputId}}"
+      name="{{name}}"{{placeholderAttr}}{{disabledAttr}}
+    />
+    <button type="submit" class="nds-text-input__search-action" aria-label="{{searchButtonLabel}}"{{disabledAttr}}>
+      <svg class="nds-text-input__search-icon" aria-hidden="true" focusable="false">
+        <use href="{{searchIconHref}}"></use>
+      </svg>
+    </button>
+  </div>
+</form>
+<!-- @end -->
+
+<!-- @example error -->
+<div class="nds-text-input nds-text-input--error">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>{{requiredMarker}}
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"
+      aria-invalid="true"
+      aria-describedby="{{errorId}}"{{valueAttr}}{{placeholderAttr}}{{autocompleteAttr}}{{requiredAttr}}{{disabledAttr}}
+    />
+  </div>
+  <p class="nds-text-input__error" id="{{errorId}}" role="alert">{{errorMessage}}</p>
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="nds-text-input nds-text-input--disabled">
+  <div class="nds-text-input__label-row">
+    <label class="nds-text-input__label" for="{{inputId}}">{{label}}</label>
+  </div>
+  <div class="nds-text-input__control-wrap">
+    <input
+      class="nds-text-input__control"
+      type="{{type}}"
+      id="{{inputId}}"
+      name="{{name}}"{{valueAttr}}{{disabledAttr}}
+    />
+  </div>
+</div>
+<!-- @end -->

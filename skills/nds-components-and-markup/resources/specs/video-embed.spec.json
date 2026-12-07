@@ -1,0 +1,102 @@
+{
+  "name": "video-embed",
+  "template": "video-embed.html",
+  "description": "A 16:9 video with a title and optional one-line description. The browser player supplies controls and captions.",
+  "attributes": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Names the video and is the player’s accessible title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Optional. One line on what the video shows."
+    },
+    {
+      "name": "device",
+      "type": "string",
+      "default": "desktop",
+      "allowedValues": ["desktop", "mobile"],
+      "description": "Desktop or mobile width behaviour."
+    },
+    {
+      "name": "posterUrl",
+      "type": "string",
+      "required": false,
+      "description": "Poster image shown before play. Only the poster loads with the page."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "required": false,
+      "description": "MP4 source URL. Load when people press play when hosted off-page."
+    },
+    {
+      "name": "captionsSrc",
+      "type": "string",
+      "required": false,
+      "description": "WebVTT captions file for speech."
+    },
+    {
+      "name": "transcriptHref",
+      "type": "string",
+      "required": false,
+      "description": "Link to a transcript when the video has speech."
+    }
+  ],
+  "examples": [
+    {
+      "id": "desktop-with-description",
+      "description": "Desktop with title and description",
+      "placeholders": {
+        "title": "How to register a business name",
+        "description": "A walk-through of the online steps, from creating an account to paying the fee.",
+        "deviceClass": "nds-video-embed--desktop",
+        "descriptionHtml": "<p class=\"nds-video-embed__description\">A walk-through of the online steps, from creating an account to paying the fee.</p>",
+        "posterUrl": "/media/register-business-poster.jpg",
+        "videoSrc": "/media/register-business.mp4",
+        "captionsSrc": "/media/register-business-captions.vtt"
+      }
+    },
+    {
+      "id": "desktop-no-description",
+      "description": "Desktop with title only",
+      "placeholders": {
+        "title": "How to register a business name",
+        "deviceClass": "nds-video-embed--desktop",
+        "descriptionHtml": "",
+        "posterUrl": "/media/register-business-poster.jpg",
+        "videoSrc": "/media/register-business.mp4",
+        "captionsSrc": "/media/register-business-captions.vtt"
+      }
+    },
+    {
+      "id": "mobile-with-description",
+      "description": "Mobile width with description",
+      "placeholders": {
+        "title": "How to register a business name",
+        "description": "A walk-through of the online steps, from creating an account to paying the fee.",
+        "deviceClass": "nds-video-embed--mobile",
+        "descriptionHtml": "<p class=\"nds-video-embed__description\">A walk-through of the online steps, from creating an account to paying the fee.</p>",
+        "posterUrl": "/media/register-business-poster.jpg",
+        "videoSrc": "/media/register-business.mp4",
+        "captionsSrc": "/media/register-business-captions.vtt"
+      }
+    },
+    {
+      "id": "mobile-no-description",
+      "description": "Mobile width without description",
+      "placeholders": {
+        "title": "How to register a business name",
+        "deviceClass": "nds-video-embed--mobile",
+        "descriptionHtml": "",
+        "posterUrl": "/media/register-business-poster.jpg",
+        "videoSrc": "/media/register-business.mp4",
+        "captionsSrc": "/media/register-business-captions.vtt"
+      }
+    }
+  ]
+}

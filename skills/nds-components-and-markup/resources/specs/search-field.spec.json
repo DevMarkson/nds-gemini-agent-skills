@@ -1,0 +1,84 @@
+{
+  "name": "search-field",
+  "template": "search-field.html",
+  "description": "Site or list search with a submit button. Sits in the header or at the top of a results page.",
+  "attributes": [
+    {
+      "name": "state",
+      "type": "enum",
+      "default": "default",
+      "allowedValues": ["default", "active", "disabled"],
+      "description": "Active is focus, from the browser. There’s no error state: an empty search shows a message, not an error."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "default": false,
+      "description": "Off in the header, where the label is visually hidden. On for a search results page."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": "Search website",
+      "description": "Says what it searches, like “Search services”. Search is the only field that uses a placeholder."
+    }
+  ],
+  "examples": [
+    {
+      "id": "default",
+      "description": "Header search with visually hidden label",
+      "placeholders": {
+        "action": "/search",
+        "inputId": "site-search",
+        "name": "q",
+        "label": "Search website",
+        "searchButtonLabel": "Search",
+        "placeholderAttr": " placeholder=\"Search website\"",
+        "valueAttr": "",
+        "searchIconHref": "#nds-icon-search"
+      }
+    },
+    {
+      "id": "active",
+      "description": "Focused with typed value and Clear button",
+      "placeholders": {
+        "action": "/search",
+        "inputId": "site-search-active",
+        "name": "q",
+        "label": "Search website",
+        "searchButtonLabel": "Search",
+        "placeholderAttr": " placeholder=\"Search website\"",
+        "valueAttr": " value=\"business permit\"",
+        "searchIconHref": "#nds-icon-search",
+        "clearIconHref": "#nds-icon-close"
+      }
+    },
+    {
+      "id": "disabled",
+      "description": "Disabled search (prefer hiding instead)",
+      "placeholders": {
+        "action": "/search",
+        "inputId": "site-search-disabled",
+        "name": "q",
+        "label": "Search website",
+        "searchButtonLabel": "Search",
+        "placeholderAttr": " placeholder=\"Search website\"",
+        "searchIconHref": "#nds-icon-search"
+      }
+    },
+    {
+      "id": "with-label",
+      "description": "Results page with visible label",
+      "placeholders": {
+        "action": "/search",
+        "inputId": "site-search-labelled",
+        "name": "q",
+        "label": "Search website",
+        "searchButtonLabel": "Search",
+        "placeholderAttr": " placeholder=\"Search website\"",
+        "valueAttr": "",
+        "searchIconHref": "#nds-icon-search"
+      }
+    }
+  ]
+}

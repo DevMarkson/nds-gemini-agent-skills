@@ -1,0 +1,97 @@
+<!--
+  NDS Map embed — canonical markup contract.
+  The written address stays on the page. This frame only adds the provider map and a directions link.
+  NDS styles the frame. The map, marker and zoom controls are drawn by the provider.
+  Design (NDS Website):
+  - https://www.figma.com/design/y1z07EWwEqlBOcsh5jcBWo/NDS-Website?node-id=538-153222
+  - Component: nds-map-embed (538:126566)
+-->
+
+<!-- @example interactive -->
+<div class="nds-map-embed">
+  <div class="nds-map-embed__frame">
+    <iframe
+      class="nds-map-embed__map"
+      title="{{title}}"
+      loading="lazy"
+      tabindex="-1"
+      referrerpolicy="no-referrer"
+      src="{{mapSrc}}"
+    ></iframe>
+  </div>
+  <p class="nds-map-embed__directions">
+    <a
+      class="nds-link nds-link--md nds-map-embed__directions-link"
+      href="{{directionsHref}}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Get directions in Google Maps
+      <span class="nds-sr-only"> (opens in new tab)</span>
+      <svg class="nds-map-embed__external" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-external-link"></use>
+      </svg>
+    </a>
+  </p>
+</div>
+
+<!-- @example static -->
+<div class="nds-map-embed">
+  <a
+    class="nds-map-embed__frame nds-map-embed__frame--link"
+    href="{{directionsHref}}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img class="nds-map-embed__image" src="{{imageSrc}}" alt="{{title}}" />
+    <span class="nds-sr-only"> (opens in new tab)</span>
+  </a>
+  <p class="nds-map-embed__directions">
+    <a
+      class="nds-link nds-link--md nds-map-embed__directions-link"
+      href="{{directionsHref}}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Get directions in Google Maps
+      <span class="nds-sr-only"> (opens in new tab)</span>
+      <svg class="nds-map-embed__external" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-external-link"></use>
+      </svg>
+    </a>
+  </p>
+</div>
+
+<!-- @example loading -->
+<div class="nds-map-embed">
+  <div class="nds-map-embed__frame nds-map-embed__frame--status" role="status">
+    <p class="nds-map-embed__status-hint">Loading map…</p>
+  </div>
+</div>
+
+<!-- @example unavailable -->
+<div class="nds-map-embed">
+  <div class="nds-map-embed__frame nds-map-embed__frame--status" role="status">
+    <div class="nds-map-embed__status">
+      <svg class="nds-map-embed__pin" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-map-pin"></use>
+      </svg>
+      <p class="nds-map-embed__status-title">The map could not be loaded</p>
+      <p class="nds-map-embed__status-hint">Use the address and the directions link instead.</p>
+    </div>
+  </div>
+  <p class="nds-map-embed__directions">
+    <a
+      class="nds-link nds-link--md nds-map-embed__directions-link"
+      href="{{directionsHref}}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Get directions in Google Maps
+      <span class="nds-sr-only"> (opens in new tab)</span>
+      <svg class="nds-map-embed__external" focusable="false" aria-hidden="true">
+        <use href="#nds-icon-external-link"></use>
+      </svg>
+    </a>
+  </p>
+</div>

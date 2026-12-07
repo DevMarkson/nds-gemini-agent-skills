@@ -1,0 +1,79 @@
+{
+  "name": "pagination",
+  "template": "pagination.html",
+  "description": "Lets people move through a long list that is split into pages, such as search results, news or publications.",
+  "attributes": [
+    {
+      "name": "currentPage",
+      "type": "number",
+      "required": true,
+      "description": "The page shown, from 1 to totalPages. Filled and marked aria-current=\"page\"."
+    },
+    {
+      "name": "totalPages",
+      "type": "number",
+      "required": true,
+      "description": "1 or more. Hide pagination when there is only one page."
+    },
+    {
+      "name": "type",
+      "type": "enum",
+      "required": false,
+      "default": "numbered",
+      "allowedValues": ["numbered", "prev-next", "table"],
+      "description": "numbered shows page numbers; prev-next shows “Page 7 of 20” between the links; table adds a count and rows per page under a data table."
+    },
+    {
+      "name": "hrefTemplate",
+      "type": "string",
+      "required": true,
+      "default": "?page={n}",
+      "description": "Keeps the page in the URL, so links and the back button work. {n} is the page number."
+    },
+    {
+      "name": "rowsPerPage",
+      "type": "enum",
+      "required": false,
+      "default": "10",
+      "allowedValues": ["10", "25", "50", "100"],
+      "description": "Table only. Changing it goes back to page 1 and keeps the sort."
+    },
+    {
+      "name": "totalItems",
+      "type": "number",
+      "required": false,
+      "description": "Table only. Rows in the whole list, for the count (“61–70 of 200”). totalPages is worked out from it and rowsPerPage."
+    }
+  ],
+  "examples": [
+    {
+      "id": "numbered",
+      "description": "Page 7 of 20: Previous, 1 … 6 7 8 … 20, Next. Mobile shows 1 … 7 … 20 with arrow-only links",
+      "placeholders": {
+        "hrefPrefix": "?page="
+      }
+    },
+    {
+      "id": "numbered-first",
+      "description": "Page 1 of 5: every number, no Previous",
+      "placeholders": {
+        "hrefPrefix": "?page="
+      }
+    },
+    {
+      "id": "prev-next",
+      "description": "Page 7 of 20 between Previous and Next, no numbers",
+      "placeholders": {
+        "hrefPrefix": "?page="
+      }
+    },
+    {
+      "id": "table",
+      "description": "Under a data table: a count, rows per page and the compact pager",
+      "placeholders": {
+        "hrefPrefix": "?page=",
+        "rowsId": "pagination-rows"
+      }
+    }
+  ]
+}

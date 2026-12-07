@@ -1,0 +1,72 @@
+<!--
+  NDS Toggle — canonical markup contract.
+  A setting row: label (accessible name), switch button (role="switch"), then On or Off in words.
+  Save changes immediately; announce the result with a status message (live region in app code).
+  Stack one .nds-toggle per setting. Optional .nds-toggle__hint describes the outcome.
+-->
+
+<!-- @example default -->
+<div class="{{rootClass}}">
+  <div class="nds-toggle__row">
+    <span class="nds-toggle__label" id="{{labelId}}">{{label}}</span>
+    <div class="nds-toggle__control">
+      <button
+        type="button"
+        class="nds-toggle__switch"
+        role="switch"
+        aria-checked="{{ariaChecked}}"
+        aria-labelledby="{{labelId}}"{{switchDescribedBy}}{{disabledAttr}}
+      >
+        <span class="nds-toggle__track" aria-hidden="true">
+          <span class="nds-toggle__knob"></span>
+        </span>
+      </button>
+      <span class="nds-toggle__status" aria-hidden="true">{{statusText}}</span>
+    </div>
+  </div>{{hintBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example on -->
+<div class="{{rootClass}}">
+  <div class="nds-toggle__row">
+    <span class="nds-toggle__label" id="{{labelId}}">{{label}}</span>
+    <div class="nds-toggle__control">
+      <button
+        type="button"
+        class="nds-toggle__switch"
+        role="switch"
+        aria-checked="{{ariaChecked}}"
+        aria-labelledby="{{labelId}}"{{switchDescribedBy}}{{disabledAttr}}
+      >
+        <span class="nds-toggle__track" aria-hidden="true">
+          <span class="nds-toggle__knob"></span>
+        </span>
+      </button>
+      <span class="nds-toggle__status" aria-hidden="true">{{statusText}}</span>
+    </div>
+  </div>{{hintBlock}}
+</div>
+<!-- @end -->
+
+<!-- @example disabled -->
+<div class="{{rootClass}}">
+  <div class="nds-toggle__row">
+    <span class="nds-toggle__label" id="{{labelId}}">{{label}}</span>
+    <div class="nds-toggle__control">
+      <button
+        type="button"
+        class="nds-toggle__switch"
+        role="switch"
+        aria-checked="{{ariaChecked}}"
+        aria-labelledby="{{labelId}}"{{switchDescribedBy}}{{disabledAttr}}
+      >
+        <span class="nds-toggle__track" aria-hidden="true">
+          <span class="nds-toggle__knob"></span>
+        </span>
+      </button>
+      <span class="nds-toggle__status" aria-hidden="true">{{statusText}}</span>
+    </div>
+  </div>{{hintBlock}}
+</div>
+<!-- @end -->

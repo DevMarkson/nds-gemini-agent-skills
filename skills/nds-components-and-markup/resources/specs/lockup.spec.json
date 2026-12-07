@@ -1,0 +1,119 @@
+{
+  "name": "lockup",
+  "template": "lockup.html",
+  "description": "The coat of arms, or the organisation’s own logo, with the organisation’s name. It sits at the left of the header’s organisation bar, and at the top of the footer, and links to the home page.",
+  "attributes": [
+    {
+      "name": "type",
+      "type": "enum",
+      "required": true,
+      "allowedValues": [
+        "ministry",
+        "agency",
+        "logo-with-name",
+        "seal-name",
+        "government-service"
+      ],
+      "description": "Required. Comes from the WordPress setup answers, not picked per page."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Required. The full official name, without “Federal Ministry of” for ministries."
+    },
+    {
+      "name": "logo",
+      "type": "object",
+      "required": false,
+      "description": "Logo with name, Seal + name and Government service only. The organisation’s official file (src and alt)."
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "required": false,
+      "default": "desktop",
+      "allowedValues": ["desktop", "mobile"],
+      "description": "Set by the screen width. Mobile is 249px wide and the name wraps."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "default": "/",
+      "description": "Optional. Defaults to \"/\", the site’s home page."
+    }
+  ],
+  "examples": [
+    {
+      "id": "ministry",
+      "description": "Ministry: coat of arms, divider, FEDERAL MINISTRY OF prefix and ministry name",
+      "placeholders": {
+        "sizeClass": " nds-lockup--desktop",
+        "href": "/",
+        "homeLabel": "Federal Ministry of Communications, Innovation and Digital Economy, home",
+        "coatOfArmsSrc": "/images/coat-of-arms.png",
+        "name": "Communications, Innovation and Digital Economy",
+        "logoSrc": "/images/organisation-logo.png",
+        "logoAlt": "Organisation logo",
+        "sealSrc": "/images/organisation-seal.png"
+      }
+    },
+    {
+      "id": "agency",
+      "description": "Agency: coat of arms, divider and agency name",
+      "placeholders": {
+        "sizeClass": " nds-lockup--desktop",
+        "href": "/",
+        "homeLabel": "Corporate Affairs Commission, home",
+        "coatOfArmsSrc": "/images/coat-of-arms.png",
+        "name": "Corporate Affairs Commission",
+        "logoSrc": "/images/organisation-logo.png",
+        "logoAlt": "Corporate Affairs Commission logo",
+        "sealSrc": "/images/organisation-seal.png"
+      }
+    },
+    {
+      "id": "logo-with-name",
+      "description": "Logo with name: coat of arms, divider and full logo",
+      "placeholders": {
+        "sizeClass": " nds-lockup--desktop",
+        "href": "/",
+        "homeLabel": "Corporate Affairs Commission, home",
+        "coatOfArmsSrc": "/images/coat-of-arms.png",
+        "name": "Corporate Affairs Commission",
+        "logoSrc": "/images/organisation-logo.png",
+        "logoAlt": "Corporate Affairs Commission",
+        "sealSrc": "/images/organisation-seal.png"
+      }
+    },
+    {
+      "id": "seal-name",
+      "description": "Seal + name: seal and written name without coat of arms",
+      "placeholders": {
+        "sizeClass": " nds-lockup--desktop",
+        "href": "/",
+        "homeLabel": "Independent Corrupt Practices and Other Related Offences Commission, home",
+        "coatOfArmsSrc": "/images/coat-of-arms.png",
+        "name": "Independent Corrupt Practices and Other Related Offences Commission",
+        "logoSrc": "/images/organisation-logo.png",
+        "logoAlt": "Organisation logo",
+        "sealSrc": "/images/organisation-seal.png"
+      }
+    },
+    {
+      "id": "government-service",
+      "description": "Government service: approved logo alone",
+      "placeholders": {
+        "sizeClass": " nds-lockup--desktop",
+        "href": "/",
+        "homeLabel": "Nigerian Postal Service, home",
+        "coatOfArmsSrc": "/images/coat-of-arms.png",
+        "name": "Nigerian Postal Service",
+        "logoSrc": "/images/nipost-logo.png",
+        "logoAlt": "Nigerian Postal Service",
+        "sealSrc": "/images/organisation-seal.png"
+      }
+    }
+  ]
+}
